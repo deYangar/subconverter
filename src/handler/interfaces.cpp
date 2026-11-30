@@ -569,6 +569,11 @@ std::string subconverter(RESPONSE_CALLBACK_ARGS) {
     parse_set.request_header = &request.headers;
     parse_set.js_runtime = ext.js_runtime;
     parse_set.js_context = ext.js_context;
+    //源订阅 hosts / dns 透传：解析侧按订阅存容器，导出侧（clash/clashr 且非节点列表）整段代入
+    std::map<int, SourceConfig> source_configs;
+    parse_set.apply_source_hosts = global.applySourceHosts;
+    parse_set.source_configs = &source_configs;
+    ext.source_configs = &source_configs;
 
     if (!global.insertUrls.empty() && argEnableInsert) {
         groupID = -1;

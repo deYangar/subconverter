@@ -10,6 +10,7 @@
 #include "config/proxygroup.h"
 #include "config/regmatch.h"
 #include "parser/config/proxy.h"
+#include "parser/config/sourceconfig.h"
 #include "utils/ini_reader/ini_reader.h"
 #include "utils/string.h"
 #include "utils/yamlcpp_extra.h"
@@ -42,6 +43,8 @@ struct extra_settings
     std::string clash_proxies_style = "flow";
     std::string clash_proxy_groups_style = "flow";
     bool authorized = false;
+    //源订阅 hosts / dns 透传：指向 parse_settings 侧的容器（subconverter() 接线），proxyToClash 整段代入
+    const std::map<int, SourceConfig> *source_configs = nullptr;
 
     extra_settings() = default;
     extra_settings(const extra_settings&) = delete;

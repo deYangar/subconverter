@@ -876,6 +876,47 @@ std::string formatterShortId(std::string input) {
     return input;
 }
 
+// 源订阅 hosts / dns 整段代入（口径：上游有就全部代入，不做逐键合并）。
+// 文本级手术：直接在 YAML::Dump 的产物文本上删掉模板同名顶层段、追加源块原文。
+// 不能走「解析再赋值回 Node」的路线——机场 dns 里可能出现 yaml-cpp 解析不了的合法 YAML
+//（如 nameserver-policy 的 "? key" 复杂键），原文嵌入才是忠实代入。
+// dns 代入前先剔除回环条目（别写 127，改正确：逐条剔除，列表剔空整个键删掉，解析回落到默认解析器；
+// nameserver / default-nameserver 整条回环时原样保留并记 warning）。
+// 仅 target=clash/clashr 且非节点列表时走到这里。
+static void mergeSourceConfigText(std::string &output, extra_settings &ext) {
+    if (ext.nodelist || ext.source_configs == nullptr || ext.source_configs->empty() || !global.applySourceHosts)
+        return;
+    const SourceConfig *hosts_source = nullptr, *dns_source = nullptr;
+    int hosts_dup = 0, dns_dup = 0;
+    selectMergeSource(*ext.source_configs, hosts_source, dns_source, hosts_dup, dns_dup);
+    if (!hosts_source && !dns_source)
+        return;
+    if (hosts_source) {
+        removeTopLevelBlock(output, "hosts");
+        output += hosts_source->hosts_text;
+        writeLog(0, "Merged source hosts section into output (" + std::to_string(hosts_source->hosts.size()) +
+                        " entries).",
+                 LOG_LEVEL_INFO);
+    }
+    if (dns_source) {
+        std::vector<std::string> warnings;
+        std::string dns_text = stripLoopbackNameservers(dns_source->dns_text, warnings);
+        removeTopLevelBlock(output, "dns");
+        output += dns_text;
+        for (const std::string &w : warnings)
+            writeLog(0, w, LOG_LEVEL_WARNING);
+        writeLog(0, "Merged source dns section into output.", LOG_LEVEL_INFO);
+    }
+    if (hosts_dup > 0)
+        writeLog(0, std::to_string(hosts_dup) + " subsequent subscription(s) also carry a hosts section, skipped "
+                        "(first one wins).",
+                 LOG_LEVEL_WARNING);
+    if (dns_dup > 0)
+        writeLog(0, std::to_string(dns_dup) + " subsequent subscription(s) also carry a dns section, skipped "
+                        "(first one wins).",
+                 LOG_LEVEL_WARNING);
+}
+
 std::string proxyToClash(std::vector<Proxy> &nodes, const std::string &base_conf,
                          std::vector<RulesetContent> &ruleset_content_array,
                          const ProxyGroupConfigs &extra_proxy_group,
@@ -900,8 +941,11 @@ std::string proxyToClash(std::vector<Proxy> &nodes, const std::string &base_conf
 
     return YAML::Dump(yamlnode);
     */
-    if (!ext.enable_rule_generator)
-        return formatterShortId(YAML::Dump(yamlnode));
+    if (!ext.enable_rule_generator) {
+        std::string output = YAML::Dump(yamlnode);
+        mergeSourceConfigText(output, ext);
+        return formatterShortId(std::move(output));
+    }
 
     if (!ext.managed_config_prefix.empty() || ext.clash_script) {
         if (yamlnode["mode"].IsDefined()) {
@@ -913,12 +957,15 @@ std::string proxyToClash(std::vector<Proxy> &nodes, const std::string &base_conf
 
         renderClashScript(yamlnode, ruleset_content_array, ext.managed_config_prefix, ext.clash_script,
                           ext.overwrite_original_rules, ext.clash_classical_ruleset);
-        return formatterShortId(YAML::Dump(yamlnode));
+        std::string output = YAML::Dump(yamlnode);
+        mergeSourceConfigText(output, ext);
+        return formatterShortId(std::move(output));
     }
 
     std::string output_content = rulesetToClashStr(yamlnode, ruleset_content_array, ext.overwrite_original_rules,
                                                    ext.clash_new_field_name);
     std::string yamlnode_str = YAML::Dump(yamlnode);
+    mergeSourceConfigText(yamlnode_str, ext);
     output_content.insert(0, yamlnode_str);
     //rulesetToClash(yamlnode, ruleset_content_array, ext.overwrite_original_rules, ext.clash_new_field_name);
     //std::string output_content = YAML::Dump(yamlnode);

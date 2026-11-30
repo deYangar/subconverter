@@ -6,6 +6,7 @@
 #include "handler/settings.h"
 #include "handler/webget.h"
 #include "parser/config/proxy.h"
+#include "parser/config/sourceproxy.h"
 #include "parser/infoparser.h"
 #include "parser/subparser.h"
 #include "script/script_quickjs.h"
@@ -30,6 +31,25 @@ int explodeConf(const std::string &filepath, std::vector<Proxy> &nodes)
 void copyNodes(std::vector<Proxy> &source, std::vector<Proxy> &dest)
 {
     std::move(source.begin(), source.end(), std::back_inserter(dest));
+}
+
+//源订阅 hosts / dns 透传入口：切块保存（导出侧整段代入）+ 改写本次解析出的节点。
+//仅对 Clash/mihomo 配置生效（沿用 explodeSub 的判定）；开关关闭或容器未接时行为与原来完全一致。
+static void applySourceConfig(const std::string &content, std::vector<Proxy> &nodes, int groupID, parse_settings &parse_set)
+{
+    if(!parse_set.apply_source_hosts || parse_set.source_configs == nullptr)
+        return;
+    if(!regFind(content, "\"?(Proxy|proxies)\"?:"))
+        return;
+    SourceConfig sc;
+    if(!extractSourceConfig(content, sc))
+        return;
+    (*parse_set.source_configs)[groupID] = sc;
+    int changed = applySourceHostsToNodes(sc, nodes);
+    if(changed > 0)
+        writeLog(0, "Applied source hosts mapping to " + std::to_string(changed) + " node(s).", LOG_LEVEL_INFO);
+    else
+        writeLog(0, "Found source hosts/dns section (" + std::to_string(sc.hosts.size()) + " host entries, dns " + (sc.has_dns ? "present" : "absent") + "), no node matched.", LOG_LEVEL_INFO);
 }
 
 int addNodes(std::string link, std::vector<Proxy> &allNodes, int groupID, parse_settings &parse_set)
@@ -165,6 +185,7 @@ int addNodes(std::string link, std::vector<Proxy> &allNodes, int groupID, parse_
                 writeLog(LOG_TYPE_ERROR, "Invalid subscription: '" + link + "'!");
                 return -1;
             }
+            applySourceConfig(strSub, nodes, groupID, parse_set);
             if(startsWith(strSub, "ssd://"))
             {
                 getSubInfoFromSSD(strSub, subInfo);
@@ -198,6 +219,7 @@ int addNodes(std::string link, std::vector<Proxy> &allNodes, int groupID, parse_
             writeLog(LOG_TYPE_ERROR, "Invalid configuration file!");
             return -1;
         }
+        applySourceConfig(fileGet(link), nodes, groupID, parse_set);
         if(startsWith(strSub, "ssd://"))
         {
             getSubInfoFromSSD(strSub, subInfo);

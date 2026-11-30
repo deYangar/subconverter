@@ -52,6 +52,7 @@ struct Settings
     bool enableSort = false, updateStrict = false;
     bool clashUseNewField = false, singBoxAddClashModes = true;
     std::string clashProxiesStyle = "flow", clashProxyGroupsStyle = "block";
+    bool applySourceHosts = true; //源订阅 hosts/dns 透传开关：命中对照表改 server、产物整段代入 hosts/dns
     std::string proxyConfig, proxyRuleset, proxySubscription;
     int updateInterval = 0;
     std::string sortScript, filterScript;

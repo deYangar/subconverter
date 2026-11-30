@@ -147,6 +147,11 @@ clash_proxy_groups_style = "block"
 # add Clash mode to sing-box rules, and add a GLOBAL group to end of outbounds
 singbox_add_clash_modes = true
 
+# Apply the hosts/dns sections carried by the source subscription:
+# nodes whose server matches the hosts mapping are rewritten to the target (SNI kept as the original server),
+# and the hosts/dns sections replace the corresponding sections in the Clash base template (loopback nameservers removed).
+apply_source_hosts = true
+
 [[node_pref.rename_node]]
 match = '\(?((x|X)?(\d+)(\.?\d+)?)((\s?倍率?)|(x|X))\)?'
 replace = "$1x"

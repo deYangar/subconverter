@@ -377,6 +377,7 @@ void readYAMLConf(YAML::Node &node)
         section["clash_use_new_field_name"] >> global.clashUseNewField;
         section["clash_proxies_style"] >> global.clashProxiesStyle;
         section["singbox_add_clash_modes"] >> global.singBoxAddClashModes;
+        section["apply_source_hosts"] >> global.applySourceHosts;
     }
 
     if(section["rename_node"].IsSequence())
@@ -640,7 +641,8 @@ void readTOMLConf(toml::value &root)
                   "append_sub_userinfo", global.appendUserinfo,
                   "clash_use_new_field_name", global.clashUseNewField,
                   "clash_proxies_style", global.clashProxiesStyle,
-                  "singbox_add_clash_modes", global.singBoxAddClashModes
+                  "singbox_add_clash_modes", global.singBoxAddClashModes,
+                  "apply_source_hosts", global.applySourceHosts
     );
 
     auto renameconfs = toml::find_or<std::vector<toml::value>>(section_node_pref, "rename_node", {});
@@ -888,6 +890,7 @@ void readConf()
         ini.get_bool_if_exist("clash_use_new_field_name", global.clashUseNewField);
         ini.get_if_exist("clash_proxies_style", global.clashProxiesStyle);
         ini.get_bool_if_exist("singbox_add_clash_modes", global.singBoxAddClashModes);
+        ini.get_bool_if_exist("apply_source_hosts", global.applySourceHosts);
         if(ini.item_prefix_exist("rename_node"))
         {
             ini.get_all("rename_node", tempArray);

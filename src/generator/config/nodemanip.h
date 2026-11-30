@@ -11,6 +11,7 @@
 
 #include "config/regmatch.h"
 #include "parser/config/proxy.h"
+#include "parser/config/sourceconfig.h"
 #include "utils/map_extra.h"
 #include "utils/string.h"
 
@@ -24,6 +25,9 @@ struct parse_settings
     std::string *sub_info = nullptr;
     bool authorized = false;
     string_icase_map *request_header = nullptr;
+    //源订阅 hosts / dns 透传（apply_source_hosts 开关，容器由调用方持有、跨订阅按 groupID 各存一份）
+    bool apply_source_hosts = false;
+    std::map<int, SourceConfig> *source_configs = nullptr;
 #ifndef NO_JS_RUNTIME
     qjs::Runtime *js_runtime = nullptr;
     qjs::Context *js_context = nullptr;

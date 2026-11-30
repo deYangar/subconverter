@@ -47,6 +47,7 @@ ADD_EXECUTABLE(${BUILD_TARGET_NAME}
     src/handler/settings.cpp
     src/main.cpp
     src/parser/infoparser.cpp
+    src/parser/sourceconfig.cpp
     src/parser/subparser.cpp
     src/script/cron.cpp
     src/script/script_quickjs.cpp
@@ -125,6 +126,7 @@ ADD_LIBRARY(${BUILD_TARGET_NAME} STATIC
     src/generator/config/subexport.cpp
     src/generator/template/templates.cpp
     src/lib/wrapper.cpp
+    src/parser/sourceconfig.cpp
     src/parser/subparser.cpp
     src/utils/base64/base64.cpp
     src/utils/codepage.cpp

@@ -432,20 +432,225 @@ void nodeRename(Proxy &node, const RegexMatchConfigs &rename_array, extra_settin
     return;
 }
 
+namespace
+{
+    struct EmojiRange { uint32_t first, last; };
+
+    //节点名开头可以当作旧图标剥掉的基础字符的码点范围。
+    //内容 = emoji 基础字符（Unicode Extended_Pictographic 属性）+ 区域指示符（旗帜）
+    //     + 杂项符号 U+2600-26FF + 装饰符号 U+2700-27BF + 杂项符号与箭头 U+2B00-2BFF。
+    //© ® ™ 不在其中：它们只有后面跟着变体选择符时才是 emoji，由调用处单独处理。
+    const EmojiRange kEmojiBaseRanges[] = {
+        {0x0203C, 0x0203C},
+        {0x02049, 0x02049},
+        {0x02139, 0x02139},
+        {0x02194, 0x02199},
+        {0x021A9, 0x021AA},
+        {0x0231A, 0x0231B},
+        {0x02328, 0x02328},
+        {0x023CF, 0x023CF},
+        {0x023E9, 0x023F3},
+        {0x023F8, 0x023FA},
+        {0x024C2, 0x024C2},
+        {0x025AA, 0x025AB},
+        {0x025B6, 0x025B6},
+        {0x025C0, 0x025C0},
+        {0x025FB, 0x025FE},
+        {0x02600, 0x027BF},
+        {0x02934, 0x02935},
+        {0x02B00, 0x02BFF},
+        {0x03030, 0x03030},
+        {0x0303D, 0x0303D},
+        {0x03297, 0x03297},
+        {0x03299, 0x03299},
+        {0x1F004, 0x1F004},
+        {0x1F02C, 0x1F02F},
+        {0x1F094, 0x1F09F},
+        {0x1F0AF, 0x1F0B0},
+        {0x1F0C0, 0x1F0C0},
+        {0x1F0CF, 0x1F0D0},
+        {0x1F0F6, 0x1F0FF},
+        {0x1F170, 0x1F171},
+        {0x1F17E, 0x1F17F},
+        {0x1F18E, 0x1F18E},
+        {0x1F191, 0x1F19A},
+        {0x1F1AF, 0x1F1FF},
+        {0x1F201, 0x1F20F},
+        {0x1F21A, 0x1F21A},
+        {0x1F22F, 0x1F22F},
+        {0x1F232, 0x1F23A},
+        {0x1F23C, 0x1F23F},
+        {0x1F249, 0x1F25F},
+        {0x1F266, 0x1F321},
+        {0x1F324, 0x1F393},
+        {0x1F396, 0x1F397},
+        {0x1F399, 0x1F39B},
+        {0x1F39E, 0x1F3F0},
+        {0x1F3F3, 0x1F3F5},
+        {0x1F3F7, 0x1F3FA},
+        {0x1F400, 0x1F4FD},
+        {0x1F4FF, 0x1F53D},
+        {0x1F549, 0x1F54E},
+        {0x1F550, 0x1F567},
+        {0x1F56F, 0x1F570},
+        {0x1F573, 0x1F57A},
+        {0x1F587, 0x1F587},
+        {0x1F58A, 0x1F58D},
+        {0x1F590, 0x1F590},
+        {0x1F595, 0x1F596},
+        {0x1F5A4, 0x1F5A5},
+        {0x1F5A8, 0x1F5A8},
+        {0x1F5B1, 0x1F5B2},
+        {0x1F5BC, 0x1F5BC},
+        {0x1F5C2, 0x1F5C4},
+        {0x1F5D1, 0x1F5D3},
+        {0x1F5DC, 0x1F5DE},
+        {0x1F5E1, 0x1F5E1},
+        {0x1F5E3, 0x1F5E3},
+        {0x1F5E8, 0x1F5E8},
+        {0x1F5EF, 0x1F5EF},
+        {0x1F5F3, 0x1F5F3},
+        {0x1F5FA, 0x1F64F},
+        {0x1F680, 0x1F6C5},
+        {0x1F6CB, 0x1F6D2},
+        {0x1F6D5, 0x1F6E5},
+        {0x1F6E9, 0x1F6E9},
+        {0x1F6EB, 0x1F6F0},
+        {0x1F6F3, 0x1F6FF},
+        {0x1F7DC, 0x1F7F0},
+        {0x1F80C, 0x1F80F},
+        {0x1F848, 0x1F84F},
+        {0x1F85A, 0x1F85F},
+        {0x1F888, 0x1F88F},
+        {0x1F8AE, 0x1F8AF},
+        {0x1F8BC, 0x1F8BF},
+        {0x1F8C2, 0x1F8CF},
+        {0x1F8D9, 0x1F8FF},
+        {0x1F90C, 0x1F93A},
+        {0x1F93C, 0x1F945},
+        {0x1F947, 0x1F9FF},
+        {0x1FA58, 0x1FA5F},
+        {0x1FA6E, 0x1FAFF},
+        {0x1FC00, 0x1FFFD},
+    };
+
+    //范围表按起点升序，二分查找
+    bool inEmojiBase(uint32_t cp)
+    {
+        size_t lo = 0, hi = sizeof(kEmojiBaseRanges) / sizeof(kEmojiBaseRanges[0]);
+        while(lo < hi)
+        {
+            size_t mid = lo + (hi - lo) / 2;
+            if(cp < kEmojiBaseRanges[mid].first)
+                hi = mid;
+            else if(cp > kEmojiBaseRanges[mid].last)
+                lo = mid + 1;
+            else
+                return true;
+        }
+        return false;
+    }
+
+    //跟在基础字符后面的修饰、连接字符：变体选择符、零宽连接符、键帽、肤色、标签字符
+    bool isEmojiExtend(uint32_t cp)
+    {
+        return cp == 0xFE0E || cp == 0xFE0F || cp == 0x200D || cp == 0x20E3 ||
+               (cp >= 0x1F3FB && cp <= 0x1F3FF) || (cp >= 0xE0020 && cp <= 0xE007F);
+    }
+
+    //解码 src[pos] 起的一个 UTF-8 字符；越界或非法序列返回 false
+    bool decodeUtf8(const std::string &src, size_t pos, uint32_t &cp, size_t &len)
+    {
+        if(pos >= src.size())
+            return false;
+        unsigned char c0 = (unsigned char)src[pos];
+        if(c0 < 0x80)
+        {
+            cp = c0;
+            len = 1;
+            return true;
+        }
+        size_t n;
+        uint32_t v;
+        if((c0 & 0xE0) == 0xC0) { n = 2; v = c0 & 0x1F; }
+        else if((c0 & 0xF0) == 0xE0) { n = 3; v = c0 & 0x0F; }
+        else if((c0 & 0xF8) == 0xF0) { n = 4; v = c0 & 0x07; }
+        else
+            return false;
+        if(pos + n > src.size())
+            return false;
+        for(size_t i = 1; i < n; i++)
+        {
+            unsigned char c = (unsigned char)src[pos + i];
+            if((c & 0xC0) != 0x80)
+                return false;
+            v = (v << 6) | (c & 0x3F);
+        }
+        if((n == 2 && v < 0x80) || (n == 3 && v < 0x800) || (n == 4 && v < 0x10000))
+            return false;
+        if(v > 0x10FFFF || (v >= 0xD800 && v <= 0xDFFF))
+            return false;
+        cp = v;
+        len = n;
+        return true;
+    }
+
+    //src[pos] 起是不是键帽序列的后半段：(变体选择符)? 键帽符。是则返回长度，否则 0
+    size_t keycapLength(const std::string &src, size_t pos)
+    {
+        uint32_t cp, next;
+        size_t len, next_len;
+        if(!decodeUtf8(src, pos, cp, len))
+            return 0;
+        if(cp == 0x20E3)
+            return len;
+        if(cp == 0xFE0F && decodeUtf8(src, pos + len, next, next_len) && next == 0x20E3)
+            return len + next_len;
+        return 0;
+    }
+
+    //名字开头可以当作旧图标剥掉的字节数
+    size_t leadingEmojiLength(const std::string &text)
+    {
+        size_t pos = 0, len;
+        uint32_t cp;
+        while(decodeUtf8(text, pos, cp, len))
+        {
+            if(cp == 0xA9 || cp == 0xAE || cp == 0x2122)
+            {
+                //© ® ™ 只有后面跟着变体选择符时才是图标
+                uint32_t next;
+                size_t next_len;
+                if(!decodeUtf8(text, pos + len, next, next_len) || next != 0xFE0F)
+                    break;
+                pos += len + next_len;
+            }
+            else if(inEmojiBase(cp))
+                pos += len;
+            else if(cp == '#' || cp == '*' || (cp >= '0' && cp <= '9'))
+            {
+                size_t cap = keycapLength(text, pos + len);
+                if(cap == 0)
+                    break;
+                pos += len + cap;
+            }
+            else
+                break;
+            //吃掉后面的修饰、连接字符
+            while(decodeUtf8(text, pos, cp, len) && isEmojiExtend(cp))
+                pos += len;
+        }
+        return pos;
+    }
+}
+
 std::string removeEmoji(const std::string &orig_remark)
 {
-    char emoji_id[2] = {(char)-16, (char)-97};
-    std::string remark = orig_remark;
-    while(true)
-    {
-        if(remark[0] == emoji_id[0] && remark[1] == emoji_id[1])
-            remark.erase(0, 4);
-        else
-            break;
-    }
-    if(remark.empty())
+    size_t prefix = leadingEmojiLength(orig_remark);
+    //没有图标，或整个名字都是图标：原样返回，和原逻辑一致
+    if(prefix == 0 || prefix == orig_remark.size())
         return orig_remark;
-    return remark;
+    return orig_remark.substr(prefix);
 }
 
 std::string addEmoji(const Proxy &node, const RegexMatchConfigs &emoji_array, extra_settings &ext)
@@ -492,7 +697,7 @@ void preprocessNodes(std::vector<Proxy> &nodes, extra_settings &ext)
     std::for_each(nodes.begin(), nodes.end(), [&ext](Proxy &x)
     {
         if(ext.remove_emoji)
-            x.Remark = trim(removeEmoji(x.Remark));
+            x.Remark = trim(removeEmoji(trim(x.Remark)));
 
         nodeRename(x, ext.rename_array, ext);
 

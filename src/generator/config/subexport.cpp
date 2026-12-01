@@ -891,21 +891,27 @@ static void mergeSourceConfigText(std::string &output, extra_settings &ext) {
     selectMergeSource(*ext.source_configs, hosts_source, dns_source, hosts_dup, dns_dup);
     if (!hosts_source && !dns_source)
         return;
-    //YAML::Dump 的输出末尾没有换行符，源块又以 "hosts:"/"dns:" 直接开头；
+    //插入位置：顶格 proxies: 行之前——基础配置区，与机场原版形态一致（hosts/dns 在 proxies 之上）。
+    //找不到锚点（异常结构）时回落到尾部追加。
+    //边界换行在拼接点统一保证：YAML::Dump 的输出末尾没有换行符，源块又以 "hosts:"/"dns:" 直接开头，
     //裸拼接会把源块首行粘在上一行行尾（实测组列表末项被粘成 "- xxxhosts:"，YAML 结构破坏且解析不报错）。
-    //拼接前补齐边界换行；块尾同样保证，让下游 insert 拼接（rules 段回插）也安全。
-    auto appendBlockText = [&output](const std::string &block) {
+    auto insertBlockText = [&output](const std::string &block) {
         if (block.empty())
             return;
         if (!output.empty() && output.back() != '\n')
             output += '\n';
-        output += block;
-        if (output.back() != '\n')
-            output += '\n';
+        std::string blockText = block;
+        if (blockText.back() != '\n')
+            blockText += '\n';
+        size_t pos = output.find("\nproxies:\n");
+        if (pos != std::string::npos)
+            output.insert(pos + 1, blockText);
+        else
+            output += blockText;
     };
     if (hosts_source) {
         removeTopLevelBlock(output, "hosts");
-        appendBlockText(hosts_source->hosts_text);
+        insertBlockText(hosts_source->hosts_text);
         writeLog(0, "Merged source hosts section into output (" + std::to_string(hosts_source->hosts.size()) +
                         " entries).",
                  LOG_LEVEL_INFO);
@@ -914,7 +920,7 @@ static void mergeSourceConfigText(std::string &output, extra_settings &ext) {
         std::vector<std::string> warnings;
         std::string dns_text = stripLoopbackNameservers(dns_source->dns_text, warnings);
         removeTopLevelBlock(output, "dns");
-        appendBlockText(dns_text);
+        insertBlockText(dns_text);
         for (const std::string &w : warnings)
             writeLog(0, w, LOG_LEVEL_WARNING);
         writeLog(0, "Merged source dns section into output.", LOG_LEVEL_INFO);

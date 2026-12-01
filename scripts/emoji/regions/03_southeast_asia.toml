@@ -1,0 +1,92 @@
+# 东南亚。印度尼西亚排在印度前面（「印度尼西亚」里带着「印度」）。
+
+[[item]]
+group = "东南亚"
+code = "SG"
+name = "新加坡"
+zh = ["新加坡", "狮城", "獅城", "星洲", "星国", "星國"]
+en = ["Singapore", "SGP", "SIN", "Singtel", "Singapura", "Lion City", "StarHub", "SG"]
+short = ["新"]
+
+[[item]]
+code = "MY"
+name = "马来西亚"
+zh = [
+  "马来西亚", "馬來西亞", "马来", "馬來", "西马", "西馬", "东马", "東馬",
+  "吉隆坡", "槟城", "檳城", "沙巴", "砂拉越", "沙捞越", "砂勞越", "柔佛", "新山", "古晋", "古晉",
+  "马六甲", "馬六甲", "怡保", "亚庇", "亞庇", "纳闽", "納閩",
+]
+raw = [
+  # 「大马」是马来西亚的俗称，但「大马士革」是叙利亚首都
+  '大[马馬](?!士)',
+]
+cases = ["大马 01", "大馬"]
+en = [
+  "Malaysia", "MYS", "Kuala Lumpur", "KL", "Penang", "Sabah", "Sarawak", "Johor", "JB",
+  "Labuan", "Malacca", "Ipoh", "Kota Kinabalu", "Putrajaya", "Cyberjaya", "Maxis", "MY",
+]
+
+[[item]]
+code = "TH"
+name = "泰国"
+zh = ["泰国", "泰國", "曼谷", "清迈", "清邁", "普吉", "芭提雅", "春武里"]
+en = ["Thailand", "THA", "Bangkok", "BKK", "Chiang Mai", "Phuket", "Pattaya", "Chonburi", "AIS", "TH"]
+
+[[item]]
+code = "VN"
+name = "越南"
+zh = ["越南", "河内", "河內", "胡志明", "西贡", "西貢", "岘港", "峴港", "海防", "顺化", "順化", "芽庄", "芽莊"]
+en = [
+  "Viet Nam", "VNM", "Hanoi", "Ha Noi", "Ho Chi Minh", "Saigon", "Da Nang", "Danang", "Hai Phong",
+  "Nha Trang", "FPT", "Viettel", "VNPT", "SGN", "HAN", "VN",
+]
+
+[[item]]
+code = "PH"
+name = "菲律宾"
+zh = ["菲律宾", "菲律賓", "马尼拉", "馬尼拉", "宿务", "宿霧", "克拉克", "达沃", "達沃", "马卡蒂", "馬卡蒂", "帕赛", "帕賽"]
+en = [
+  "Philippines", "Philippine", "PHL", "Manila", "MNL", "Cebu", "Clark", "Davao", "Makati", "PLDT", "PH", "POH",
+]
+
+[[item]]
+code = "ID"
+name = "印度尼西亚"
+zh = [
+  "印尼", "印度尼西亚", "印度尼西亞", "雅加达", "雅加達", "泗水", "万隆", "萬隆", "棉兰", "棉蘭",
+  "日惹", "巴厘", "峇里", "巴淡", "三宝垄", "三寶壟", "锡江", "錫江",
+]
+en = [
+  "Indonesia", "IDN", "Jakarta", "JKT", "CGK", "Surabaya", "Bandung", "Medan", "Semarang",
+  "Yogyakarta", "Bali", "Batam", "Makassar", "Telkomsel", "Indosat",
+]
+
+[[item]]
+code = "KH"
+name = "柬埔寨"
+zh = ["柬埔寨", "金边", "金邊", "西港", "西哈努克", "暹粒", "吴哥", "吳哥"]
+en = ["Cambodia", "KHM", "Phnom Penh", "Siem Reap", "Sihanoukville", "KH"]
+
+[[item]]
+code = "LA"
+name = "老挝"
+zh = ["老挝", "老撾", "万象", "萬象"]
+en = ["Laos", "LAO", "Vientiane"]
+
+[[item]]
+code = "TL"
+name = "东帝汶"
+zh = ["东帝汶", "東帝汶", "帝力"]
+en = ["Timor", "Timor-Leste", "TLS", "Dili"]
+
+[[item]]
+code = "MM"
+name = "缅甸"
+zh = ["缅甸", "緬甸", "仰光", "曼德勒", "内比都", "內比都"]
+en = ["Myanmar", "Burma", "MMR", "Yangon", "Rangoon", "Mandalay", "Naypyidaw"]
+
+[[item]]
+code = "BN"
+name = "文莱"
+zh = ["文莱", "文萊", "汶莱", "汶萊", "斯里巴加湾", "斯里巴加灣"]
+en = ["Brunei", "BRN", "Bandar Seri Begawan", "BWN", "BN"]

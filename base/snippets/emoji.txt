@@ -1,95 +1,528 @@
-(?i:Bandwidth|expire|流量|时间|应急|过期),🏳️‍🌈
-(?i:\bHK[G]?\d*\b|Hong.*?Kong|\bHKT\b|\bHKBN\b|\bHGC\b|\bWTT\b|\bCMI\b|[^-]港),🇭🇰
-(?i:\bTW[N]?\d*\b|Taiwan|新北|彰化|\bCHT\b|台湾|[^-]台|\bHINET\b),🇨🇳
-(?i:\bSG[P]?\d*\b|Singapore|新加坡|狮城|[^-]新),🇸🇬
-(尼日利亚|Nigeria),🇳🇬
-(?i:\bJP[N]?\d*\b|Japan|Tokyo|Osaka|Saitama|日本|东京|大阪|埼玉|[^-]日),🇯🇵
-(?i:(?<!North\s)(\bK[O]?R\d*\b|Korea|首尔|韩|韓)),🇰🇷
-(?i:\bUS[A]?\d*\b|America|United.*?States|美国|[^-]美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥),🇺🇸
-(Ascension|阿森松),🇦🇨
-(?i:\bUAE\b|Dubai|阿联酋|迪拜),🇦🇪
-(阿尔巴尼亚|Albania),🇦🇱
-(南极|Antarctica),🇦🇶
-(Argentina|阿根廷),🇦🇷
-(Austria|Vienna|奥地利|维也纳),🇦🇹
-(?i:\bAU[S]?\d*\b|Australia|Sydney|澳大利亚|澳洲|悉尼),🇦🇺
-(阿塞拜疆|Azerbaijan),🇦🇿
-(波黑共和国|波士尼亚与赫塞哥维纳|Bosnia|Herzegovina),🇧🇦
-(Belgium|比利时),🇧🇪
-(保加利亚|Bulgaria),🇧🇬
-(Brazil|Paulo|巴西|圣保罗),🇧🇷
-(?i:\bCA[N]?\d*\b|Canada|Toronto|Montreal|Vancouver|加拿大|蒙特利尔|温哥华|楓葉|枫叶),🇨🇦
-(Switzerland|Zurich|瑞士|苏黎世),🇨🇭
-(智利|Chile),🇨🇱
-(Colombia|哥伦比亚),🇨🇴
-(Costa Rica|哥斯达黎加),🇨🇷
-(塞浦路斯|Cyprus),🇨🇾
-(Czech|捷克),🇨🇿
-(?i:\bDE[U]?\d*\b|Germany|法兰克福|德(国|意志)|中德|^德$),🇩🇪
-(?i:\bD[N]?K\b|Denmark|丹麦),🇩🇰
-(爱沙尼亚|Estonia),🇪🇪
-(埃及|Egypt),🇪🇬
-(?i:\bES[P]?\d*\b|Spain|西班牙),🇪🇸
-(Europe|欧洲),🇪🇺
-(Finland|Helsinki|芬兰|赫尔辛基),🇫🇮
-(?i:\bFR[A]?\d*\b|France|Paris|法国|巴黎),🇫🇷
-(?i:\bUK\d*\b|\bGB[R]?\d*\b|England|United.*?Kingdom|London|英国|[^-]英|伦敦),🇬🇧
-(希腊|Greece),🇬🇷
-(格鲁吉亚|Georgia),🇬🇪
-(克罗地亚|Croatia),🇭🇷
-(Hungary|匈牙利),🇭🇺
-(Indonesia|Jakarta|印尼|印度尼西亚|雅加达),🇮🇩
-(Ireland|Dublin|爱尔兰|都柏林),🇮🇪
-(Israel|以色列),🇮🇱
-(马恩岛|Mann),🇮🇲
-(?i:\bIN[D]?\d*\b|India|Mumbai|印度|孟买|加尔各答|贾坎德|泰米尔纳德),🇮🇳
-(伊朗|Iran),🇮🇷
-(?i:\bIS[L]?\d*\b|Iceland|冰岛),🇮🇸
-(Italy|Italia|Milan|意大利|米兰),🇮🇹
-(约旦|Jordan),🇯🇴
-(肯尼亚|Kenya),🇰🇪
-(吉尔吉斯斯坦|Kyrgyzstan),🇰🇬
-(柬埔寨|Cambodia),🇰🇭
-(North.*?Korea|朝鲜),🇰🇵
-(哈萨克斯坦|Kazakhstan),🇰🇿
-(立陶宛|Lietuvos),🇱🇹
-(卢森堡|Luxemburg|Luxembourg),🇱🇺
-(拉脱维亚|Latvia),🇱🇻
-(Moldova|摩尔多瓦),🇲🇩
-(北马其顿|Macedonia),🇲🇰
-(缅甸|Myanmar),🇲🇲
-(蒙古|Монголулс|Mongolia),🇲🇳
-(Macao|澳门|\bCTM\b),🇲🇴
-(墨西哥|Mexico),🇲🇽
-(Malaysia|马来|MY),🇲🇾
-(?i:\bNL[D]?\d*\b|Netherlands|荷兰|阿姆斯特丹),🇳🇱
-(挪威|Norway),🇳🇴
-(新西兰|纽西兰|New Zealand),🇳🇿
-(?i:\bP[O]?H\d*\b|Philippines|菲律宾),🇵🇭
-(Pakistan|巴基斯坦),🇵🇰
-(?i:\bP[O]?L\b|Poland|波兰),🇵🇱
-(巴拿马|Panama),🇵🇦
-(秘鲁|Peru),🇵🇪
-(葡萄牙|Portugal),🇵🇹
-(Romania|罗马尼亚),🇷🇴
-(塞尔维亚|Serbia),🇷🇸
-(?i:\bRU[S]?\d*\b|Russia|Moscow|Petersburg|Siberia|伯力|莫斯科|圣彼得堡|西伯利亚|新西伯利亚|哈巴罗夫斯克|俄罗斯|[^-]俄),🇷🇺
-(Arabia|沙特),🇸🇦
-(Sweden|瑞典),🇸🇪
-(斯洛文尼亚|Slovenia),🇸🇮
-(斯洛伐克|Slovensko),🇸🇰
-(Thailand|泰国|曼谷),🇹🇭
-(突尼斯|Tunisia),🇹🇳
-(Turkey|Türkiye|土耳其|伊斯坦布尔),🇹🇷
-(乌拉圭|Uruguay),🇺🇾
-(梵蒂冈|Vatican),🇻🇦
-(Vietnam|越南),🇻🇳
-(Africa|南非),🇿🇦
-(Ukraine|UA|乌克兰),🇺🇦
-(Puerto.*?Rico|波多黎各),🇵🇷
-(Ecuador|厄瓜多尔),🇪🇨
-(Venezuela|委内瑞拉),🇻🇪
-(Morocco|摩洛哥),🇲🇦
-(Nepal|尼泊尔),🇳🇵
-(Bengal|孟加拉),🇧🇩
-(?i:\bC[H]?N\b|China|back|回国|中国[^-]|江苏[^-]|北京[^-]|上海[^-]|广州[^-]|深圳[^-]|杭州[^-]|常州[^-]|徐州[^-]|青岛[^-]|宁波[^-]|镇江[^-]|成都[^-]|河北[^-]|山西[^-]|辽宁[^-]|吉林[^-]|黑龙江[^-]|江苏[^-]|浙江[^-]|安徽[^-]|福建[^-]|江西[^-]|山东[^-]|河南[^-]|湖北[^-]|湖南[^-]|广东[^-]|海南[^-]|四川[^-]|贵州[^-]|云南[^-]|陕西[^-]|甘肃[^-]|青海[^-]|内蒙古[^-]|广西[^-]|西藏[^-]|宁夏[^-]|新疆[^-]),🇨🇳
+# 由 scripts/emoji/build_emoji_table.py 生成，不要手改；每行 = 匹配正则,图标
+# ==================== 通用 ====================
+# 订阅信息节点（剩余流量、到期时间等）
+(?i:\b(?:bandwidth|expire|expired|expires|expiry|traffic|quota|reset|remaining)\d*\b|流量|到期|过期|时间|应急|重置|官网|公告|剩余|套餐|有效期|客服),🏳️‍🌈
+# ==================== 北美与美国属地 ====================
+# 波多黎各
+(?i:\b(?:Puerto[-\s]*Rico|PRI|San[-\s]*Juan)\d*\b|波多黎各|圣胡安),🇵🇷
+# ==================== None ====================
+# 关岛
+(?:(?i:\b(?:Guam|GUM|Hagåtña|Hagatna|Agana)\d*\b|关岛|關島|阿加尼亚)|(?:\bGU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gu\d*\b)),🇬🇺
+# 北马里亚纳群岛
+(?:(?i:\b(?:Northern[-\s]*Mariana|Mariana|Saipan|MNP)\d*\b|北马里亚纳|北馬里安納|马里亚纳|馬里安納|塞班|天宁|天寧)|(?:\bMP\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])mp\d*\b)),🇲🇵
+# 美属维尔京群岛
+(?i:\b(?:US[-\s]*Virgin[-\s]*Islands|U\.?S\.?[-\s]*Virgin[-\s]*Islands|United[-\s]*States[-\s]*Virgin[-\s]*Islands|Virgin[-\s]*Islands[-\s]*US|VIR)\d*\b|美属维尔京|美屬維爾京|美属处女群岛|美屬處女群島|圣托马斯),🇻🇮
+# 美国本土外小岛屿
+(?i:\b(?:US[-\s]*Minor[-\s]*Outlying[-\s]*Islands|Minor[-\s]*Outlying[-\s]*Islands|Midway[-\s]*Island|Wake[-\s]*Island)\d*\b|美属外岛|美国本土外小岛屿|中途岛|威克岛|帕尔米拉),🇺🇲
+# 美属萨摩亚
+(?i:\b(?:American[-\s]*Samoa|ASM|Pago[-\s]*Pago)\d*\b|美属萨摩亚|美屬薩摩亞|帕果帕果),🇦🇸
+# 美国
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])美(?![㐀-䶿一-鿿豈-﫿])|\b(?:USA|U\.?S\.?|American|United[-\s]*States|LAX|New[-\s]*York|NYC|JFK|EWR|Los[-\s]*Angeles|San[-\s]*Jose|SJC|San[-\s]*Francisco|Silicon[-\s]*Valley|Seattle|Chicago|ORD|Dallas|DFW|Houston|IAH|PHX|Portland|Ashburn|Miami|MIA|Atlanta|ATL|Boston|BOS|Denver|DEN|Las[-\s]*Vegas|Fremont|Santa[-\s]*Clara|San[-\s]*Diego|Washington|IAD|Philadelphia|Hawaii|Honolulu|Alaska|Orlando|New[-\s]*Jersey|New[-\s]*Mexico|Texas|Oregon|Ohio|Virginia|California|Delaware|Maryland|Massachusetts|Pennsylvania|Nevada|North[-\s]*Carolina|Illinois|Arizona|Colorado|Oklahoma|Florida)\d*\b|美国|美國|美东|美東|美西|美南|美北|华盛顿|華盛頓|华府|華府|纽约|紐約|纽瓦克|紐瓦克|新泽西|新澤西|洛杉矶|洛杉磯|圣何塞|聖何塞|圣荷西|聖荷西|硅谷|矽谷|旧金山|舊金山|三藩|屋仑|屋崙|圣克拉拉|聖克拉拉|费利蒙|弗里蒙特|阿什本|费尔法克斯|特拉华|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|休斯顿|休斯敦|休士頓|凤凰城|鳳凰城|波特兰|波特蘭|拉斯维加斯|拉斯維加斯|圣迭戈|水牛城|布法罗|亞特蘭大|亚特兰大|波士顿|波士頓|丹佛|迈阿密|邁阿密|费城|奥兰多|檀香山|夏威夷|阿拉斯加|俄勒冈|俄勒岡|俄亥俄|俄克拉何马|俄克拉荷马|德克萨斯|德克薩斯|得克萨斯|得州|德州|加州|加利福尼亚|加利福尼亞|弗吉尼亚|弗吉尼亞|维吉尼亚|維吉尼亞|佐治亚|佐治亞|新墨西哥|科罗拉多|科羅拉多|亚利桑那|亞利桑那|佛罗里达|伊利诺伊|伊利諾伊|马里兰|馬里蘭|马萨诸塞|馬薩諸塞|宾夕法尼亚|賓夕法尼亞|内华达|內華達|北卡罗来纳|(?<!South\s)(?<!Latin\s)(?<!Central\s)\bAmerica\b)|\bUS\d*\b|^(?:(?![\s\S]*(?:(?i:\b(?:Laos|LAO|Vientiane)\d*\b)|(?i:老挝)|(?i:老撾)|(?i:万象)|(?i:萬象)))[\s\S])*?\bLA\d*\b(?![\s\S]*(?:(?i:\b(?:Laos|LAO|Vientiane)\d*\b)|(?i:老挝)|(?i:老撾)|(?i:万象)|(?i:萬象)))|(?:\bNJ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])nj\d*\b)|(?:\bTX\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tx\d*\b)|\b(?:Phoenix|Buffalo)\d*\b),🇺🇸
+# 加拿大
+(?:(?i:\b(?:Canada|Canadian|Toronto|YYZ|YTO|Montreal|Vancouver|YVR|Quebec|Ottawa|Calgary|Edmonton|Telus|Rogers)\d*\b|加拿大|多伦多|多倫多|蒙特利尔|滿地可|温哥华|溫哥華|枫叶|楓葉|渥太华|渥太華|魁北克|卡尔加里|卡爾加里|卡加利|埃德蒙顿|愛民頓)|(?:\bCA\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ca\d*\b)|\b(?:CAN)\d*\b),🇨🇦
+# 百慕大
+(?:(?i:\b(?:Bermuda|BMU)\d*\b|百慕大|百慕達)|(?:\bBM\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bm\d*\b)),🇧🇲
+# 格陵兰
+(?:(?i:\b(?:Greenland|GRL|Nuuk|Godthåb|Godthab)\d*\b|格陵兰|格陵蘭)|(?:\bGL\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gl\d*\b)),🇬🇱
+# 圣皮埃尔和密克隆
+(?i:\b(?:Saint[-\s]*Pierre[-\s]*and[-\s]*Miquelon|Saint[-\s]*Pierre|St[-\s]*Pierre|SPM)\d*\b|圣皮埃尔和密克隆|聖皮埃爾和密克隆|圣皮埃尔|聖皮埃爾),🇵🇲
+# ==================== 东亚 ====================
+# 中国香港
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])港(?![㐀-䶿一-鿿豈-﫿])|\b(?:Hong[-\s]*Kong|HKG|HKSAR|HKT|HKBN|HGC|WTT|CMI|CMHK)\d*\b|香港|中港|深港|港澳)|(?:\bHK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])hk\d*\b)),🇭🇰
+# ==================== None ====================
+# 中国台湾
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])台(?![㐀-䶿一-鿿豈-﫿])|(?<![㐀-䶿一-鿿豈-﫿])臺(?![㐀-䶿一-鿿豈-﫿])|\b(?:Taiwan|TWN|Taipei|Taichung|Tainan|Kaohsiung|Taoyuan|Hsinchu|Changhua|Hinet|CHT|Chunghwa|TPE|KHH)\d*\b|台湾|台灣|臺灣|台北|臺北|台中|臺中|台南|臺南|台东|臺東|高雄|基隆|新北|新竹|苗栗|彰化|南投|云林|雲林|嘉义|嘉義|宜兰|宜蘭|花莲|花蓮|屏东|屏東|桃园|桃園|澎湖|中华电信|中華電信|台哥大|遠傳|远传|亚太电信|亞太電信)|(?:\bTW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tw\d*\b)),🇹🇼
+# 中国澳门
+(?:(?i:\b(?:Macao|Macau|CTM)\d*\b|澳门|澳門)|\bMO\d*\b),🇲🇴
+# 日本
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])日(?![㐀-䶿一-鿿豈-﫿])|\b(?:Japan|JPN|Tokyo|Osaka|Saitama|Sapporo|Fukuoka|Nagoya|Kyoto|Yokohama|Kobe|Hiroshima|Okinawa|Naha|Nagasaki|Sendai|Kawasaki|Chiba|Shizuoka|Hokkaido|Kyushu|NRT|KIX|TYO|FUK|NTT|IIJ|KDDI|Softbank|Biglobe|So[-\s]*net|OCN)\d*\b|日本|东京|東京|大阪|札幌|埼玉|福冈|福岡|名古屋|京都|横滨|橫濱|横浜|川崎|神户|神戶|广岛|廣島|冲绳|沖繩|那霸|那覇|千叶|千葉|仙台|静冈|靜岡|滨松|北海道|九州|长崎|長崎|筑波)|(?:\bJP\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])jp\d*\b)),🇯🇵
+# 朝鲜
+(?:(?i:\b(?:North[-\s]*Korea|DPRK|PRK|Pyongyang)\d*\b|朝鲜|朝鮮|北韩|北韓|平壤)|(?:\bKP\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kp\d*\b)),🇰🇵
+# 韩国
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])韩(?![㐀-䶿一-鿿豈-﫿])|(?<![㐀-䶿一-鿿豈-﫿])韓(?![㐀-䶿一-鿿豈-﫿])|\b(?:Korea|KOR|Seoul|Incheon|Busan|Daegu|Daejeon|Gwangju|ICN)\d*\b|韩国|韓國|韩國|南韩|南韓|首尔|首爾|仁川|釜山|大邱|大田|光州|蔚山|水原|京畿)|(?:\bKR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kr\d*\b)),🇰🇷
+# 中国大陆
+(?:(?i:\b(?:China|CHN|PRC|Mainland[-\s]*China|China[-\s]*Mainland|Beijing|Shanghai|Guangzhou|Shenzhen|Chengdu|Chongqing|Hangzhou|Nanjing|Wuhan|Xiamen|Qingdao|Jinan|Zhengzhou|Xi['’]?\s*an|Tianjin|Fuzhou|Changsha|Kunming|Hefei|Nanchang|Suzhou|Wuxi|Dalian|Harbin|Shenyang|Guiyang|Nanning|Lanzhou|Urumqi|Lhasa|Xining|Yinchuan|Hohhot|Shijiazhuang|Taiyuan|Haikou|Sanya|Dongguan|Foshan|Zhuhai|Wenzhou|Yiwu)\d*\b|中国|中國|回国|回國|大陆|大陸|内地|国内|國內|北京|上海|天津|重庆|重慶|河北|山西|内蒙古|內蒙古|辽宁|遼寧|吉林|黑龙江|黑龍江|江苏|江蘇|浙江|安徽|福建|江西|山东|山東|河南|湖北|湖南|广东|廣東|广西|廣西|海南|四川|贵州|貴州|云南|雲南|西藏|陕西|陝西|甘肃|甘肅|青海|宁夏|寧夏|新疆|广州|廣州|深圳|杭州|常州|徐州|青岛|青島|宁波|寧波|镇江|鎮江|成都|苏州|蘇州|无锡|無錫|南京|南通|泰州|武汉|武漢|长沙|長沙|郑州|鄭州|西安|福州|厦门|廈門|泉州|济南|濟南|温州|义乌|義烏|昆明|贵阳|貴陽|南宁|南寧|乌鲁木齐|烏魯木齊|拉萨|拉薩|兰州|蘭州|西宁|西寧|银川|銀川|呼和浩特|哈尔滨|哈爾濱|长春|長春|沈阳|沈陽|大连|大連|石家庄|石家莊|太原|合肥|南昌|烟台|煙台|威海|潍坊|濰坊|临沂|臨沂|洛阳|洛陽|桂林|三亚|三亞|海口|雄安|东莞|東莞|佛山|珠海|汕头|汕頭|中山|台州|唐山|保定|邯郸|邯鄲|开封|扬州|揚州|盐城|嘉兴|嘉興|绍兴|紹興|金华|金華|芜湖|蕪湖|赣州|贛州|淄博|宜昌|惠州|柳州|绵阳|綿陽|咸阳|咸陽|\bCN\d*GIA\b|\bback[-\s]*to[-\s]*(?:CN|China)\b)|(?:\bCN\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cn\d*\b)),🇨🇳
+# 蒙古
+(?:(?i:(?:(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])Монголулс(?![0-9A-Za-z]))|\b(?:Mongolia|MNG|Ulaanbaatar|Ulan[-\s]*Bator)\d*\b|蒙古|蒙古国|蒙古國|乌兰巴托|烏蘭巴托)|\bMN\d*\b),🇲🇳
+# ==================== 东南亚 ====================
+# 新加坡
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])新(?![㐀-䶿一-鿿豈-﫿])|\b(?:Singapore|SGP|SIN|Singtel|Singapura|Lion[-\s]*City|StarHub)\d*\b|新加坡|狮城|獅城|星洲|星国|星國)|(?:\bSG\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sg\d*\b)),🇸🇬
+# ==================== None ====================
+# 马来西亚
+(?:(?i:\b(?:Malaysia|MYS|Kuala[-\s]*Lumpur|Penang|Sabah|Sarawak|Johor|Labuan|Malacca|Ipoh|Kota[-\s]*Kinabalu|Putrajaya|Cyberjaya|Maxis)\d*\b|马来西亚|馬來西亞|马来|馬來|西马|西馬|东马|東馬|吉隆坡|槟城|檳城|沙巴|砂拉越|沙捞越|砂勞越|柔佛|新山|古晋|古晉|马六甲|馬六甲|怡保|亚庇|亞庇|纳闽|納閩|大[马馬](?!士))|(?:\bKL\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kl\d*\b)|(?:\bJB\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])jb\d*\b)|\bMY\d*\b),🇲🇾
+# 泰国
+(?:(?i:\b(?:Thailand|THA|Bangkok|BKK|Chiang[-\s]*Mai|Phuket|Pattaya|Chonburi|AIS)\d*\b|泰国|泰國|曼谷|清迈|清邁|普吉|芭提雅|春武里)|\bTH\d*\b),🇹🇭
+# 越南
+(?:(?i:\b(?:Viet[-\s]*Nam|VNM|Hanoi|Ha[-\s]*Noi|Ho[-\s]*Chi[-\s]*Minh|Saigon|Da[-\s]*Nang|Danang|Hai[-\s]*Phong|Nha[-\s]*Trang|FPT|Viettel|VNPT|SGN|HAN)\d*\b|越南|河内|河內|胡志明|西贡|西貢|岘港|峴港|海防|顺化|順化|芽庄|芽莊)|(?:\bVN\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])vn\d*\b)),🇻🇳
+# 菲律宾
+(?:(?i:\b(?:Philippines|Philippine|PHL|Manila|MNL|Cebu|Clark|Davao|Makati|PLDT|POH)\d*\b|菲律宾|菲律賓|马尼拉|馬尼拉|宿务|宿霧|克拉克|达沃|達沃|马卡蒂|馬卡蒂|帕赛|帕賽)|\bPH\d*\b),🇵🇭
+# 印度尼西亚
+(?i:\b(?:Indonesia|IDN|Jakarta|JKT|CGK|Surabaya|Bandung|Medan|Semarang|Yogyakarta|Bali|Batam|Makassar|Telkomsel|Indosat)\d*\b|印尼|印度尼西亚|印度尼西亞|雅加达|雅加達|泗水|万隆|萬隆|棉兰|棉蘭|日惹|巴厘|峇里|巴淡|三宝垄|三寶壟|锡江|錫江),🇮🇩
+# 柬埔寨
+(?:(?i:\b(?:Cambodia|KHM|Phnom[-\s]*Penh|Siem[-\s]*Reap|Sihanoukville)\d*\b|柬埔寨|金边|金邊|西港|西哈努克|暹粒|吴哥|吳哥)|(?:\bKH\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kh\d*\b)),🇰🇭
+# 老挝
+(?i:\b(?:Laos|LAO|Vientiane)\d*\b|老挝|老撾|万象|萬象),🇱🇦
+# 东帝汶
+(?i:\b(?:Timor|Timor[-\s]*Leste|TLS|Dili)\d*\b|东帝汶|東帝汶|帝力),🇹🇱
+# 缅甸
+(?i:\b(?:Myanmar|Burma|MMR|Yangon|Rangoon|Mandalay|Naypyidaw)\d*\b|缅甸|緬甸|仰光|曼德勒|内比都|內比都),🇲🇲
+# 文莱
+(?:(?i:\b(?:Brunei|BRN|Bandar[-\s]*Seri[-\s]*Begawan|BWN)\d*\b|文莱|文萊|汶莱|汶萊|斯里巴加湾|斯里巴加灣)|(?:\bBN\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bn\d*\b)),🇧🇳
+# ==================== 南亚、中亚与西亚 ====================
+# 孟加拉国
+(?:(?i:\b(?:Bangladesh|BGD|Dhaka|Chittagong|Chattogram|Bengal)\d*\b|孟加拉|孟加拉国|孟加拉國|达卡|達卡|吉大港)|(?:\bBD\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bd\d*\b)),🇧🇩
+# ==================== None ====================
+# 斯里兰卡
+(?:(?i:\b(?:Sri[-\s]*Lanka|LKA|Ceylon|Colombo)\d*\b|斯里兰卡|斯里蘭卡|科伦坡|可倫坡|可伦坡|科倫坡)|(?:\bLK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])lk\d*\b)),🇱🇰
+# 尼泊尔
+(?:(?i:\b(?:Nepal|NPL|Kathmandu|Katmandu)\d*\b|尼泊尔|尼泊爾|加德满都|加德滿都)|(?:\bNP\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])np\d*\b)),🇳🇵
+# 不丹
+(?i:\b(?:Bhutan|BTN|Thimphu)\d*\b|不丹|廷布),🇧🇹
+# 马尔代夫
+(?i:(?:\bMalé(?![0-9A-Za-z])|\bMale\d*\b)|\b(?:Maldives|MDV)\d*\b|马尔代夫|馬爾代夫|馬爾地夫|马累|馬累),🇲🇻
+# 阿富汗
+(?:(?i:\b(?:Afghanistan|AFG|Kabul)\d*\b|阿富汗|喀布尔|喀布爾)|(?:\bAF\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])af\d*\b)),🇦🇫
+# 巴基斯坦
+(?:(?i:\b(?:Pakistan|PAK|Islamabad|Karachi|Lahore)\d*\b|巴基斯坦|伊斯兰堡|伊斯蘭堡|卡拉奇|拉合尔|拉合爾)|(?:\bPK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pk\d*\b)),🇵🇰
+# 印度
+(?:(?i:\b(?:India|IND|Mumbai|Bombay|Chennai|Madras|Bangalore|Bengaluru|Hyderabad|Delhi|Pune|Kolkata|Calcutta)\d*\b|孟买|孟買|加尔各答|加爾各答|新德里|班加罗尔|班加羅爾|金奈|海得拉巴|斋浦尔|齋浦爾|浦那|贾坎德|泰米尔纳德|(?<![马馬])德里|印度(?!洋))|\bIN\d*\b),🇮🇳
+# 哈萨克斯坦
+(?:(?i:\b(?:Kazakhstan|Kazakh|KAZ|Almaty|Alma[-\s]*Ata|Astana|Nur[-\s]*Sultan|Nursultan|Shymkent|Kazakhtelecom)\d*\b|哈萨克|哈薩克|阿拉木图|阿拉木圖|阿斯塔纳|阿斯塔納|努尔苏丹|努爾蘇丹|奇姆肯特)|(?:\bKZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kz\d*\b)),🇰🇿
+# 乌兹别克斯坦
+(?:(?i:\b(?:Uzbekistan|Uzbek|UZB|Tashkent|Toshkent|Samarkand|Uztelecom)\d*\b|乌兹别克|乌茲別克|烏茲別克|塔什干|撒马尔罕|撒馬爾罕)|(?:\bUZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])uz\d*\b)),🇺🇿
+# 吉尔吉斯斯坦
+(?:(?i:\b(?:Kyrgyzstan|Kyrgyz|KGZ|Bishkek|Kyrgyztelecom)\d*\b|吉尔吉斯|吉爾吉斯|比什凯克|比什凱克)|(?:\bKG\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kg\d*\b)),🇰🇬
+# 塔吉克斯坦
+(?:(?i:\b(?:Tajikistan|Tajik|TJK|Dushanbe|Tajiktelecom)\d*\b|塔吉克|杜尚别|杜尚別)|(?:\bTJ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tj\d*\b)),🇹🇯
+# 土库曼斯坦
+(?:(?i:\b(?:Turkmenistan|Turkmen|TKM|Ashgabat|Asgabat)\d*\b|土库曼|土庫曼|阿什哈巴德)|(?:\bTM\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tm\d*\b)),🇹🇲
+# 格鲁吉亚
+(?:(?i:\b(?:Tbilisi|Batumi)\d*\b|格鲁吉亚|格魯吉亞|第比利斯|巴统|巴統|(?<!South\s)\bGeorgia\b)|(?:\bGE\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ge\d*\b)),🇬🇪
+# 亚美尼亚
+(?i:\b(?:Armenia|Yerevan|Erevan)\d*\b|亚美尼亚|亞美尼亞|埃里温|埃里溫|叶里温|葉里溫),🇦🇲
+# 阿塞拜疆
+(?:(?i:\b(?:Azerbaijan|Baku|AZE)\d*\b|阿塞拜疆|亞塞拜然|亚塞拜然|巴库|巴庫)|(?:\bAZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])az\d*\b)),🇦🇿
+# 伊朗
+(?:(?i:\b(?:Iran|IRN|Tehran)\d*\b|伊朗|德黑兰|德黑蘭)|(?:\bIR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ir\d*\b)),🇮🇷
+# 伊拉克
+(?:(?i:\b(?:Iraq|IRQ|Baghdad)\d*\b|伊拉克|巴格达|巴格達)|(?:\bIQ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])iq\d*\b)),🇮🇶
+# 叙利亚
+(?:(?i:\b(?:Syria|SYR|Damascus)\d*\b|叙利亚|敘利亞|大马士革|大馬士革)|(?:\bSY\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sy\d*\b)),🇸🇾
+# 黎巴嫩
+(?:(?i:\b(?:Lebanon|LBN|Beirut)\d*\b|黎巴嫩|贝鲁特|貝魯特)|\bLB\d*\b),🇱🇧
+# 以色列
+(?:(?i:\b(?:Israel|ISR|Tel[-\s]*Aviv|Jerusalem|TLV|Haifa)\d*\b|以色列|特拉维夫|特拉維夫|耶路撒冷|海法)|\bIL\d*\b),🇮🇱
+# 约旦
+(?:(?i:\b(?:Jordan|JOR|Amman)\d*\b|约旦|約旦|安曼)|(?:\bJO\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])jo\d*\b)),🇯🇴
+# 沙特阿拉伯
+(?:(?i:\b(?:Saudi|Saudi[-\s]*Arabia|Arabia|SAU|KSA|Riyadh|Jeddah|Dammam)\d*\b|沙特|沙特阿拉伯|沙烏地|利雅得|利雅德|吉达|吉達|达曼|達曼)|(?:\bSA\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sa\d*\b)),🇸🇦
+# 阿联酋
+(?:(?i:\b(?:U\.?A\.?E|United[-\s]*Arab[-\s]*Emirates|Dubai|Abu[-\s]*Dhabi|Sharjah|DXB|AUH|Etisalat)\d*\b|阿联酋|阿聯酋|阿拉伯联合酋长国|阿拉伯聯合酋長國|迪拜|杜拜|阿布扎比|阿布達比|沙迦)|\bAE\d*\b),🇦🇪
+# 科威特
+(?:(?i:\b(?:Kuwait|KWT|KWI)\d*\b|科威特|科威特城)|(?:\bKW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])kw\d*\b)),🇰🇼
+# 巴林
+(?:(?i:\b(?:Bahrain|BHR|Manama)\d*\b|巴林|麦纳麦|麥納麥)|(?:\bBH\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bh\d*\b)),🇧🇭
+# 卡塔尔
+(?i:\b(?:Qatar|QAT|Doha|DOH)\d*\b|卡塔尔|卡達|多哈),🇶🇦
+# 阿曼
+(?i:\b(?:Oman|OMN|Muscat)\d*\b|阿曼|马斯喀特|馬斯喀特),🇴🇲
+# 也门
+(?:(?i:\b(?:Yemen|YEM|Sana['’]?\s*a)\d*\b|也门|也門|萨那|薩那)|(?:\bYE\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ye\d*\b)),🇾🇪
+# 巴勒斯坦
+(?i:\b(?:Palestine|Palestinian|PSE|Gaza|Ramallah)\d*\b|巴勒斯坦|加沙|拉姆安拉),🇵🇸
+# 土耳其
+(?:(?i:\b(?:Turkey|Türkiye|Turkiye|Turkish|TUR|Istanbul|Ankara|Izmir|Türk[-\s]*Telekom|Turk[-\s]*Telekom)\d*\b|土耳其|安卡拉|伊斯坦布尔|伊斯坦堡)|(?:\bTR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tr\d*\b)),🇹🇷
+# 塞浦路斯
+(?:(?i:\b(?:Cyprus|CYP|Nicosia|Limassol)\d*\b|塞浦路斯|尼科西亚|利马索尔)|(?:\bCY\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cy\d*\b)),🇨🇾
+# ==================== 欧洲 ====================
+# 英国
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])英(?![㐀-䶿一-鿿豈-﫿])|\b(?:United[-\s]*Kingdom|GBR|England|Scotland|Great[-\s]*Britain|Britain|English|London|Manchester|Liverpool|Birmingham|Leeds|Edinburgh|Glasgow|Bristol|Coventry|Newcastle|Southampton|Portsmouth|Sheffield|Cardiff|Belfast|LHR|LGW|British[-\s]*Telecom)\d*\b|英国|英國|英格兰|英格蘭|苏格兰|蘇格蘭|威尔士|威爾斯|威爾士|北爱尔兰|北愛爾蘭|伦敦|倫敦|曼彻斯特|曼徹斯特|利物浦|伯明翰|爱丁堡|愛丁堡|格拉斯哥|布里斯托|雷丁|考文垂|纽卡斯尔|紐卡斯爾|南安普顿|南安普頓|朴茨茅斯|谢菲尔德|謝菲爾德|卡迪夫|加的夫|贝尔法斯特|貝爾法斯特|\bBritish(?!\s+(?:Virgin|Indian))\b|(?<!South\s)\bWales\b|(?<!伯)利[兹茲])|(?:\bUK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])uk\d*\b)|(?:\bGB\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gb\d*\b)|\b(?:Reading)\d*\b),🇬🇧
+# ==================== None ====================
+# 爱尔兰
+(?:(?i:\b(?:Ireland|IRL|Dublin|DUB|Galway|Limerick)\d*\b|爱尔兰|愛爾蘭|都柏林|科克|高威)|\bIE\d*\b|\b(?:Cork)\d*\b),🇮🇪
+# 法国
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])法(?![㐀-䶿一-鿿豈-﫿])|\b(?:France|Paris|Marseille|Lyon|Roubaix|Strasbourg|CDG|ORY|FRA)\d*\b|法国|法國|巴黎|马赛|里昂|鲁贝|魯貝|斯特拉斯堡|\bFrench(?!\s+(?:Guiana|Polynesia|Southern))\b|(?<![威突翰])尼斯)|(?:\bFR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])fr\d*\b)|\b(?:Nice)\d*\b),🇫🇷
+# 德国
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])德(?![㐀-䶿一-鿿豈-﫿])|\b(?:Germany|German|DEU|Berlin|Munich|Frankfurt|Hamburg|Dresden|Düsseldorf|Dusseldorf|Cologne|Köln|Koln|Stuttgart|Nuremberg|Leipzig|Duisburg|Falkenstein)\d*\b|德国|德國|德意志|中德|柏林|慕尼黑|法兰克福|法蘭克福|汉堡|德累斯顿|杜塞尔多夫|杜塞爾多夫|科隆|斯图加特|纽伦堡|紐倫堡|莱比锡|杜伊斯堡|法尔肯施泰因)|\bDE\d*\b),🇩🇪
+# 荷兰
+(?:(?i:\b(?:Netherlands|NLD|Holland|Dutch|Amsterdam|AMS|Rotterdam|The[-\s]*Hague)\d*\b|荷兰|荷蘭|尼德兰|尼德蘭|阿姆斯特丹|鹿特丹|海牙)|(?:\bNL\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])nl\d*\b)),🇳🇱
+# 比利时
+(?i:\b(?:Belgium|BEL|Brussels|Bruxelles|Antwerp)\d*\b|比利时|比利時|布鲁塞尔|布魯塞爾|安特卫普|安特衛普),🇧🇪
+# 卢森堡
+(?:(?i:\b(?:Luxembourg|Luxemburg|LUX)\d*\b|卢森堡|盧森堡)|(?:\bLU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])lu\d*\b)),🇱🇺
+# 瑞士
+(?:(?i:\b(?:Switzerland|Swiss|CHE|Zürich|Zurich|Geneva|Bern|Basel|ZRH)\d*\b|瑞士|苏黎世|蘇黎世|日内瓦|日內瓦|伯尔尼|伯爾尼|巴塞尔|巴塞爾)|(?:\bCH\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ch\d*\b)),🇨🇭
+# 奥地利
+(?i:\b(?:Austria|AUT|Vienna|Wien|Graz|Linz|VIE)\d*\b|奥地利|奧地利|维也纳|維也納|格拉茨|林茨),🇦🇹
+# 西班牙
+(?:(?i:\b(?:Spanish|ESP|Madrid|Barcelona|Valencia|Seville|Sevilla|Canary[-\s]*Islands|Canarias|Tenerife|BCN)\d*\b|马德里|巴塞罗那|巴塞羅那|巴塞隆拿|瓦伦西亚|瓦倫西亞|塞维利亚|塞維利亞|加那利|加纳利|特内里费|西班牙(?!港)|(?<!of\s)\bSpain\b)|\bES\d*\b),🇪🇸
+# 葡萄牙
+(?:(?i:\b(?:Portugal|Portuguese|PRT|Lisbon|Lisboa|Oporto|Madeira|Azores)\d*\b|葡萄牙|波尔图|波爾圖|马德拉|亚速尔|(?<!布)里斯本)|(?:\bPT\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pt\d*\b)),🇵🇹
+# 罗马尼亚
+(?:(?i:\b(?:Romania|Romanian|ROU|Bucharest|București|Bucuresti|OTP)\d*\b|罗马尼亚|羅馬尼亞|布加勒斯特)|(?:\bRO\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ro\d*\b)),🇷🇴
+# 意大利
+(?i:\b(?:Italy|Italia|Italian|ITA|Rome|Roma|Milan|Milano|Turin|Torino|Naples|Napoli|Florence|Firenze|Palermo|FCO|MXP)\d*\b|意大利|義大利|罗马|羅馬|米兰|米蘭|都灵|都靈|那不勒斯|佛罗伦萨|佛羅倫斯|巴勒莫|威尼斯),🇮🇹
+# 希腊
+(?:(?i:\b(?:Greece|Greek|GRC|Athens|Thessaloniki)\d*\b|希腊|希臘|雅典|塞萨洛尼基|塞薩洛尼基)|(?:\bGR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gr\d*\b)),🇬🇷
+# 克罗地亚
+(?:(?i:\b(?:Croatia|Croatian|HRV|Zagreb)\d*\b|克罗地亚|克羅地亞|克羅埃西亞|萨格勒布|薩格勒布)|(?:\bHR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])hr\d*\b)|\b(?:Split)\d*\b),🇭🇷
+# 斯洛文尼亚
+(?:(?i:\b(?:Slovenia|Slovenian|SVN|Ljubljana)\d*\b|斯洛文尼亚|斯洛文尼亞|卢布尔雅那|盧布爾雅那)|\bSI\d*\b),🇸🇮
+# 斯洛伐克
+(?i:\b(?:Slovakia|Slovensko|Slovak|SVK|Bratislava)\d*\b|斯洛伐克|布拉迪斯拉发|布拉迪斯拉瓦),🇸🇰
+# 捷克
+(?:(?i:\b(?:Czechia|Czech[-\s]*Republic|Czech|CZE|Prague|Praha|PRG)\d*\b|捷克|布拉格)|(?:\bCZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cz\d*\b)),🇨🇿
+# 波兰
+(?:(?i:\b(?:Poland|POL|Warsaw|Warszawa|WAW|Kraków|Krakow|Gdańsk|Gdansk)\d*\b|波兰|波蘭|华沙|克拉科夫|格但斯克)|(?:\bPL\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pl\d*\b)|\b(?:Polish)\d*\b),🇵🇱
+# 匈牙利
+(?:(?i:\b(?:Hungary|Hungarian|HUN|Budapest)\d*\b|匈牙利|布达佩斯)|(?:\bHU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])hu\d*\b)),🇭🇺
+# 保加利亚
+(?:(?i:\b(?:Bulgaria|Bulgarian|BGR|Sofia)\d*\b|保加利亚|保加利亞|索菲亚|索菲亞)|(?:\bBG\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bg\d*\b)),🇧🇬
+# 塞尔维亚
+(?:(?i:\b(?:Serbia|Serbian|SRB|Belgrade|Beograd)\d*\b|塞尔维亚|塞爾維亞|贝尔格莱德|貝爾格勒)|(?:\bRS\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])rs\d*\b)),🇷🇸
+# 波黑
+(?:(?i:\b(?:Bosnia|Herzegovina|BIH|Sarajevo)\d*\b|波黑|波士尼亚与赫塞哥维纳|波斯尼亚和黑塞哥维那|波士尼亞與赫塞哥維納|萨拉热窝|塞拉耶佛)|(?:\bBA\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ba\d*\b)),🇧🇦
+# 黑山
+(?i:\b(?:Montenegro|MNE|Podgorica)\d*\b|黑山|蒙特内哥罗|蒙特內哥羅|門的內哥羅|波德戈里察),🇲🇪
+# 北马其顿
+(?i:\b(?:Macedonia|North[-\s]*Macedonia|Macedonian|MKD|Skopje)\d*\b|北马其顿|北馬其頓|马其顿|馬其頓|斯科普里),🇲🇰
+# 阿尔巴尼亚
+(?i:\b(?:Albania|Albanian|ALB|Tirana)\d*\b|阿尔巴尼亚|阿爾巴尼亞|地拉那),🇦🇱
+# 科索沃
+(?:(?i:\b(?:Kosovo|Pristina)\d*\b|科索沃|普里什蒂纳|普里斯提納)|(?:\bXK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])xk\d*\b)),🇽🇰
+# 马耳他
+(?:(?i:\b(?:Malta|Maltese|MLT|Valletta)\d*\b|马耳他|馬耳他|瓦莱塔|瓦萊塔)|(?:\bMT\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])mt\d*\b)),🇲🇹
+# 摩纳哥
+(?i:\b(?:Monaco|MCO|Monte[-\s]*Carlo)\d*\b|摩纳哥|摩納哥|蒙特卡洛|蒙地卡羅),🇲🇨
+# 梵蒂冈
+(?i:\b(?:Vatican|Holy[-\s]*See)\d*\b|梵蒂冈|梵蒂岡),🇻🇦
+# 圣马力诺
+(?i:\b(?:San[-\s]*Marino|SMR)\d*\b|圣马力诺|聖馬力諾|圣马利诺),🇸🇲
+# 安道尔
+(?i:\b(?:Andorra)\d*\b|安道尔|安道爾),🇦🇩
+# 列支敦士登
+(?i:\b(?:Liechtenstein|Vaduz)\d*\b|列支敦士登|瓦杜兹|瓦杜茲),🇱🇮
+# 冰岛
+(?:(?i:\b(?:Iceland|Icelandic|ISL|Reykjavík|Reykjavik|KEF)\d*\b|冰岛|冰島|雷克雅未克|雷克雅維克)|\bIS\d*\b),🇮🇸
+# 挪威
+(?i:\b(?:Norway|Norwegian|NOR|Oslo|Bergen|OSL)\d*\b|挪威|奥斯陆|奧斯陸|卑尔根|卑爾根),🇳🇴
+# 瑞典
+(?:(?i:\b(?:Sweden|Swedish|SWE|Stockholm|Gothenburg|ARN)\d*\b|瑞典|斯德哥尔摩|斯德哥爾摩|哥德堡)|\bSE\d*\b),🇸🇪
+# 丹麦
+(?:(?i:\b(?:Denmark|Danish|DNK|Copenhagen|CPH)\d*\b|丹麦|丹麥|哥本哈根)|(?:\bDK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])dk\d*\b)),🇩🇰
+# 芬兰
+(?:(?i:\b(?:Finland|Finnish|FIN|Helsinki)\d*\b|芬兰|芬蘭|赫尔辛基|赫爾辛基)|\bFI\d*\b),🇫🇮
+# 爱沙尼亚
+(?:(?i:\b(?:Estonia|Estonian|Tallinn|TLL)\d*\b|爱沙尼亚|愛沙尼亞|塔林)|(?:\bEE\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ee\d*\b)),🇪🇪
+# 拉脱维亚
+(?:(?i:\b(?:Latvia|Latvian|LVA|Riga|RIX)\d*\b|拉脱维亚|拉脫維亞|拉脫维亚|里加)|(?:\bLV\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])lv\d*\b)),🇱🇻
+# 立陶宛
+(?:(?i:\b(?:Lithuania|Lithuanian|LTU|Lietuva|Lietuvos|Vilnius|VNO)\d*\b|立陶宛|维尔纽斯|維爾紐斯)|(?:\bLT\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])lt\d*\b)),🇱🇹
+# 白俄罗斯
+(?i:\b(?:Belarus|Belarusian|BLR|Minsk|MSQ)\d*\b|白俄罗斯|白俄羅斯|白罗斯|白俄羅斯|白俄|明斯克),🇧🇾
+# 乌克兰
+(?:(?i:\b(?:Ukraine|Ukrainian|UKR|Kyiv|Kiev)\d*\b|乌克兰|烏克蘭|基辅|基輔)|(?:\bUA\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ua\d*\b)),🇺🇦
+# 摩尔多瓦
+(?i:\b(?:Moldova|Moldovan|MDA|Chișinău|Chisinau|Kishinev)\d*\b|摩尔多瓦|摩爾多瓦|基希讷乌|基希訥烏),🇲🇩
+# 俄罗斯
+(?:(?i:(?<![㐀-䶿一-鿿豈-﫿])俄(?![㐀-䶿一-鿿豈-﫿])|\b(?:Russia|Russian|RUS|Moscow|Moskva|Petersburg|St[-\s]*Petersburg|Novosibirsk|Yekaterinburg|Kazan|Khabarovsk|Vladivostok|Kaliningrad|Siberia|SVO|MOW)\d*\b|俄罗斯|俄羅斯|俄国|俄國|莫斯科|圣彼得堡|聖彼得堡|新西伯利亚|新西伯利亞|叶卡捷琳堡|葉卡捷琳堡|喀山|哈巴罗夫斯克|伯力|海参崴|海參崴|符拉迪沃斯托克|加里宁格勒|加里寧格勒|西伯利亚|西伯利亞)|(?:\bRU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ru\d*\b)),🇷🇺
+# 法罗群岛
+(?i:\b(?:Faroe[-\s]*Islands|Faroe|FRO|Tórshavn|Torshavn)\d*\b|法罗群岛|法羅群島),🇫🇴
+# 直布罗陀
+(?:(?i:\b(?:Gibraltar)\d*\b|直布罗陀|直布羅陀)|(?:\bGI\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gi\d*\b)),🇬🇮
+# 马恩岛
+(?:(?i:\b(?:Isle[-\s]*of[-\s]*Man|Mann)\d*\b|马恩岛|馬恩島|曼岛|曼島)|\bIM\d*\b),🇮🇲
+# 泽西岛
+(?:(?i:\b(?:Jersey)\d*\b|泽西岛|澤西島|泽西|澤西)|\bJE\d*\b),🇯🇪
+# 根西岛
+(?:(?i:\b(?:Guernsey)\d*\b|根西岛|根西島|根西|格恩西)|(?:\bGG\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gg\d*\b)),🇬🇬
+# 奥兰群岛
+(?:(?i:\b(?:Aland[-\s]*Islands|Aland)\d*\b|奥兰|奧蘭|奥兰群岛|奧蘭群島)|(?:\bAX\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ax\d*\b)),🇦🇽
+# 斯瓦尔巴和扬马延
+(?i:\b(?:Svalbard|SJM|Longyearbyen)\d*\b|斯瓦尔巴|斯瓦爾巴|朗伊尔城),🇸🇯
+# ==================== 大洋洲 ====================
+# 澳大利亚
+(?:(?i:\b(?:Australia|Australian|AUS|Sydney|Melbourne|Brisbane|Perth|Adelaide|Canberra|Gold[-\s]*Coast|New[-\s]*South[-\s]*Wales|Tasmania|SYD|MEL|Telstra|Optus|Exetel|Superloop)\d*\b|澳大利亚|澳大利亞|澳洲|悉尼|雪梨|墨尔本|墨爾本|布里斯班|布里斯本|珀斯|阿德莱德|阿德萊德|堪培拉|坎培拉|黄金海岸|黃金海岸|塔斯马尼亚|塔斯馬尼亞)|\bAU\d*\b),🇦🇺
+# ==================== None ====================
+# 新西兰
+(?:(?i:\b(?:New[-\s]*Zealand|NZL|Auckland|Wellington|Christchurch)\d*\b|新西兰|纽西兰|紐西蘭|新西蘭|奥克兰|奧克蘭|惠灵顿|惠靈頓|基督城)|(?:\bNZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])nz\d*\b)),🇳🇿
+# 巴布亚新几内亚
+(?:(?i:\b(?:Papua[-\s]*New[-\s]*Guinea|Papua|New[-\s]*Guinea|Port[-\s]*Moresby)\d*\b|巴布亚新几内亚|巴布亞紐幾內亞|巴布亚|巴布亞|新几内亚|新幾內亞|莫尔兹比港)|(?:\bPG\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pg\d*\b)),🇵🇬
+# 斐济
+(?:(?i:\b(?:Fiji|FJI|Suva)\d*\b|斐济|斐濟|苏瓦)|(?:\bFJ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])fj\d*\b)),🇫🇯
+# 瑙鲁
+(?:(?i:\b(?:Nauru|NRU)\d*\b|瑙鲁|諾魯)|(?:\bNR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])nr\d*\b)),🇳🇷
+# 基里巴斯
+(?:(?i:\b(?:Kiribati|KIR|Tarawa)\d*\b|基里巴斯|吉里巴斯)|(?:\bKI\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ki\d*\b)),🇰🇮
+# 马绍尔群岛
+(?:(?i:\b(?:Marshall[-\s]*Islands|Marshall|MHL|Majuro)\d*\b|马绍尔群岛|馬紹爾群島|马绍尔|馬紹爾)|(?:\bMH\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])mh\d*\b)),🇲🇭
+# 密克罗尼西亚联邦
+(?:(?i:\b(?:Micronesia|FSM|Palikir)\d*\b|密克罗尼西亚|密克羅尼西亞)|(?:\bFM\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])fm\d*\b)),🇫🇲
+# 帕劳
+(?:(?i:\b(?:Palau|PLW)\d*\b|帕劳|帕勞)|(?:\bPW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pw\d*\b)),🇵🇼
+# 库克群岛
+(?:(?i:\b(?:Cook[-\s]*Islands|COK|Rarotonga)\d*\b|库克群岛|庫克群島)|(?:\bCK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ck\d*\b)),🇨🇰
+# 纽埃
+(?:(?i:\b(?:Niue)\d*\b|纽埃|紐埃)|\bNU\d*\b),🇳🇺
+# 托克劳
+(?:(?i:\b(?:Tokelau)\d*\b|托克劳|托克勞)|(?:\bTK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tk\d*\b)),🇹🇰
+# 瓦利斯和富图纳
+(?:(?i:\b(?:Wallis[-\s]*and[-\s]*Futuna|Wallis|Futuna)\d*\b|瓦利斯和富图纳|瓦利斯和富圖納)|(?:\bWF\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])wf\d*\b)),🇼🇫
+# 皮特凯恩群岛
+(?:(?i:\b(?:Pitcairn|PCN)\d*\b|皮特凯恩|皮特凱恩|皮特肯)|(?:\bPN\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pn\d*\b)),🇵🇳
+# 新喀里多尼亚
+(?:(?i:\b(?:New[-\s]*Caledonia|NCL|Nouméa|Noumea)\d*\b|新喀里多尼亚|新喀里多尼亞|努美阿|努美亞)|(?:\bNC\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])nc\d*\b)),🇳🇨
+# 法属波利尼西亚
+(?:(?i:\b(?:French[-\s]*Polynesia|Tahiti|PYF)\d*\b|法属波利尼西亚|法屬玻里尼西亞|大溪地|塔希提)|(?:\bPF\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])pf\d*\b)),🇵🇫
+# 圣诞岛
+(?:(?i:\b(?:Christmas[-\s]*Island|CXR)\d*\b|圣诞岛|聖誕島)|(?:\bCX\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cx\d*\b)),🇨🇽
+# 科科斯（基林）群岛
+(?:(?i:\b(?:Cocos[-\s]*Islands|Cocos|Keeling|CCK)\d*\b|科科斯群岛|科科斯群島|可可斯群岛|基林群岛)|\bCC\d*\b),🇨🇨
+# 诺福克岛
+(?:(?i:\b(?:Norfolk[-\s]*Island|NFK)\d*\b|诺福克岛|諾福克島)|(?:\bNF\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])nf\d*\b)),🇳🇫
+# 萨摩亚
+(?i:\b(?:Samoa|WSM|Apia)\d*\b|萨摩亚|薩摩亞|阿皮亚),🇼🇸
+# 瓦努阿图
+(?:(?i:\b(?:Vanuatu|VUT|Port[-\s]*Vila)\d*\b|瓦努阿图|萬那杜|维拉港|維拉港)|(?:\bVU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])vu\d*\b)),🇻🇺
+# 所罗门群岛
+(?:(?i:\b(?:Solomon[-\s]*Islands|Solomon|SLB|Honiara)\d*\b|所罗门群岛|所羅門群島|所罗门|所羅門)|(?:\bSB\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sb\d*\b)),🇸🇧
+# 汤加
+(?i:\b(?:Tonga|Nuku['’]?\s*alofa)\d*\b|汤加|湯加),🇹🇴
+# 图瓦卢
+(?i:\b(?:Tuvalu|TUV|Funafuti)\d*\b|图瓦卢|圖瓦盧|富纳富提),🇹🇻
+# 英属印度洋领地
+(?:(?i:\b(?:British[-\s]*Indian[-\s]*Ocean[-\s]*Territory|Diego[-\s]*Garcia)\d*\b|英属印度洋领地|英屬印度洋領地|迪戈加西亚)|(?:\bIO\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])io\d*\b)),🇮🇴
+# ==================== 非洲 ====================
+# 南非
+(?:(?i:\b(?:South[-\s]*Africa|ZAF|RSA|Johannesburg|JNB|Cape[-\s]*Town|Durban|Pretoria)\d*\b|南非|约翰内斯堡|約翰內斯堡|约翰尼斯堡|开普敦|開普敦|德班|比勒陀利亚|比勒陀利亞)|(?:\bZA\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])za\d*\b)),🇿🇦
+# ==================== None ====================
+# 埃及
+(?i:\b(?:Egypt|Egyptian|EGY|Cairo|CAI)\d*\b|埃及|开罗|開羅),🇪🇬
+# 阿尔及利亚
+(?:(?i:\b(?:Algeria|Algerian|DZA|Algiers|Alger)\d*\b|阿尔及利亚|阿爾及利亞|阿尔及尔|阿爾及爾)|(?:\bDZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])dz\d*\b)),🇩🇿
+# 突尼斯
+(?:(?i:\b(?:Tunisia|Tunisian|TUN)\d*\b|突尼斯|突尼西亞)|(?:\bTN\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tn\d*\b)),🇹🇳
+# 摩洛哥
+(?i:\b(?:Morocco|Moroccan|MAR|Casablanca|Rabat)\d*\b|摩洛哥|卡萨布兰卡|卡薩布蘭卡|拉巴特),🇲🇦
+# 利比亚
+(?i:\b(?:Libya|Libyan|LBY|Tripoli)\d*\b|利比亚|利比亞|的黎波里),🇱🇾
+# 南苏丹
+(?i:\b(?:South[-\s]*Sudan|SSD|Juba)\d*\b|南苏丹|南蘇丹|朱巴),🇸🇸
+# 苏丹
+(?i:\b(?:Sudan|Sudanese|SDN|Khartoum)\d*\b|苏丹|蘇丹|喀土穆),🇸🇩
+# 埃塞俄比亚
+(?i:\b(?:Ethiopia|Ethiopian|ETH|Addis[-\s]*Ababa)\d*\b|埃塞俄比亚|埃塞俄比亞|衣索比亚|衣索比亞|亚的斯亚贝巴|亞的斯亞貝巴),🇪🇹
+# 肯尼亚
+(?:(?i:\b(?:Kenya|Kenyan|KEN|Nairobi|NBO)\d*\b|肯尼亚|肯尼亞|内罗毕|奈洛比|內羅畢)|(?:\bKE\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ke\d*\b)),🇰🇪
+# 尼日利亚
+(?:(?i:\b(?:Nigeria|Nigerian|NGA|Lagos|Abuja)\d*\b|尼日利亚|奈及利亞|尼日利亞|拉各斯|阿布贾|阿布賈)|(?:\bNG\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ng\d*\b)),🇳🇬
+# 加纳
+(?i:\b(?:Ghana|Ghanaian|GHA|Accra)\d*\b|加纳|迦納|加納|阿克拉),🇬🇭
+# 科特迪瓦
+(?i:\b(?:Ivory[-\s]*Coast|Côte[-\s]*d['’]?\s*Ivoire|Cote[-\s]*d['’]?\s*Ivoire|CIV|Abidjan)\d*\b|科特迪瓦|象牙海岸|阿比让|阿比讓),🇨🇮
+# 塞内加尔
+(?i:\b(?:Senegal|Senegalese|SEN|Dakar|DKR)\d*\b|塞内加尔|塞內加爾|达喀尔|達喀爾),🇸🇳
+# 尼日尔
+(?:(?i:\b(?:Niger|NER|Niamey)\d*\b|尼日尔|尼日爾|尼亚美)|\bNE\d*\b),🇳🇪
+# 索马里
+(?i:\b(?:Somalia|Somali|Somaliland|SOM|Mogadishu)\d*\b|索马里|索馬里|索馬利亞|摩加迪沙|摩加迪休),🇸🇴
+# 马里
+(?i:\b(?:Mali|MLI|Bamako)\d*\b|巴马科|(?<![索拉])(?:马|馬)[里裏]),🇲🇱
+# 刚果（布）
+(?i:\b(?:Congo[-\s]*Brazzaville|Brazzaville|COG)\d*\b|刚果布|刚果共和国|布拉柴维尔|布拉柴維爾|(?<!Democratic\s)Republic\s+of\s+the\s+Congo|刚果\s*[（(]\s*布|剛果\s*[（(]\s*布|\bCongo\s*[（(]\s*Brazzaville),🇨🇬
+# 刚果（金）
+(?i:\b(?:DRC|DR[-\s]*Congo|Democratic[-\s]*Republic[-\s]*of[-\s]*the[-\s]*Congo|Kinshasa|COD)\d*\b|刚果金|金沙萨|金沙薩|刚果(?!\s*[（(]\s*布)|剛果(?!\s*[（(]\s*布)|\bCongo\b(?!\s*[（(]\s*Brazzaville)),🇨🇩
+# 喀麦隆
+(?:(?i:(?:\bYaoundé(?![0-9A-Za-z])|\bYaounde\d*\b)|\b(?:Cameroon|CMR|Douala)\d*\b|喀麦隆|喀麥隆|雅温得|雅溫得)|\bCM\d*\b),🇨🇲
+# 加蓬
+(?i:\b(?:Gabon|GAB|Libreville)\d*\b|加蓬|加彭|利伯维尔|利伯維爾),🇬🇦
+# 中非
+(?i:\b(?:Central[-\s]*African[-\s]*Republic|Central[-\s]*African|CAF|Bangui)\d*\b|中非|班吉),🇨🇫
+# 乍得
+(?:(?i:\b(?:Chad|TCD|N['’]?\s*Djamena)\d*\b|乍得|恩贾梅纳|恩賈梅納)|(?:\bTD\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])td\d*\b)),🇹🇩
+# 布基纳法索
+(?i:\b(?:Burkina[-\s]*Faso|Burkina|BFA|Ouagadougou)\d*\b|布基纳法索|布吉納法索|瓦加杜古),🇧🇫
+# 贝宁
+(?i:\b(?:Benin|BEN|Cotonou|Porto[-\s]*Novo)\d*\b|贝宁|貝南|貝寧|科托努),🇧🇯
+# 利比里亚
+(?i:\b(?:Liberia|Liberian|LBR|Monrovia)\d*\b|利比里亚|賴比瑞亞|利比里亞|蒙罗维亚|蒙羅維亞),🇱🇷
+# 塞拉利昂
+(?i:\b(?:Sierra[-\s]*Leone|SLE|Freetown)\d*\b|塞拉利昂|獅子山|弗里敦),🇸🇱
+# 赤道几内亚
+(?i:\b(?:Equatorial[-\s]*Guinea|GNQ|Malabo)\d*\b|赤道几内亚|赤道幾內亞|马拉博),🇬🇶
+# 几内亚比绍
+(?i:\b(?:Guinea[-\s]*Bissau|GNB|Bissau)\d*\b|几内亚比绍|幾內亞比紹|比绍|比紹),🇬🇼
+# 几内亚
+(?i:\b(?:Guinea|GIN|Conakry)\d*\b|几内亚|幾內亞|科纳克里|科納克里),🇬🇳
+# 厄立特里亚
+(?i:\b(?:Eritrea|Eritrean|ERI|Asmara)\d*\b|厄立特里亚|厄立特里亞|厄利垂亞|阿斯马拉|阿斯馬拉),🇪🇷
+# 吉布提
+(?i:\b(?:Djibouti|DJI)\d*\b|吉布提|吉布堤),🇩🇯
+# 斯威士兰
+(?:(?i:\b(?:Eswatini|Swaziland|SWZ|Mbabane)\d*\b|斯威士兰|斯威士蘭|埃斯瓦蒂尼|姆巴巴内)|(?:\bSZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sz\d*\b)),🇸🇿
+# 莱索托
+(?:(?i:\b(?:Lesotho|LSO|Maseru)\d*\b|莱索托|賴索托|马塞卢)|(?:\bLS\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ls\d*\b)),🇱🇸
+# 卢旺达
+(?:(?i:\b(?:Rwanda|Rwandan|RWA|Kigali)\d*\b|卢旺达|盧安達|基加利)|(?:\bRW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])rw\d*\b)),🇷🇼
+# 布隆迪
+(?i:\b(?:Burundi|BDI|Bujumbura|Gitega)\d*\b|布隆迪|布瓊布拉),🇧🇮
+# 马达加斯加
+(?:(?i:\b(?:Madagascar|MDG|Antananarivo)\d*\b|马达加斯加|馬達加斯加|安塔那那利佛)|\bMG\d*\b),🇲🇬
+# 马拉维
+(?i:\b(?:Malawi|MWI|Lilongwe)\d*\b|马拉维|馬拉威|利隆圭),🇲🇼
+# 毛里塔尼亚
+(?i:\b(?:Mauritania|MRT|Nouakchott)\d*\b|毛里塔尼亚|茅利塔尼亞|毛里塔尼亞|努瓦克肖特),🇲🇷
+# 毛里求斯
+(?:(?i:\b(?:Mauritius|MUS|Port[-\s]*Louis)\d*\b|毛里求斯|模里西斯|路易港)|\bMU\d*\b),🇲🇺
+# 莫桑比克
+(?:(?i:\b(?:Mozambique|MOZ|Maputo)\d*\b|莫桑比克|莫三比克|马普托)|(?:\bMZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])mz\d*\b)),🇲🇿
+# 纳米比亚
+(?:(?i:\b(?:Namibia|Namibian|NAM|Windhoek)\d*\b|纳米比亚|納米比亞|温得和克)|\bNA\d*\b),🇳🇦
+# 塞舌尔
+(?i:\b(?:Seychelles|SYC|Mahe)\d*\b|塞舌尔|塞席爾|马埃岛|馬埃島),🇸🇨
+# 圣多美和普林西比
+(?i:(?:\bSão[-\s]*Tomé(?![0-9A-Za-z])|\bSao[-\s]*Tome\d*\b)|\b(?:STP)\d*\b|圣多美和普林西比|聖多美普林西比|圣多美|聖多美),🇸🇹
+# 冈比亚
+(?i:\b(?:Gambia|Gambian|GMB|Banjul)\d*\b|冈比亚|甘比亞|岡比亞|班珠尔|班珠爾),🇬🇲
+# 佛得角
+(?i:\b(?:Cabo[-\s]*Verde|Cape[-\s]*Verde|CPV|Praia)\d*\b|佛得角|維德角|普拉亚|普拉亞),🇨🇻
+# 科摩罗
+(?:(?i:\b(?:Comoros|Moroni)\d*\b|科摩罗|葛摩|科摩羅|莫罗尼|摩羅尼)|\b(?:COM)\d*\b),🇰🇲
+# 多哥
+(?i:(?:\bLomé(?![0-9A-Za-z])|\bLome\d*\b)|\b(?:Togo|Togolese|TGO)\d*\b|多哥|洛美),🇹🇬
+# 乌干达
+(?i:\b(?:Uganda|Ugandan|UGA|Kampala)\d*\b|乌干达|烏干達|坎帕拉),🇺🇬
+# 坦桑尼亚
+(?:(?i:\b(?:Tanzania|Tanzanian|TZA|Dar[-\s]*es[-\s]*Salaam|Dodoma)\d*\b|坦桑尼亚|坦尚尼亞|达累斯萨拉姆|達累斯薩拉姆|多多马|多多馬)|(?:\bTZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tz\d*\b)),🇹🇿
+# 赞比亚
+(?:(?i:\b(?:Zambia|Zambian|ZMB|Lusaka)\d*\b|赞比亚|尚比亚|尚比亞|卢萨卡|盧薩卡)|(?:\bZM\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])zm\d*\b)),🇿🇲
+# 津巴布韦
+(?:(?i:\b(?:Zimbabwe|Zimbabwean|ZWE|Harare)\d*\b|津巴布韦|津巴布韋|辛巴威|哈拉雷)|(?:\bZW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])zw\d*\b)),🇿🇼
+# 安哥拉
+(?:(?i:\b(?:Angola|Angolan|AGO|Luanda)\d*\b|安哥拉|罗安达|羅安達)|(?:\bAO\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ao\d*\b)),🇦🇴
+# 博茨瓦纳
+(?:(?i:\b(?:Botswana|BWA|Gaborone)\d*\b|博茨瓦纳|波札那|哈博罗内)|(?:\bBW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bw\d*\b)),🇧🇼
+# 留尼汪
+(?i:留尼汪|留尼旺|(?-i:\bR[ée]union\b)),🇷🇪
+# 马约特
+(?i:\b(?:Mayotte|MYT)\d*\b|马约特|馬約特),🇾🇹
+# 圣赫勒拿
+(?i:\b(?:Saint[-\s]*Helena|St[-\s]*Helena|St\.?[-\s]*Helena|SHN|Tristan[-\s]*da[-\s]*Cunha)\d*\b|圣赫勒拿|聖赫勒拿|特里斯坦达库尼亚|特里斯坦-达库尼亚),🇸🇭
+# 西撒哈拉
+(?:(?i:\b(?:Western[-\s]*Sahara|Sahrawi)\d*\b|西撒哈拉|西撒拉威|阿尤恩)|\bEH\d*\b),🇪🇭
+# 阿森松岛
+(?i:\b(?:Ascension)\d*\b|阿森松),🇦🇨
+# ==================== 拉丁美洲与加勒比 ====================
+# 墨西哥
+(?:(?i:\b(?:Mexico|Mexican|MEX|Mexico[-\s]*City|Tijuana|Guadalajara|Queretaro)\d*\b|墨西哥|墨西哥城|蒂华纳|蒂華納|瓜达拉哈拉|克雷塔罗)|(?:\bMX\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])mx\d*\b)),🇲🇽
+# ==================== None ====================
+# 巴西
+(?:(?i:\b(?:Brazil|Brazilian|BRA|São[-\s]*Paulo|Sao[-\s]*Paulo|Paulo|Rio[-\s]*de[-\s]*Janeiro|Rio|Fortaleza|Curitiba|Porto[-\s]*Alegre|GRU)\d*\b|巴西|圣保罗|聖保羅|里约热内卢|里約熱內盧|里约|里約|弗洛里亚诺波利斯|阿雷格里港)|(?:\bBR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])br\d*\b)),🇧🇷
+# 阿根廷
+(?:(?i:\b(?:Argentina|Argentine|Argentinian|ARG|Buenos[-\s]*Aires|EZE)\d*\b|阿根廷|布宜诺斯艾利斯|布宜諾斯艾利斯)|\bAR\d*\b),🇦🇷
+# 智利
+(?:(?i:\b(?:Chile|Chilean|CHL|Santiago|Valparaiso)\d*\b|智利|圣地亚哥|聖地牙哥|聖地亞哥)|(?:\bCL\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cl\d*\b)),🇨🇱
+# 哥伦比亚
+(?:(?i:(?:\bBogotá(?![0-9A-Za-z])|\bBogota\d*\b)|\b(?:Colombia|Colombian|COL|Medellín|Medellin)\d*\b|哥伦比亚|哥倫比亞|波哥大|麦德林|麥德林)|\bCO\d*\b),🇨🇴
+# 秘鲁
+(?:(?i:\b(?:Peru|Peruvian|PER|Lima)\d*\b|秘鲁|祕魯|利马|利馬)|\bPE\d*\b),🇵🇪
+# 委内瑞拉
+(?:(?i:\b(?:Venezuela|Venezuelan|VEN|Caracas)\d*\b|委内瑞拉|委內瑞拉|加拉加斯)|(?:\bVE\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ve\d*\b)),🇻🇪
+# 厄瓜多尔
+(?:(?i:\b(?:Ecuador|Ecuadorian|ECU|Quito)\d*\b|厄瓜多尔|厄瓜多|基多)|(?:\bEC\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ec\d*\b)),🇪🇨
+# 玻利维亚
+(?:(?i:\b(?:Bolivia|Bolivian|BOL|La[-\s]*Paz)\d*\b|玻利维亚|玻利維亞|拉巴斯)|\bBO\d*\b),🇧🇴
+# 巴拉圭
+(?:(?i:\b(?:Paraguay|Paraguayan|PRY|Asunción|Asuncion)\d*\b|巴拉圭|亚松森|亞松森)|(?:\bPY\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])py\d*\b)),🇵🇾
+# 乌拉圭
+(?:(?i:\b(?:Uruguay|Uruguayan|URY|Montevideo)\d*\b|乌拉圭|烏拉圭|蒙得维的亚|蒙特維多)|(?:\bUY\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])uy\d*\b)),🇺🇾
+# 巴拿马
+(?:(?i:\b(?:Panama|Panamanian|PTY)\d*\b|巴拿马|巴拿馬)|\b(?:PAN)\d*\b),🇵🇦
+# 哥斯达黎加
+(?:(?i:\b(?:Costa[-\s]*Rica|CRI)\d*\b|哥斯达黎加|哥斯大黎加)|(?:\bCR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cr\d*\b)),🇨🇷
+# 危地马拉
+(?:(?i:\b(?:Guatemala|GTM)\d*\b|危地马拉|瓜地馬拉)|(?:\bGT\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gt\d*\b)),🇬🇹
+# 萨尔瓦多
+(?:(?i:\b(?:El[-\s]*Salvador|Salvador|SLV|San[-\s]*Salvador)\d*\b|萨尔瓦多|薩爾瓦多|圣萨尔瓦多)|(?:\bSV\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sv\d*\b)),🇸🇻
+# 洪都拉斯
+(?:(?i:\b(?:Honduras|Honduran|HND|Tegucigalpa)\d*\b|洪都拉斯|宏都拉斯|特古西加尔巴)|(?:\bHN\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])hn\d*\b)),🇭🇳
+# 尼加拉瓜
+(?:(?i:\b(?:Nicaragua|Nicaraguan|NIC|Managua)\d*\b|尼加拉瓜|马那瓜|馬納瓜)|\bNI\d*\b),🇳🇮
+# 伯利兹
+(?:(?i:\b(?:Belize|BLZ|Belmopan)\d*\b|伯利兹|貝里斯|伯利茲|贝尔莫潘)|(?:\bBZ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bz\d*\b)),🇧🇿
+# 古巴
+(?:(?i:\b(?:Cuba|Cuban|CUB|Havana|Habana)\d*\b|古巴|哈瓦那)|(?:\bCU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cu\d*\b)),🇨🇺
+# 多米尼加
+(?i:\b(?:Dominican[-\s]*Republic|Dominican|Santo[-\s]*Domingo|SDQ)\d*\b|多米尼加|多明尼加|圣多明各|聖多明哥),🇩🇴
+# 多米尼克
+(?i:\b(?:Dominica|DMA|Roseau)\d*\b|多米尼克|罗索|羅索),🇩🇲
+# 海地
+(?:(?i:\b(?:Haiti|Haitian|HTI|Port[-\s]*au[-\s]*Prince)\d*\b|海地|太子港)|(?:\bHT\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ht\d*\b)),🇭🇹
+# 牙买加
+(?:(?i:\b(?:Jamaica|Jamaican|JAM|Kingston)\d*\b|牙买加|牙買加|金斯敦|京斯敦)|(?:\bJM\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])jm\d*\b)),🇯🇲
+# 特立尼达和多巴哥
+(?:(?i:\b(?:Trinidad|Tobago|TTO|Port[-\s]*of[-\s]*Spain)\d*\b|特立尼达|千里达|西班牙港)|(?:\bTT\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tt\d*\b)),🇹🇹
+# 巴哈马
+(?i:\b(?:Bahamas|Bahamian|BHS|Nassau)\d*\b|巴哈马|巴哈馬|拿骚|拿騷),🇧🇸
+# 巴巴多斯
+(?i:\b(?:Barbados|Barbadian|BRB|Bridgetown)\d*\b|巴巴多斯|巴貝多|布里奇顿|橋鎮),🇧🇧
+# 开曼群岛
+(?:(?i:\b(?:Cayman[-\s]*Islands|Cayman)\d*\b|开曼|開曼)|(?:\bKY\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])ky\d*\b)),🇰🇾
+# 库拉索
+(?:(?i:\b(?:Curaçao|Curacao|CUW|Willemstad)\d*\b|库拉索|庫拉索|威廉斯塔德)|(?:\bCW\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])cw\d*\b)),🇨🇼
+# 瓜德罗普
+(?:(?i:\b(?:Guadeloupe|GLP)\d*\b|瓜德罗普|瓜德羅普)|(?:\bGP\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gp\d*\b)),🇬🇵
+# 马提尼克
+(?:(?i:\b(?:Martinique|MTQ)\d*\b|马提尼克|馬提尼克)|(?:\bMQ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])mq\d*\b)),🇲🇶
+# 法属圭亚那
+(?i:\b(?:French[-\s]*Guiana|Guyane|GUF|Cayenne)\d*\b|法属圭亚那|法屬圭亞那|卡宴),🇬🇫
+# 苏里南
+(?:(?i:\b(?:Suriname|Surinamese|SUR|Paramaribo)\d*\b|苏里南|蘇利南|苏利南|帕拉马里博)|(?:\bSR\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sr\d*\b)),🇸🇷
+# 圭亚那
+(?:(?i:\b(?:Guyana|Guyanese)\d*\b|圭亚那|圭亞那)|(?:\bGY\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])gy\d*\b)),🇬🇾
+# 阿鲁巴
+(?:(?i:\b(?:Aruba|ABW|Oranjestad)\d*\b|阿鲁巴|阿魯巴|奥拉涅斯塔德)|\bAW\d*\b),🇦🇼
+# 荷属圣马丁
+(?:(?i:\b(?:Sint[-\s]*Maarten|SXM)\d*\b|荷属圣马丁|荷屬聖馬丁)|(?:\bSX\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])sx\d*\b)),🇸🇽
+# 法属圣马丁
+(?i:\b(?:Saint[-\s]*Martin|Collectivity[-\s]*of[-\s]*Saint[-\s]*Martin|MAF)\d*\b|法属圣马丁|法屬聖馬丁),🇲🇫
+# 圣巴泰勒米
+(?i:\b(?:Saint[-\s]*Barthelemy|St[-\s]*Barts|BLM)\d*\b|圣巴泰勒米|聖巴泰勒米),🇧🇱
+# 荷属加勒比区
+(?:(?i:\b(?:Bonaire|Sint[-\s]*Eustatius|BES)\d*\b|博奈尔|博奈爾|圣尤斯特歇斯|圣俄斯塔休斯)|(?:\bBQ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bq\d*\b)),🇧🇶
+# 特克斯和凯科斯群岛
+(?:(?i:\b(?:Turks[-\s]*and[-\s]*Caicos|TCA)\d*\b|特克斯和凯科斯|特克斯和凱科斯)|(?:\bTC\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])tc\d*\b)),🇹🇨
+# 英属维尔京群岛
+(?i:\b(?:British[-\s]*Virgin[-\s]*Islands|VGB|Tortola)\d*\b|英属维尔京|英屬維爾京|英属处女群岛|英屬處女群島|托尔托拉),🇻🇬
+# 安提瓜和巴布达
+(?i:\b(?:Antigua|Barbuda|ATG)\d*\b|安提瓜|安提瓜和巴布达|安地卡|安提瓜和巴布達),🇦🇬
+# 圣基茨和尼维斯
+(?i:\b(?:Saint[-\s]*Kitts|St[-\s]*Kitts|St\.?[-\s]*Kitts|Nevis|KNA)\d*\b|圣基茨|聖基茨|圣基茨和尼维斯|聖基茨和尼維斯),🇰🇳
+# 圣卢西亚
+(?i:\b(?:Saint[-\s]*Lucia|St[-\s]*Lucia|St\.?[-\s]*Lucia|LCA)\d*\b|圣卢西亚|聖露西亚|聖露西亞|圣露西亚),🇱🇨
+# 圣文森特和格林纳丁斯
+(?i:\b(?:Saint[-\s]*Vincent|St[-\s]*Vincent|St\.?[-\s]*Vincent|Grenadines|VCT)\d*\b|圣文森特|聖文森|圣文森特和格林纳丁斯|聖文森及格瑞那丁),🇻🇨
+# 格林纳达
+(?i:\b(?:Grenada|Grenadian|GRD)\d*\b|格林纳达|格瑞那达|格林納達),🇬🇩
+# 安圭拉
+(?i:\b(?:Anguilla|AIA)\d*\b|安圭拉|安奎拉),🇦🇮
+# 蒙特塞拉特
+(?i:\b(?:Montserrat|MSR)\d*\b|蒙特塞拉特|蒙特色拉特),🇲🇸
+# 福克兰群岛
+(?:(?i:\b(?:Falkland[-\s]*Islands|Falklands|FLK)\d*\b|福克兰|福克蘭|马尔维纳斯|馬爾維納斯)|(?:\bFK\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])fk\d*\b)),🇫🇰
+# ==================== 泛指与特殊地区 ====================
+# 南极洲
+(?:(?i:\b(?:Antarctica|Antarctic|South[-\s]*Pole|McMurdo)\d*\b|南极|南極|南极洲|南極洲|麦克默多)|(?:\bAQ\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])aq\d*\b)),🇦🇶
+# ==================== None ====================
+# 布韦岛
+(?:(?i:\b(?:Bouvet)\d*\b|布韦岛|布韋島)|(?:\bBV\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])bv\d*\b)),🇧🇻
+# 赫德岛和麦克唐纳群岛
+(?:(?i:\b(?:Heard[-\s]*Island|McDonald[-\s]*Islands)\d*\b|赫德岛|赫德島|麦克唐纳群岛|麥克唐納群島)|\bHM\d*\b),🇭🇲
+# 南乔治亚和南桑威奇群岛
+(?i:\b(?:South[-\s]*Georgia|South[-\s]*Sandwich[-\s]*Islands|SGS)\d*\b|南乔治亚|南喬治亞|南桑威奇),🇬🇸
+# 法属南部领地
+(?i:\b(?:French[-\s]*Southern[-\s]*Territories|French[-\s]*Southern[-\s]*Lands|Kerguelen|ATF)\d*\b|法属南部领地|法屬南部領地|法属南方领地|凯尔盖朗),🇹🇫
+# 欧洲（没写具体国家时）
+(?:(?i:\b(?:Europe|European)\d*\b|欧洲|歐洲|欧盟|歐盟)|(?:\bEU\d*\b|(?<![^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f])eu\d*\b)),🇪🇺
+# 非洲（没写具体国家时）
+(?i:\b(?:Africa|African)\d*\b|非洲),🇿🇦

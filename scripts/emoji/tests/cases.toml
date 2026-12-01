@@ -1,0 +1,1316 @@
+# 人工用例集：容易标错的节点名，逐条钉死。
+# expect = 地区码；没有地区码的条目用 tag（INFO 信息节点 / EU 欧洲 / AFR 非洲泛指）；不该命中写 "none"。
+# 用例名不写旗帜；输出也只到地区码。
+
+# ---------------------------------------------------------------- 单字简称不能乱抢
+
+[[case]]
+name = "新西兰"
+expect = "NZ"
+note = "「新」不能抢成新加坡"
+
+[[case]]
+name = "新西兰 01"
+expect = "NZ"
+
+[[case]]
+name = "纽西兰 家宽"
+expect = "NZ"
+
+[[case]]
+name = "新德里"
+expect = "IN"
+
+[[case]]
+name = "新泽西"
+expect = "US"
+
+[[case]]
+name = "新墨西哥"
+expect = "US"
+
+[[case]]
+name = "新山"
+expect = "MY"
+
+[[case]]
+name = "新竹"
+expect = "TW"
+
+[[case]]
+name = "新北"
+expect = "TW"
+
+[[case]]
+name = "新 01"
+expect = "SG"
+
+[[case]]
+name = "新-01"
+expect = "SG"
+
+[[case]]
+name = "最新线路 美国"
+expect = "US"
+note = "「最新」不算新加坡"
+
+[[case]]
+name = "新闻线路"
+expect = "none"
+
+[[case]]
+name = "亚美尼亚"
+expect = "AM"
+note = "「美」不能抢成美国"
+
+[[case]]
+name = "亚美尼亚丨2x AM"
+expect = "AM"
+
+[[case]]
+name = "完美 美国"
+expect = "US"
+
+[[case]]
+name = "完美线路"
+expect = "none"
+
+[[case]]
+name = "欧美专线"
+expect = "none"
+
+[[case]]
+name = "南美"
+expect = "none"
+
+[[case]]
+name = "美西 01"
+expect = "US"
+
+[[case]]
+name = "美东 02"
+expect = "US"
+
+[[case]]
+name = "美 01"
+expect = "US"
+
+[[case]]
+name = "白俄罗斯"
+expect = "BY"
+note = "「俄」不能抢成俄罗斯"
+
+[[case]]
+name = "埃塞俄比亚"
+expect = "ET"
+
+[[case]]
+name = "俄勒冈"
+expect = "US"
+
+[[case]]
+name = "俄亥俄"
+expect = "US"
+
+[[case]]
+name = "俄克拉何马"
+expect = "US"
+
+[[case]]
+name = "俄罗斯"
+expect = "RU"
+
+[[case]]
+name = "俄 01"
+expect = "RU"
+
+[[case]]
+name = "法兰克福"
+expect = "DE"
+note = "「法」不能抢成法国"
+
+[[case]]
+name = "法国"
+expect = "FR"
+
+[[case]]
+name = "法属圭亚那"
+expect = "GF"
+
+[[case]]
+name = "法属波利尼西亚"
+expect = "PF"
+
+[[case]]
+name = "法罗群岛"
+expect = "FO"
+
+[[case]]
+name = "法 01"
+expect = "FR"
+
+[[case]]
+name = "德国"
+expect = "DE"
+
+[[case]]
+name = "德克萨斯"
+expect = "US"
+
+[[case]]
+name = "德州"
+expect = "US"
+
+[[case]]
+name = "德班"
+expect = "ZA"
+
+[[case]]
+name = "德黑兰"
+expect = "IR"
+
+[[case]]
+name = "加德满都"
+expect = "NP"
+
+[[case]]
+name = "德 01"
+expect = "DE"
+
+[[case]]
+name = "英国"
+expect = "GB"
+
+[[case]]
+name = "英语"
+expect = "none"
+
+[[case]]
+name = "英属维尔京"
+expect = "VG"
+
+[[case]]
+name = "英属百慕大"
+expect = "BM"
+
+[[case]]
+name = "英 01"
+expect = "GB"
+
+[[case]]
+name = "韩国"
+expect = "KR"
+
+[[case]]
+name = "南韩"
+expect = "KR"
+
+[[case]]
+name = "北韩"
+expect = "KP"
+
+[[case]]
+name = "朝鲜"
+expect = "KP"
+
+[[case]]
+name = "韩 01"
+expect = "KR"
+
+[[case]]
+name = "日本"
+expect = "JP"
+
+[[case]]
+name = "东京"
+expect = "JP"
+
+[[case]]
+name = "日常"
+expect = "none"
+
+[[case]]
+name = "日惹"
+expect = "ID"
+
+[[case]]
+name = "日 01"
+expect = "JP"
+
+[[case]]
+name = "香港"
+expect = "HK"
+
+[[case]]
+name = "香港 01"
+expect = "HK"
+
+[[case]]
+name = "HK01"
+expect = "HK"
+
+[[case]]
+name = "HKG"
+expect = "HK"
+
+[[case]]
+name = "hong kong"
+expect = "HK"
+
+[[case]]
+name = "Hong-Kong"
+expect = "HK"
+
+[[case]]
+name = "港 01"
+expect = "HK"
+
+[[case]]
+name = "深港"
+expect = "HK"
+
+[[case]]
+name = "平台"
+expect = "none"
+
+[[case]]
+name = "台州"
+expect = "CN"
+
+[[case]]
+name = "烟台"
+expect = "CN"
+
+[[case]]
+name = "台湾"
+expect = "TW"
+
+[[case]]
+name = "台北"
+expect = "TW"
+
+[[case]]
+name = "臺北"
+expect = "TW"
+
+[[case]]
+name = "台 01"
+expect = "TW"
+
+# ---------------------------------------------------------------- 城市名是别的国家名的子串
+
+[[case]]
+name = "马德里"
+expect = "ES"
+
+[[case]]
+name = "德里"
+expect = "IN"
+
+[[case]]
+name = "威尼斯"
+expect = "IT"
+
+[[case]]
+name = "突尼斯"
+expect = "TN"
+
+[[case]]
+name = "约翰内斯堡"
+expect = "ZA"
+
+[[case]]
+name = "布里斯本"
+expect = "AU"
+
+[[case]]
+name = "里斯本"
+expect = "PT"
+
+[[case]]
+name = "伯利兹"
+expect = "BZ"
+
+[[case]]
+name = "利兹"
+expect = "GB"
+
+[[case]]
+name = "西班牙港"
+expect = "TT"
+
+[[case]]
+name = "Port of Spain"
+expect = "TT"
+
+[[case]]
+name = "索马里"
+expect = "SO"
+
+[[case]]
+name = "帕拉马里博"
+expect = "SR"
+
+[[case]]
+name = "马里"
+expect = "ML"
+
+[[case]]
+name = "北马里亚纳"
+expect = "MP"
+
+[[case]]
+name = "刚果（布）"
+expect = "CG"
+
+[[case]]
+name = "刚果布"
+expect = "CG"
+
+[[case]]
+name = "刚果"
+expect = "CD"
+
+[[case]]
+name = "刚果金"
+expect = "CD"
+
+[[case]]
+name = "Congo Brazzaville"
+expect = "CG"
+
+[[case]]
+name = "Democratic Republic of the Congo"
+expect = "CD"
+
+[[case]]
+name = "大马士革"
+expect = "SY"
+
+[[case]]
+name = "大马 01"
+expect = "MY"
+
+[[case]]
+name = "西哈努克"
+expect = "KH"
+
+[[case]]
+name = "罗马尼亚"
+expect = "RO"
+
+[[case]]
+name = "罗马"
+expect = "IT"
+
+[[case]]
+name = "印度尼西亚"
+expect = "ID"
+
+[[case]]
+name = "印尼"
+expect = "ID"
+
+[[case]]
+name = "印度"
+expect = "IN"
+
+[[case]]
+name = "印度洋"
+expect = "none"
+
+[[case]]
+name = "英属印度洋领地"
+expect = "IO"
+
+[[case]]
+name = "圭亚那"
+expect = "GY"
+
+[[case]]
+name = "法属圭亚那 01"
+expect = "GF"
+
+[[case]]
+name = "几内亚"
+expect = "GN"
+
+[[case]]
+name = "几内亚比绍"
+expect = "GW"
+
+[[case]]
+name = "赤道几内亚"
+expect = "GQ"
+
+[[case]]
+name = "巴布亚新几内亚"
+expect = "PG"
+
+[[case]]
+name = "南苏丹"
+expect = "SS"
+
+[[case]]
+name = "苏丹"
+expect = "SD"
+
+[[case]]
+name = "加纳"
+expect = "GH"
+
+[[case]]
+name = "加那利群岛"
+expect = "ES"
+
+[[case]]
+name = "北爱尔兰"
+expect = "GB"
+
+[[case]]
+name = "爱尔兰"
+expect = "IE"
+
+[[case]]
+name = "尼日利亚"
+expect = "NG"
+
+[[case]]
+name = "尼日尔"
+expect = "NE"
+
+[[case]]
+name = "多米尼加"
+expect = "DO"
+
+[[case]]
+name = "多米尼加共和国"
+expect = "DO"
+
+[[case]]
+name = "多米尼克"
+expect = "DM"
+
+[[case]]
+name = "美属萨摩亚"
+expect = "AS"
+
+[[case]]
+name = "萨摩亚"
+expect = "WS"
+
+[[case]]
+name = "利马"
+expect = "PE"
+
+[[case]]
+name = "利马索尔"
+expect = "CY"
+
+# ---------------------------------------------------------------- 两位码大小写、英文小写词
+
+[[case]]
+name = "Dar es Salaam"
+expect = "TZ"
+note = "es 小写不能当西班牙"
+
+[[case]]
+name = "Rio de Janeiro"
+expect = "BR"
+note = "de 小写不能当德国"
+
+[[case]]
+name = "La Paz"
+expect = "BO"
+note = "La 不能当洛杉矶"
+
+[[case]]
+name = "Port au Prince"
+expect = "HT"
+note = "au 小写不能当澳大利亚"
+
+[[case]]
+name = "Made in USA"
+expect = "US"
+note = "in 小写不能当印度"
+
+[[case]]
+name = "Fallback"
+expect = "none"
+note = "上游把 back 当回国，会误伤"
+
+[[case]]
+name = "DUALSTACK-01"
+expect = "none"
+note = "上游 UA 没边界，DUAL 会被当乌克兰"
+
+[[case]]
+name = "US01"
+expect = "US"
+
+[[case]]
+name = "hk01"
+expect = "HK"
+note = "全小写的两位码也认"
+
+[[case]]
+name = "sg-iepl"
+expect = "SG"
+
+[[case]]
+name = "jp-osaka-1"
+expect = "JP"
+
+[[case]]
+name = "la-01"
+expect = "none"
+note = "la 是西语常用词，只认大写 LA"
+
+[[case]]
+name = "in"
+expect = "none"
+
+[[case]]
+name = "IN"
+expect = "IN"
+
+[[case]]
+name = "es"
+expect = "none"
+
+[[case]]
+name = "ES"
+expect = "ES"
+
+[[case]]
+name = "can"
+expect = "none"
+
+[[case]]
+name = "CAN"
+expect = "CA"
+
+[[case]]
+name = "com"
+expect = "none"
+note = "域名后缀"
+
+[[case]]
+name = "COM"
+expect = "KM"
+
+[[case]]
+name = "pan"
+expect = "none"
+
+[[case]]
+name = "PAN"
+expect = "PA"
+
+[[case]]
+name = "nice"
+expect = "none"
+
+[[case]]
+name = "Nice"
+expect = "FR"
+
+[[case]]
+name = "split tunnel"
+expect = "none"
+
+[[case]]
+name = "Split"
+expect = "HR"
+
+[[case]]
+name = "polish"
+expect = "none"
+
+[[case]]
+name = "Polish"
+expect = "PL"
+
+[[case]]
+name = "phoenix"
+expect = "none"
+
+[[case]]
+name = "Phoenix"
+expect = "US"
+
+[[case]]
+name = "buffalo"
+expect = "none"
+
+[[case]]
+name = "Buffalo"
+expect = "US"
+
+[[case]]
+name = "reunion"
+expect = "none"
+
+[[case]]
+name = "Reunion"
+expect = "RE"
+
+[[case]]
+name = "reading"
+expect = "none"
+
+[[case]]
+name = "Reading"
+expect = "GB"
+
+[[case]]
+name = "cork"
+expect = "none"
+
+[[case]]
+name = "Cork"
+expect = "IE"
+
+[[case]]
+name = "T-Mobile 家宽"
+expect = "none"
+note = "Mobile 不能当成城市"
+
+[[case]]
+name = "China Mobile 香港"
+expect = "HK"
+
+[[case]]
+name = "China Telecom 回国"
+expect = "CN"
+
+[[case]]
+name = "CMHK"
+expect = "HK"
+
+[[case]]
+name = "Somali"
+expect = "SO"
+note = "上游 Mali 没边界"
+
+[[case]]
+name = "Mali"
+expect = "ML"
+
+[[case]]
+name = "Niger"
+expect = "NE"
+
+[[case]]
+name = "South America"
+expect = "none"
+
+[[case]]
+name = "Latin America"
+expect = "none"
+
+[[case]]
+name = "America"
+expect = "US"
+
+[[case]]
+name = "Chinatown"
+expect = "none"
+
+[[case]]
+name = "Chinese"
+expect = "none"
+
+[[case]]
+name = "Sichuan"
+expect = "none"
+
+# ---------------------------------------------------------------- 前后文排除
+
+[[case]]
+name = "South Korea"
+expect = "KR"
+
+[[case]]
+name = "North Korea"
+expect = "KP"
+
+[[case]]
+name = "Korea"
+expect = "KR"
+
+[[case]]
+name = "South Africa"
+expect = "ZA"
+
+[[case]]
+name = "Africa"
+expect = "AFR"
+note = "上游口径：泛指非洲给南非的旗"
+
+[[case]]
+name = "欧洲"
+expect = "EU"
+
+[[case]]
+name = "Europe"
+expect = "EU"
+
+[[case]]
+name = "EU-IEPL"
+expect = "EU"
+
+[[case]]
+name = "德国欧洲"
+expect = "DE"
+note = "能认出具体国家就不用泛指"
+
+[[case]]
+name = "South Georgia"
+expect = "GS"
+
+[[case]]
+name = "Georgia"
+expect = "GE"
+
+[[case]]
+name = "New South Wales"
+expect = "AU"
+
+[[case]]
+name = "Wales"
+expect = "GB"
+
+[[case]]
+name = "British Virgin Islands"
+expect = "VG"
+
+[[case]]
+name = "British Telecom 伦敦"
+expect = "GB"
+
+[[case]]
+name = "French Guiana"
+expect = "GF"
+
+[[case]]
+name = "French Residential"
+expect = "FR"
+
+[[case]]
+name = "US Virgin Islands"
+expect = "VI"
+
+[[case]]
+name = "United States Virgin Islands"
+expect = "VI"
+
+[[case]]
+name = "American Samoa"
+expect = "AS"
+
+[[case]]
+name = "New Jersey"
+expect = "US"
+
+[[case]]
+name = "Jersey"
+expect = "JE"
+
+[[case]]
+name = "New Mexico"
+expect = "US"
+
+[[case]]
+name = "Mexico"
+expect = "MX"
+
+[[case]]
+name = "LA"
+expect = "US"
+
+[[case]]
+name = "LA 01"
+expect = "US"
+
+[[case]]
+name = "Los Angeles LA"
+expect = "US"
+
+[[case]]
+name = "老挝丨5x LA"
+expect = "LA"
+note = "LA 也是老挝的地区码：名字里有老挝就不算美国"
+
+[[case]]
+name = "老挝 LA"
+expect = "LA"
+
+[[case]]
+name = "LAOS LA"
+expect = "LA"
+
+[[case]]
+name = "LA | Vientiane"
+expect = "LA"
+
+[[case]]
+name = "Porto Alegre"
+expect = "BR"
+
+[[case]]
+name = "Oporto"
+expect = "PT"
+
+[[case]]
+name = "Santiago"
+expect = "CL"
+
+[[case]]
+name = "圣迭戈"
+expect = "US"
+
+[[case]]
+name = "San Jose"
+expect = "US"
+
+[[case]]
+name = "San Diego"
+expect = "US"
+
+# ---------------------------------------------------------------- 繁体、重音、别称
+
+[[case]]
+name = "奧地利"
+expect = "AT"
+
+[[case]]
+name = "拉脫維亞"
+expect = "LV"
+
+[[case]]
+name = "拉脫维亚"
+expect = "LV"
+note = "简繁混排"
+
+[[case]]
+name = "乌茲別克"
+expect = "UZ"
+note = "简繁混排"
+
+[[case]]
+name = "哈薩克 家宽 Kazakhtelecom"
+expect = "KZ"
+
+[[case]]
+name = "哈萨克 家宽 Kazakhtelecom"
+expect = "KZ"
+
+[[case]]
+name = "塔吉克"
+expect = "TJ"
+
+[[case]]
+name = "格陵兰岛"
+expect = "GL"
+
+[[case]]
+name = "斯里兰卡丨10x LK"
+expect = "LK"
+
+[[case]]
+name = "Côte d'Ivoire"
+expect = "CI"
+
+[[case]]
+name = "Cote d'Ivoire"
+expect = "CI"
+
+[[case]]
+name = "Ivory Coast"
+expect = "CI"
+
+[[case]]
+name = "Türkiye"
+expect = "TR"
+
+[[case]]
+name = "Turkiye"
+expect = "TR"
+
+[[case]]
+name = "TURKIYE"
+expect = "TR"
+
+[[case]]
+name = "São Paulo"
+expect = "BR"
+
+[[case]]
+name = "Sao Paulo"
+expect = "BR"
+
+[[case]]
+name = "São Tomé"
+expect = "ST"
+
+[[case]]
+name = "Cabo Verde"
+expect = "CV"
+
+[[case]]
+name = "Cape Verde"
+expect = "CV"
+
+[[case]]
+name = "Timor-Leste"
+expect = "TL"
+
+[[case]]
+name = "East Timor"
+expect = "TL"
+
+[[case]]
+name = "Eswatini"
+expect = "SZ"
+
+[[case]]
+name = "Swaziland"
+expect = "SZ"
+
+[[case]]
+name = "North Macedonia"
+expect = "MK"
+
+[[case]]
+name = "Macedonia"
+expect = "MK"
+
+[[case]]
+name = "Czechia"
+expect = "CZ"
+
+[[case]]
+name = "Czech Republic"
+expect = "CZ"
+
+[[case]]
+name = "Czech"
+expect = "CZ"
+
+[[case]]
+name = "Slovakia"
+expect = "SK"
+note = "上游只有 Slovensko"
+
+[[case]]
+name = "Slovensko"
+expect = "SK"
+
+[[case]]
+name = "Slovenia"
+expect = "SI"
+
+[[case]]
+name = "Lithuania"
+expect = "LT"
+note = "上游只有 Lietuvos"
+
+[[case]]
+name = "Lietuvos"
+expect = "LT"
+
+[[case]]
+name = "Macau"
+expect = "MO"
+note = "上游只有 Macao"
+
+[[case]]
+name = "Macao"
+expect = "MO"
+
+[[case]]
+name = "澳門"
+expect = "MO"
+
+[[case]]
+name = "Vatican"
+expect = "VA"
+
+[[case]]
+name = "Holy See"
+expect = "VA"
+
+[[case]]
+name = "Palestine"
+expect = "PS"
+
+[[case]]
+name = "巴勒斯坦丨3x PS"
+expect = "PS"
+
+[[case]]
+name = "Kosovo"
+expect = "XK"
+
+[[case]]
+name = "科索沃丨3x XK"
+expect = "XK"
+
+[[case]]
+name = "Bermuda"
+expect = "BM"
+
+[[case]]
+name = "百慕大"
+expect = "BM"
+
+[[case]]
+name = "Cayman"
+expect = "KY"
+
+[[case]]
+name = "Guam"
+expect = "GU"
+
+[[case]]
+name = "关岛丨3x GU"
+expect = "GU"
+
+[[case]]
+name = "Curaçao"
+expect = "CW"
+
+[[case]]
+name = "Curacao"
+expect = "CW"
+
+[[case]]
+name = "荷属库拉索丨3x CW"
+expect = "CW"
+
+[[case]]
+name = "Martinique"
+expect = "MQ"
+
+[[case]]
+name = "法属马提尼克丨3x MQ"
+expect = "MQ"
+
+[[case]]
+name = "法属留尼汪丨2x RE"
+expect = "RE"
+
+[[case]]
+name = "Greenland"
+expect = "GL"
+
+[[case]]
+name = "Faroe Islands"
+expect = "FO"
+
+[[case]]
+name = "Tahiti"
+expect = "PF"
+
+[[case]]
+name = "大溪地"
+expect = "PF"
+
+[[case]]
+name = "New Caledonia"
+expect = "NC"
+
+[[case]]
+name = "Aruba"
+expect = "AW"
+
+[[case]]
+name = "Sint Maarten"
+expect = "SX"
+
+[[case]]
+name = "Saint Martin"
+expect = "MF"
+
+[[case]]
+name = "Anguilla"
+expect = "AI"
+
+[[case]]
+name = "Montserrat"
+expect = "MS"
+
+[[case]]
+name = "Turks and Caicos"
+expect = "TC"
+
+[[case]]
+name = "Saint Kitts"
+expect = "KN"
+
+[[case]]
+name = "St. Lucia"
+expect = "LC"
+
+[[case]]
+name = "Saint Vincent"
+expect = "VC"
+
+[[case]]
+name = "Grenada"
+expect = "GD"
+
+[[case]]
+name = "Antigua"
+expect = "AG"
+
+[[case]]
+name = "Ascension"
+expect = "AC"
+
+[[case]]
+name = "阿森松"
+expect = "AC"
+
+[[case]]
+name = "beijing"
+expect = "CN"
+note = "英文写法不分大小写"
+
+[[case]]
+name = "HONGKONG"
+expect = "HK"
+
+[[case]]
+name = "taipei"
+expect = "TW"
+
+[[case]]
+name = "singapore"
+expect = "SG"
+
+[[case]]
+name = "tokyo"
+expect = "JP"
+
+[[case]]
+name = "seoul"
+expect = "KR"
+
+[[case]]
+name = "washington"
+expect = "US"
+
+[[case]]
+name = "toronto"
+expect = "CA"
+
+[[case]]
+name = "sydney"
+expect = "AU"
+
+[[case]]
+name = "london"
+expect = "GB"
+
+[[case]]
+name = "belgium"
+expect = "BE"
+note = "上游这条不分大小写"
+
+[[case]]
+name = "turkey"
+expect = "TR"
+
+[[case]]
+name = "CN2 GIA 洛杉矶"
+expect = "US"
+
+[[case]]
+name = "上海 CN2"
+expect = "CN"
+
+[[case]]
+name = "上海"
+expect = "CN"
+note = "上游要求「上海」后面还得跟一个字符"
+
+[[case]]
+name = "中国"
+expect = "CN"
+
+[[case]]
+name = "回国"
+expect = "CN"
+
+[[case]]
+name = "Back to China"
+expect = "CN"
+
+# ---------------------------------------------------------------- 信息节点与不该加旗的名字
+
+[[case]]
+name = "剩余流量：123.4 GB"
+expect = "INFO"
+
+[[case]]
+name = "套餐到期：2026-12-31"
+expect = "INFO"
+
+[[case]]
+name = "距离下次重置剩余：12 天"
+expect = "INFO"
+
+[[case]]
+name = "香港 剩余流量 100G"
+expect = "INFO"
+
+[[case]]
+name = "Traffic: 10.5 GB"
+expect = "INFO"
+
+[[case]]
+name = "Bandwidth"
+expect = "INFO"
+
+[[case]]
+name = "Expired"
+expect = "INFO"
+
+[[case]]
+name = "Apple"
+expect = "none"
+
+[[case]]
+name = "Netflix"
+expect = "none"
+
+[[case]]
+name = "Telegram"
+expect = "none"
+
+[[case]]
+name = "Google"
+expect = "none"
+
+[[case]]
+name = "Microsoft"
+expect = "none"
+
+[[case]]
+name = "海外 AI"
+expect = "none"
+note = "AI 是常用缩写，不当安圭拉"
+
+[[case]]
+name = "节点选择"
+expect = "none"
+
+[[case]]
+name = "漏网之鱼"
+expect = "none"
+
+[[case]]
+name = "Speedtest by Ookla"
+expect = "none"

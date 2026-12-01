@@ -1,0 +1,46 @@
+# 泛指与特殊地区。泛指的「欧洲」「非洲」排在所有具体国家之后：能认出具体国家就标具体国家，认不出才用泛指。
+
+[[item]]
+group = "泛指与特殊地区"
+code = "AQ"
+name = "南极洲"
+zh = ["南极", "南極", "南极洲", "南極洲", "麦克默多"]
+en = ["Antarctica", "Antarctic", "South Pole", "McMurdo", "AQ"]
+
+[[item]]
+code = "BV"
+name = "布韦岛"
+zh = ["布韦岛", "布韋島"]
+en = ["Bouvet", "BV"]
+
+[[item]]
+code = "HM"
+name = "赫德岛和麦克唐纳群岛"
+zh = ["赫德岛", "赫德島", "麦克唐纳群岛", "麥克唐納群島"]
+en = ["Heard Island", "McDonald Islands", "HM"]
+
+[[item]]
+code = "GS"
+name = "南乔治亚和南桑威奇群岛"
+zh = ["南乔治亚", "南喬治亞", "南桑威奇"]
+en = ["South Georgia", "South Sandwich Islands", "SGS"]
+
+[[item]]
+code = "TF"
+name = "法属南部领地"
+zh = ["法属南部领地", "法屬南部領地", "法属南方领地", "凯尔盖朗"]
+en = ["French Southern Territories", "French Southern Lands", "Kerguelen", "ATF"]
+
+[[item]]
+emoji = "🇪🇺"
+tag = "EU"
+name = "欧洲（没写具体国家时）"
+zh = ["欧洲", "歐洲", "欧盟", "歐盟"]
+en = ["Europe", "European", "EU"]
+
+[[item]]
+emoji = "🇿🇦"
+tag = "AFR"
+name = "非洲（没写具体国家时）"
+zh = ["非洲"]
+en = ["Africa", "African"]

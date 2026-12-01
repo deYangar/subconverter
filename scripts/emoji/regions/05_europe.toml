@@ -1,0 +1,380 @@
+# 欧洲。英国排在爱尔兰前面（「北爱尔兰」里带着「爱尔兰」）；罗马尼亚排在意大利前面（「罗马尼亚」里带着「罗马」）；
+# 白俄罗斯排在俄罗斯前面（「白俄罗斯」里带着「俄罗斯」）。泛指的「欧洲」不在这里，单独排在所有地区之后。
+
+[[item]]
+group = "欧洲"
+code = "GB"
+name = "英国"
+zh = [
+  "英国", "英國", "英格兰", "英格蘭", "苏格兰", "蘇格蘭", "威尔士", "威爾斯", "威爾士", "北爱尔兰", "北愛爾蘭",
+  "伦敦", "倫敦", "曼彻斯特", "曼徹斯特", "利物浦", "伯明翰", "爱丁堡", "愛丁堡",
+  "格拉斯哥", "布里斯托", "雷丁", "考文垂", "纽卡斯尔", "紐卡斯爾", "南安普顿", "南安普頓", "朴茨茅斯",
+  "谢菲尔德", "謝菲爾德", "卡迪夫", "加的夫", "贝尔法斯特", "貝爾法斯特",
+]
+en = [
+  "United Kingdom", "UK", "GB", "GBR", "England", "Scotland", "Great Britain", "Britain", "English",
+  "London", "Manchester", "Liverpool", "Birmingham", "Leeds", "Edinburgh", "Glasgow", "Bristol",
+  "Coventry", "Newcastle", "Southampton", "Portsmouth", "Sheffield", "Cardiff", "Belfast", "LHR", "LGW",
+  "British Telecom",
+]
+cs = ["Reading"]
+raw = [
+  # 英属维尔京群岛、英属印度洋领地各有自己的旗帜
+  '\bBritish(?!\s+(?:Virgin|Indian))\b',
+  # 威尔士是 Wales；澳大利亚的 New South Wales 不是
+  '(?<!South\s)\bWales\b',
+  # 利兹是英国；伯利兹（Belize）不是
+  '(?<!伯)利[兹茲]',
+]
+cases = ["British", "Wales", "British Telecom", "England", "利兹"]
+short = ["英"]
+
+[[item]]
+code = "IE"
+name = "爱尔兰"
+zh = ["爱尔兰", "愛爾蘭", "都柏林", "科克", "高威"]
+en = ["Ireland", "IRL", "Dublin", "DUB", "Galway", "Limerick", "IE"]
+cs = ["Cork"]
+
+[[item]]
+code = "FR"
+name = "法国"
+zh = ["法国", "法國", "巴黎", "马赛", "里昂", "鲁贝", "魯貝", "斯特拉斯堡"]
+en = ["France", "Paris", "Marseille", "Lyon", "Roubaix", "Strasbourg", "CDG", "ORY", "FRA", "FR"]
+cs = ["Nice"]
+raw = [
+  # 法属圭亚那、法属波利尼西亚、法属南部领地各有自己的旗帜
+  '\bFrench(?!\s+(?:Guiana|Polynesia|Southern))\b',
+  # 尼斯是 Nice；威尼斯（意大利）、突尼斯（突尼斯）不是
+  '(?<![威突翰])尼斯',
+]
+cases = ["French", "French Residential", "尼斯"]
+short = ["法"]
+
+[[item]]
+code = "DE"
+name = "德国"
+zh = [
+  "德国", "德國", "德意志", "中德", "柏林", "慕尼黑", "法兰克福", "法蘭克福", "汉堡", "德累斯顿",
+  "杜塞尔多夫", "杜塞爾多夫", "科隆", "斯图加特", "纽伦堡", "紐倫堡", "莱比锡", "杜伊斯堡", "法尔肯施泰因",
+]
+en = [
+  "Germany", "German", "DEU", "Berlin", "Munich", "Frankfurt", "Hamburg", "Dresden", "Düsseldorf",
+  "Cologne", "Köln", "Stuttgart", "Nuremberg", "Leipzig", "Duisburg", "Falkenstein", "DE",
+]
+short = ["德"]
+
+[[item]]
+code = "NL"
+name = "荷兰"
+zh = ["荷兰", "荷蘭", "尼德兰", "尼德蘭", "阿姆斯特丹", "鹿特丹", "海牙"]
+en = ["Netherlands", "NLD", "Holland", "Dutch", "Amsterdam", "AMS", "Rotterdam", "The Hague", "NL"]
+
+[[item]]
+code = "BE"
+name = "比利时"
+zh = ["比利时", "比利時", "布鲁塞尔", "布魯塞爾", "安特卫普", "安特衛普"]
+en = ["Belgium", "BEL", "Brussels", "Bruxelles", "Antwerp"]
+
+[[item]]
+code = "LU"
+name = "卢森堡"
+zh = ["卢森堡", "盧森堡"]
+en = ["Luxembourg", "Luxemburg", "LUX", "LU"]
+
+[[item]]
+code = "CH"
+name = "瑞士"
+zh = ["瑞士", "苏黎世", "蘇黎世", "日内瓦", "日內瓦", "伯尔尼", "伯爾尼", "巴塞尔", "巴塞爾"]
+en = ["Switzerland", "Swiss", "CHE", "Zürich", "Geneva", "Bern", "Basel", "ZRH", "CH"]
+
+[[item]]
+code = "AT"
+name = "奥地利"
+zh = ["奥地利", "奧地利", "维也纳", "維也納", "格拉茨", "林茨"]
+en = ["Austria", "AUT", "Vienna", "Wien", "Graz", "Linz", "VIE"]
+
+[[item]]
+code = "ES"
+name = "西班牙"
+zh = [
+  "马德里", "巴塞罗那", "巴塞羅那", "巴塞隆拿", "瓦伦西亚", "瓦倫西亞", "塞维利亚", "塞維利亞",
+  "加那利", "加纳利", "特内里费",
+]
+en = ["Spanish", "ESP", "Madrid", "Barcelona", "Valencia", "Seville", "Sevilla", "Canary Islands", "Canarias", "Tenerife", "BCN", "ES"]
+raw = [
+  # 西班牙港（Port of Spain）是特立尼达和多巴哥的首都
+  '西班牙(?!港)',
+  '(?<!of\s)\bSpain\b',
+]
+cases = ["西班牙", "Spain"]
+
+[[item]]
+code = "PT"
+name = "葡萄牙"
+zh = ["葡萄牙", "波尔图", "波爾圖", "马德拉", "亚速尔"]
+raw = [
+  # 里斯本是葡萄牙；布里斯本（澳大利亚）不是
+  '(?<!布)里斯本',
+]
+cases = ["里斯本"]
+en = ["Portugal", "Portuguese", "PRT", "Lisbon", "Lisboa", "Oporto", "Madeira", "Azores", "PT"]
+
+[[item]]
+code = "RO"
+name = "罗马尼亚"
+zh = ["罗马尼亚", "羅馬尼亞", "布加勒斯特"]
+en = ["Romania", "Romanian", "ROU", "Bucharest", "București", "OTP", "RO"]
+
+[[item]]
+code = "IT"
+name = "意大利"
+zh = ["意大利", "義大利", "罗马", "羅馬", "米兰", "米蘭", "都灵", "都靈", "那不勒斯", "佛罗伦萨", "佛羅倫斯", "巴勒莫", "威尼斯"]
+en = [
+  "Italy", "Italia", "Italian", "ITA", "Rome", "Roma", "Milan", "Milano", "Turin", "Torino", "Naples",
+  "Napoli", "Florence", "Firenze", "Palermo", "FCO", "MXP",
+]
+
+[[item]]
+code = "GR"
+name = "希腊"
+zh = ["希腊", "希臘", "雅典", "塞萨洛尼基", "塞薩洛尼基"]
+en = ["Greece", "Greek", "GRC", "Athens", "Thessaloniki", "GR"]
+
+[[item]]
+code = "HR"
+name = "克罗地亚"
+zh = ["克罗地亚", "克羅地亞", "克羅埃西亞", "萨格勒布", "薩格勒布"]
+en = ["Croatia", "Croatian", "HRV", "Zagreb", "HR"]
+cs = ["Split"]
+
+[[item]]
+code = "SI"
+name = "斯洛文尼亚"
+zh = ["斯洛文尼亚", "斯洛文尼亞", "卢布尔雅那", "盧布爾雅那"]
+en = ["Slovenia", "Slovenian", "SVN", "Ljubljana", "SI"]
+
+[[item]]
+code = "SK"
+name = "斯洛伐克"
+zh = ["斯洛伐克", "布拉迪斯拉发", "布拉迪斯拉瓦"]
+en = ["Slovakia", "Slovensko", "Slovak", "SVK", "Bratislava"]
+
+[[item]]
+code = "CZ"
+name = "捷克"
+zh = ["捷克", "布拉格"]
+en = ["Czechia", "Czech Republic", "Czech", "CZE", "Prague", "Praha", "PRG", "CZ"]
+
+[[item]]
+code = "PL"
+name = "波兰"
+zh = ["波兰", "波蘭", "华沙", "克拉科夫", "格但斯克"]
+en = ["Poland", "POL", "Warsaw", "Warszawa", "WAW", "Kraków", "Gdańsk", "PL"]
+cs = ["Polish"]
+
+[[item]]
+code = "HU"
+name = "匈牙利"
+zh = ["匈牙利", "布达佩斯"]
+en = ["Hungary", "Hungarian", "HUN", "Budapest", "HU"]
+
+[[item]]
+code = "BG"
+name = "保加利亚"
+zh = ["保加利亚", "保加利亞", "索菲亚", "索菲亞"]
+en = ["Bulgaria", "Bulgarian", "BGR", "Sofia", "BG"]
+
+[[item]]
+code = "RS"
+name = "塞尔维亚"
+zh = ["塞尔维亚", "塞爾維亞", "贝尔格莱德", "貝爾格勒"]
+en = ["Serbia", "Serbian", "SRB", "Belgrade", "Beograd", "RS"]
+
+[[item]]
+code = "BA"
+name = "波黑"
+zh = ["波黑", "波士尼亚与赫塞哥维纳", "波斯尼亚和黑塞哥维那", "波士尼亞與赫塞哥維納", "萨拉热窝", "塞拉耶佛"]
+en = ["Bosnia", "Herzegovina", "BIH", "Sarajevo", "BA"]
+
+[[item]]
+code = "ME"
+name = "黑山"
+zh = ["黑山", "蒙特内哥罗", "蒙特內哥羅", "門的內哥羅", "波德戈里察"]
+en = ["Montenegro", "MNE", "Podgorica"]
+
+[[item]]
+code = "MK"
+name = "北马其顿"
+zh = ["北马其顿", "北馬其頓", "马其顿", "馬其頓", "斯科普里"]
+en = ["Macedonia", "North Macedonia", "Macedonian", "MKD", "Skopje"]
+
+[[item]]
+code = "AL"
+name = "阿尔巴尼亚"
+zh = ["阿尔巴尼亚", "阿爾巴尼亞", "地拉那"]
+en = ["Albania", "Albanian", "ALB", "Tirana"]
+
+[[item]]
+code = "XK"
+name = "科索沃"
+zh = ["科索沃", "普里什蒂纳", "普里斯提納"]
+en = ["Kosovo", "XK", "Pristina"]
+
+[[item]]
+code = "MT"
+name = "马耳他"
+zh = ["马耳他", "馬耳他", "瓦莱塔", "瓦萊塔"]
+en = ["Malta", "Maltese", "MLT", "Valletta", "MT"]
+
+[[item]]
+code = "MC"
+name = "摩纳哥"
+zh = ["摩纳哥", "摩納哥", "蒙特卡洛", "蒙地卡羅"]
+en = ["Monaco", "MCO", "Monte Carlo"]
+
+[[item]]
+code = "VA"
+name = "梵蒂冈"
+zh = ["梵蒂冈", "梵蒂岡"]
+en = ["Vatican", "Holy See"]
+
+[[item]]
+code = "SM"
+name = "圣马力诺"
+zh = ["圣马力诺", "聖馬力諾", "圣马利诺"]
+en = ["San Marino", "SMR"]
+
+[[item]]
+code = "AD"
+name = "安道尔"
+zh = ["安道尔", "安道爾"]
+en = ["Andorra"]
+
+[[item]]
+code = "LI"
+name = "列支敦士登"
+zh = ["列支敦士登", "瓦杜兹", "瓦杜茲"]
+en = ["Liechtenstein", "Vaduz"]
+
+[[item]]
+code = "IS"
+name = "冰岛"
+zh = ["冰岛", "冰島", "雷克雅未克", "雷克雅維克"]
+en = ["Iceland", "Icelandic", "ISL", "Reykjavík", "KEF", "IS"]
+
+[[item]]
+code = "NO"
+name = "挪威"
+zh = ["挪威", "奥斯陆", "奧斯陸", "卑尔根", "卑爾根"]
+en = ["Norway", "Norwegian", "NOR", "Oslo", "Bergen", "OSL"]
+
+[[item]]
+code = "SE"
+name = "瑞典"
+zh = ["瑞典", "斯德哥尔摩", "斯德哥爾摩", "哥德堡"]
+en = ["Sweden", "Swedish", "SWE", "Stockholm", "Gothenburg", "ARN", "SE"]
+
+[[item]]
+code = "DK"
+name = "丹麦"
+zh = ["丹麦", "丹麥", "哥本哈根"]
+en = ["Denmark", "Danish", "DNK", "Copenhagen", "CPH", "DK"]
+
+[[item]]
+code = "FI"
+name = "芬兰"
+zh = ["芬兰", "芬蘭", "赫尔辛基", "赫爾辛基"]
+en = ["Finland", "Finnish", "FIN", "Helsinki", "FI"]
+
+[[item]]
+code = "EE"
+name = "爱沙尼亚"
+zh = ["爱沙尼亚", "愛沙尼亞", "塔林"]
+en = ["Estonia", "Estonian", "Tallinn", "TLL", "EE"]
+
+[[item]]
+code = "LV"
+name = "拉脱维亚"
+zh = ["拉脱维亚", "拉脫維亞", "拉脫维亚", "里加"]
+en = ["Latvia", "Latvian", "LVA", "Riga", "RIX", "LV"]
+
+[[item]]
+code = "LT"
+name = "立陶宛"
+zh = ["立陶宛", "维尔纽斯", "維爾紐斯"]
+en = ["Lithuania", "Lithuanian", "LTU", "Lietuva", "Lietuvos", "Vilnius", "VNO", "LT"]
+
+[[item]]
+code = "BY"
+name = "白俄罗斯"
+zh = ["白俄罗斯", "白俄羅斯", "白罗斯", "白俄羅斯", "白俄", "明斯克"]
+en = ["Belarus", "Belarusian", "BLR", "Minsk", "MSQ"]
+
+[[item]]
+code = "UA"
+name = "乌克兰"
+zh = ["乌克兰", "烏克蘭", "基辅", "基輔"]
+en = ["Ukraine", "Ukrainian", "UKR", "Kyiv", "Kiev", "UA"]
+
+[[item]]
+code = "MD"
+name = "摩尔多瓦"
+zh = ["摩尔多瓦", "摩爾多瓦", "基希讷乌", "基希訥烏"]
+en = ["Moldova", "Moldovan", "MDA", "Chișinău", "Kishinev"]
+
+[[item]]
+code = "RU"
+name = "俄罗斯"
+zh = [
+  "俄罗斯", "俄羅斯", "俄国", "俄國", "莫斯科", "圣彼得堡", "聖彼得堡", "新西伯利亚", "新西伯利亞",
+  "叶卡捷琳堡", "葉卡捷琳堡", "喀山", "哈巴罗夫斯克", "伯力", "海参崴", "海參崴", "符拉迪沃斯托克",
+  "加里宁格勒", "加里寧格勒", "西伯利亚", "西伯利亞",
+]
+en = [
+  "Russia", "Russian", "RUS", "Moscow", "Moskva", "Petersburg", "St Petersburg", "Novosibirsk",
+  "Yekaterinburg", "Kazan", "Khabarovsk", "Vladivostok", "Kaliningrad", "Siberia", "SVO", "MOW", "RU",
+]
+short = ["俄"]
+
+[[item]]
+code = "FO"
+name = "法罗群岛"
+zh = ["法罗群岛", "法羅群島"]
+en = ["Faroe Islands", "Faroe", "FRO", "Tórshavn"]
+
+[[item]]
+code = "GI"
+name = "直布罗陀"
+zh = ["直布罗陀", "直布羅陀"]
+en = ["Gibraltar", "GI"]
+
+[[item]]
+code = "IM"
+name = "马恩岛"
+zh = ["马恩岛", "馬恩島", "曼岛", "曼島"]
+en = ["Isle of Man", "Mann", "IM"]
+
+[[item]]
+code = "JE"
+name = "泽西岛"
+zh = ["泽西岛", "澤西島", "泽西", "澤西"]
+en = ["Jersey", "JE"]
+
+[[item]]
+code = "GG"
+name = "根西岛"
+zh = ["根西岛", "根西島", "根西", "格恩西"]
+en = ["Guernsey", "GG"]
+
+[[item]]
+code = "AX"
+name = "奥兰群岛"
+zh = ["奥兰", "奧蘭", "奥兰群岛", "奧蘭群島"]
+en = ["Aland Islands", "Aland", "AX"]
+
+[[item]]
+code = "SJ"
+name = "斯瓦尔巴和扬马延"
+zh = ["斯瓦尔巴", "斯瓦爾巴", "朗伊尔城"]
+en = ["Svalbard", "SJM", "Longyearbyen"]

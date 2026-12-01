@@ -1,0 +1,158 @@
+# 大洋洲。巴布亚新几内亚排在非洲的几内亚前面；北马里亚纳已排在北美洲文件里（要排在马里的前面）。
+
+[[item]]
+group = "大洋洲"
+code = "AU"
+name = "澳大利亚"
+zh = [
+  "澳大利亚", "澳大利亞", "澳洲", "悉尼", "雪梨", "墨尔本", "墨爾本", "布里斯班", "布里斯本",
+  "珀斯", "阿德莱德", "阿德萊德", "堪培拉", "坎培拉", "黄金海岸", "黃金海岸", "塔斯马尼亚", "塔斯馬尼亞",
+]
+en = [
+  "Australia", "Australian", "AUS", "Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Canberra",
+  "Gold Coast", "New South Wales", "Tasmania", "SYD", "MEL", "Telstra", "Optus", "Exetel", "Superloop", "AU",
+]
+
+[[item]]
+code = "NZ"
+name = "新西兰"
+zh = ["新西兰", "纽西兰", "紐西蘭", "新西蘭", "奥克兰", "奧克蘭", "惠灵顿", "惠靈頓", "基督城"]
+en = ["New Zealand", "NZL", "Auckland", "Wellington", "Christchurch", "NZ"]
+
+[[item]]
+code = "PG"
+name = "巴布亚新几内亚"
+zh = ["巴布亚新几内亚", "巴布亞紐幾內亞", "巴布亚", "巴布亞", "新几内亚", "新幾內亞", "莫尔兹比港"]
+en = ["Papua New Guinea", "Papua", "New Guinea", "Port Moresby", "PG"]
+
+[[item]]
+code = "FJ"
+name = "斐济"
+zh = ["斐济", "斐濟", "苏瓦"]
+en = ["Fiji", "FJI", "Suva", "FJ"]
+
+[[item]]
+code = "NR"
+name = "瑙鲁"
+zh = ["瑙鲁", "諾魯"]
+en = ["Nauru", "NRU", "NR"]
+
+[[item]]
+code = "KI"
+name = "基里巴斯"
+zh = ["基里巴斯", "吉里巴斯"]
+en = ["Kiribati", "KIR", "Tarawa", "KI"]
+
+[[item]]
+code = "MH"
+name = "马绍尔群岛"
+zh = ["马绍尔群岛", "馬紹爾群島", "马绍尔", "馬紹爾"]
+en = ["Marshall Islands", "Marshall", "MHL", "Majuro", "MH"]
+
+[[item]]
+code = "FM"
+name = "密克罗尼西亚联邦"
+zh = ["密克罗尼西亚", "密克羅尼西亞"]
+en = ["Micronesia", "FSM", "Palikir", "FM"]
+
+[[item]]
+code = "PW"
+name = "帕劳"
+zh = ["帕劳", "帕勞"]
+en = ["Palau", "PLW", "PW"]
+
+[[item]]
+code = "CK"
+name = "库克群岛"
+zh = ["库克群岛", "庫克群島"]
+en = ["Cook Islands", "COK", "Rarotonga", "CK"]
+
+[[item]]
+code = "NU"
+name = "纽埃"
+zh = ["纽埃", "紐埃"]
+en = ["Niue", "NU"]
+
+[[item]]
+code = "TK"
+name = "托克劳"
+zh = ["托克劳", "托克勞"]
+en = ["Tokelau", "TK"]
+
+[[item]]
+code = "WF"
+name = "瓦利斯和富图纳"
+zh = ["瓦利斯和富图纳", "瓦利斯和富圖納"]
+en = ["Wallis and Futuna", "Wallis", "Futuna", "WF"]
+
+[[item]]
+code = "PN"
+name = "皮特凯恩群岛"
+zh = ["皮特凯恩", "皮特凱恩", "皮特肯"]
+en = ["Pitcairn", "PCN", "PN"]
+
+[[item]]
+code = "NC"
+name = "新喀里多尼亚"
+zh = ["新喀里多尼亚", "新喀里多尼亞", "努美阿", "努美亞"]
+en = ["New Caledonia", "NCL", "Nouméa", "NC"]
+
+[[item]]
+code = "PF"
+name = "法属波利尼西亚"
+zh = ["法属波利尼西亚", "法屬玻里尼西亞", "大溪地", "塔希提"]
+en = ["French Polynesia", "Tahiti", "PYF", "PF"]
+
+[[item]]
+code = "CX"
+name = "圣诞岛"
+zh = ["圣诞岛", "聖誕島"]
+en = ["Christmas Island", "CXR", "CX"]
+
+[[item]]
+code = "CC"
+name = "科科斯（基林）群岛"
+zh = ["科科斯群岛", "科科斯群島", "可可斯群岛", "基林群岛"]
+en = ["Cocos Islands", "Cocos", "Keeling", "CCK", "CC"]
+
+[[item]]
+code = "NF"
+name = "诺福克岛"
+zh = ["诺福克岛", "諾福克島"]
+en = ["Norfolk Island", "NFK", "NF"]
+
+[[item]]
+code = "WS"
+name = "萨摩亚"
+zh = ["萨摩亚", "薩摩亞", "阿皮亚"]
+en = ["Samoa", "WSM", "Apia"]
+
+[[item]]
+code = "VU"
+name = "瓦努阿图"
+zh = ["瓦努阿图", "萬那杜", "维拉港", "維拉港"]
+en = ["Vanuatu", "VUT", "Port Vila", "VU"]
+
+[[item]]
+code = "SB"
+name = "所罗门群岛"
+zh = ["所罗门群岛", "所羅門群島", "所罗门", "所羅門"]
+en = ["Solomon Islands", "Solomon", "SLB", "Honiara", "SB"]
+
+[[item]]
+code = "TO"
+name = "汤加"
+zh = ["汤加", "湯加"]
+en = ["Tonga", "Nuku'alofa"]
+
+[[item]]
+code = "TV"
+name = "图瓦卢"
+zh = ["图瓦卢", "圖瓦盧", "富纳富提"]
+en = ["Tuvalu", "TUV", "Funafuti"]
+
+[[item]]
+code = "IO"
+name = "英属印度洋领地"
+zh = ["英属印度洋领地", "英屬印度洋領地", "迪戈加西亚"]
+en = ["British Indian Ocean Territory", "Diego Garcia", "IO"]

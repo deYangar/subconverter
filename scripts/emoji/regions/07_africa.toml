@@ -1,0 +1,384 @@
+# 非洲。南苏丹排在苏丹前面；索马里排在马里前面；刚果（布）排在刚果（金）前面；
+# 赤道几内亚、几内亚比绍排在几内亚前面。泛指的「非洲」不在这里，单独排在所有地区之后。
+
+[[item]]
+group = "非洲"
+code = "ZA"
+name = "南非"
+zh = ["南非", "约翰内斯堡", "約翰內斯堡", "约翰尼斯堡", "开普敦", "開普敦", "德班", "比勒陀利亚", "比勒陀利亞"]
+en = ["South Africa", "ZAF", "RSA", "Johannesburg", "JNB", "Cape Town", "Durban", "Pretoria", "ZA"]
+
+[[item]]
+code = "EG"
+name = "埃及"
+zh = ["埃及", "开罗", "開羅"]
+en = ["Egypt", "Egyptian", "EGY", "Cairo", "CAI"]
+
+[[item]]
+code = "DZ"
+name = "阿尔及利亚"
+zh = ["阿尔及利亚", "阿爾及利亞", "阿尔及尔", "阿爾及爾"]
+en = ["Algeria", "Algerian", "DZA", "Algiers", "Alger", "DZ"]
+
+[[item]]
+code = "TN"
+name = "突尼斯"
+zh = ["突尼斯", "突尼西亞"]
+en = ["Tunisia", "Tunisian", "TUN", "TN"]
+
+[[item]]
+code = "MA"
+name = "摩洛哥"
+zh = ["摩洛哥", "卡萨布兰卡", "卡薩布蘭卡", "拉巴特"]
+en = ["Morocco", "Moroccan", "MAR", "Casablanca", "Rabat"]
+
+[[item]]
+code = "LY"
+name = "利比亚"
+zh = ["利比亚", "利比亞", "的黎波里"]
+en = ["Libya", "Libyan", "LBY", "Tripoli"]
+
+[[item]]
+code = "SS"
+name = "南苏丹"
+zh = ["南苏丹", "南蘇丹", "朱巴"]
+en = ["South Sudan", "SSD", "Juba"]
+
+[[item]]
+code = "SD"
+name = "苏丹"
+zh = ["苏丹", "蘇丹", "喀土穆"]
+en = ["Sudan", "Sudanese", "SDN", "Khartoum"]
+
+[[item]]
+code = "ET"
+name = "埃塞俄比亚"
+zh = ["埃塞俄比亚", "埃塞俄比亞", "衣索比亚", "衣索比亞", "亚的斯亚贝巴", "亞的斯亞貝巴"]
+en = ["Ethiopia", "Ethiopian", "ETH", "Addis Ababa"]
+
+[[item]]
+code = "KE"
+name = "肯尼亚"
+zh = ["肯尼亚", "肯尼亞", "内罗毕", "奈洛比", "內羅畢"]
+en = ["Kenya", "Kenyan", "KEN", "Nairobi", "NBO", "KE"]
+
+[[item]]
+code = "NG"
+name = "尼日利亚"
+zh = ["尼日利亚", "奈及利亞", "尼日利亞", "拉各斯", "阿布贾", "阿布賈"]
+en = ["Nigeria", "Nigerian", "NGA", "Lagos", "Abuja", "NG"]
+
+[[item]]
+code = "GH"
+name = "加纳"
+zh = ["加纳", "迦納", "加納", "阿克拉"]
+en = ["Ghana", "Ghanaian", "GHA", "Accra"]
+
+[[item]]
+code = "CI"
+name = "科特迪瓦"
+zh = ["科特迪瓦", "象牙海岸", "阿比让", "阿比讓"]
+en = ["Ivory Coast", "Côte d'Ivoire", "CIV", "Abidjan"]
+
+[[item]]
+code = "SN"
+name = "塞内加尔"
+zh = ["塞内加尔", "塞內加爾", "达喀尔", "達喀爾"]
+en = ["Senegal", "Senegalese", "SEN", "Dakar", "DKR"]
+
+[[item]]
+code = "NE"
+name = "尼日尔"
+zh = ["尼日尔", "尼日爾", "尼亚美"]
+en = ["Niger", "NER", "Niamey", "NE"]
+
+[[item]]
+code = "SO"
+name = "索马里"
+zh = ["索马里", "索馬里", "索馬利亞", "摩加迪沙", "摩加迪休"]
+en = ["Somalia", "Somali", "Somaliland", "SOM", "Mogadishu"]
+
+[[item]]
+code = "ML"
+name = "马里"
+zh = ["巴马科"]
+raw = [
+  # 马里是 Mali；索马里、帕拉马里博（苏里南首都）不是
+  '(?<![索拉])(?:马|馬)[里裏]',
+]
+cases = ["马里", "馬里"]
+en = ["Mali", "MLI", "Bamako"]
+
+[[item]]
+code = "CG"
+name = "刚果（布）"
+zh = ["刚果布", "刚果共和国", "布拉柴维尔", "布拉柴維爾"]
+en = ["Congo Brazzaville", "Brazzaville", "COG"]
+raw = [
+  # 刚果（布）是 Republic of the Congo；刚果（金）是 Democratic Republic of the Congo
+  '(?<!Democratic\s)Republic\s+of\s+the\s+Congo',
+  # 带括号的简称写法：「刚果（布）」「Congo (Brazzaville)」
+  '刚果\s*[（(]\s*布',
+  '剛果\s*[（(]\s*布',
+  '\bCongo\s*[（(]\s*Brazzaville',
+]
+cases = ["Republic of the Congo", "刚果（布）", "刚果(布)"]
+
+[[item]]
+code = "CD"
+name = "刚果（金）"
+zh = ["刚果金", "金沙萨", "金沙薩"]
+raw = [
+  # 泛称的「刚果」指刚果（金）；后面跟着「布」的是刚果（布）
+  '刚果(?!\s*[（(]\s*布)',
+  '剛果(?!\s*[（(]\s*布)',
+  '\bCongo\b(?!\s*[（(]\s*Brazzaville)',
+]
+cases = ["刚果", "剛果", "刚果金", "Congo"]
+en = ["DRC", "DR Congo", "Democratic Republic of the Congo", "Kinshasa", "COD"]
+
+[[item]]
+code = "CM"
+name = "喀麦隆"
+zh = ["喀麦隆", "喀麥隆", "雅温得", "雅溫得"]
+en = ["Cameroon", "CMR", "Yaoundé", "Douala", "CM"]
+
+[[item]]
+code = "GA"
+name = "加蓬"
+zh = ["加蓬", "加彭", "利伯维尔", "利伯維爾"]
+en = ["Gabon", "GAB", "Libreville"]
+
+[[item]]
+code = "CF"
+name = "中非"
+zh = ["中非", "班吉"]
+en = ["Central African Republic", "Central African", "CAF", "Bangui"]
+
+[[item]]
+code = "TD"
+name = "乍得"
+zh = ["乍得", "恩贾梅纳", "恩賈梅納"]
+en = ["Chad", "TCD", "N'Djamena", "TD"]
+
+[[item]]
+code = "BF"
+name = "布基纳法索"
+zh = ["布基纳法索", "布吉納法索", "瓦加杜古"]
+en = ["Burkina Faso", "Burkina", "BFA", "Ouagadougou"]
+
+[[item]]
+code = "BJ"
+name = "贝宁"
+zh = ["贝宁", "貝南", "貝寧", "科托努"]
+en = ["Benin", "BEN", "Cotonou", "Porto Novo"]
+
+[[item]]
+code = "LR"
+name = "利比里亚"
+zh = ["利比里亚", "賴比瑞亞", "利比里亞", "蒙罗维亚", "蒙羅維亞"]
+en = ["Liberia", "Liberian", "LBR", "Monrovia"]
+
+[[item]]
+code = "SL"
+name = "塞拉利昂"
+zh = ["塞拉利昂", "獅子山", "弗里敦"]
+en = ["Sierra Leone", "SLE", "Freetown"]
+
+[[item]]
+code = "GQ"
+name = "赤道几内亚"
+zh = ["赤道几内亚", "赤道幾內亞", "马拉博"]
+en = ["Equatorial Guinea", "GNQ", "Malabo"]
+
+[[item]]
+code = "GW"
+name = "几内亚比绍"
+zh = ["几内亚比绍", "幾內亞比紹", "比绍", "比紹"]
+en = ["Guinea Bissau", "GNB", "Bissau"]
+
+[[item]]
+code = "GN"
+name = "几内亚"
+zh = ["几内亚", "幾內亞", "科纳克里", "科納克里"]
+en = ["Guinea", "GIN", "Conakry"]
+
+[[item]]
+code = "ER"
+name = "厄立特里亚"
+zh = ["厄立特里亚", "厄立特里亞", "厄利垂亞", "阿斯马拉", "阿斯馬拉"]
+en = ["Eritrea", "Eritrean", "ERI", "Asmara"]
+
+[[item]]
+code = "DJ"
+name = "吉布提"
+zh = ["吉布提", "吉布堤"]
+en = ["Djibouti", "DJI"]
+
+[[item]]
+code = "SZ"
+name = "斯威士兰"
+zh = ["斯威士兰", "斯威士蘭", "埃斯瓦蒂尼", "姆巴巴内"]
+en = ["Eswatini", "Swaziland", "SWZ", "Mbabane", "SZ"]
+
+[[item]]
+code = "LS"
+name = "莱索托"
+zh = ["莱索托", "賴索托", "马塞卢"]
+en = ["Lesotho", "LSO", "Maseru", "LS"]
+
+[[item]]
+code = "RW"
+name = "卢旺达"
+zh = ["卢旺达", "盧安達", "基加利"]
+en = ["Rwanda", "Rwandan", "RWA", "Kigali", "RW"]
+
+[[item]]
+code = "BI"
+name = "布隆迪"
+zh = ["布隆迪", "布瓊布拉"]
+en = ["Burundi", "BDI", "Bujumbura", "Gitega"]
+
+[[item]]
+code = "MG"
+name = "马达加斯加"
+zh = ["马达加斯加", "馬達加斯加", "安塔那那利佛"]
+en = ["Madagascar", "MDG", "Antananarivo", "MG"]
+
+[[item]]
+code = "MW"
+name = "马拉维"
+zh = ["马拉维", "馬拉威", "利隆圭"]
+en = ["Malawi", "MWI", "Lilongwe"]
+
+[[item]]
+code = "MR"
+name = "毛里塔尼亚"
+zh = ["毛里塔尼亚", "茅利塔尼亞", "毛里塔尼亞", "努瓦克肖特"]
+en = ["Mauritania", "MRT", "Nouakchott"]
+
+[[item]]
+code = "MU"
+name = "毛里求斯"
+zh = ["毛里求斯", "模里西斯", "路易港"]
+en = ["Mauritius", "MUS", "Port Louis", "MU"]
+
+[[item]]
+code = "MZ"
+name = "莫桑比克"
+zh = ["莫桑比克", "莫三比克", "马普托"]
+en = ["Mozambique", "MOZ", "Maputo", "MZ"]
+
+[[item]]
+code = "NA"
+name = "纳米比亚"
+zh = ["纳米比亚", "納米比亞", "温得和克"]
+en = ["Namibia", "Namibian", "NAM", "Windhoek", "NA"]
+
+[[item]]
+code = "SC"
+name = "塞舌尔"
+zh = ["塞舌尔", "塞席爾", "马埃岛", "馬埃島"]
+en = ["Seychelles", "SYC", "Mahe"]
+
+[[item]]
+code = "ST"
+name = "圣多美和普林西比"
+zh = ["圣多美和普林西比", "聖多美普林西比", "圣多美", "聖多美"]
+en = ["São Tomé", "STP"]
+
+[[item]]
+code = "GM"
+name = "冈比亚"
+zh = ["冈比亚", "甘比亞", "岡比亞", "班珠尔", "班珠爾"]
+en = ["Gambia", "Gambian", "GMB", "Banjul"]
+
+[[item]]
+code = "CV"
+name = "佛得角"
+zh = ["佛得角", "維德角", "普拉亚", "普拉亞"]
+en = ["Cabo Verde", "Cape Verde", "CPV", "Praia"]
+
+[[item]]
+code = "KM"
+name = "科摩罗"
+zh = ["科摩罗", "葛摩", "科摩羅", "莫罗尼", "摩羅尼"]
+en = ["Comoros", "Moroni"]
+# COM 小写常见于域名后缀，只认大写
+cs = ["COM"]
+
+[[item]]
+code = "TG"
+name = "多哥"
+zh = ["多哥", "洛美"]
+en = ["Togo", "Togolese", "TGO", "Lomé"]
+
+[[item]]
+code = "UG"
+name = "乌干达"
+zh = ["乌干达", "烏干達", "坎帕拉"]
+en = ["Uganda", "Ugandan", "UGA", "Kampala"]
+
+[[item]]
+code = "TZ"
+name = "坦桑尼亚"
+zh = ["坦桑尼亚", "坦尚尼亞", "达累斯萨拉姆", "達累斯薩拉姆", "多多马", "多多馬"]
+en = ["Tanzania", "Tanzanian", "TZA", "Dar es Salaam", "Dodoma", "TZ"]
+
+[[item]]
+code = "ZM"
+name = "赞比亚"
+zh = ["赞比亚", "尚比亚", "尚比亞", "卢萨卡", "盧薩卡"]
+en = ["Zambia", "Zambian", "ZMB", "Lusaka", "ZM"]
+
+[[item]]
+code = "ZW"
+name = "津巴布韦"
+zh = ["津巴布韦", "津巴布韋", "辛巴威", "哈拉雷"]
+en = ["Zimbabwe", "Zimbabwean", "ZWE", "Harare", "ZW"]
+
+[[item]]
+code = "AO"
+name = "安哥拉"
+zh = ["安哥拉", "罗安达", "羅安達"]
+en = ["Angola", "Angolan", "AGO", "Luanda", "AO"]
+
+[[item]]
+code = "BW"
+name = "博茨瓦纳"
+zh = ["博茨瓦纳", "波札那", "哈博罗内"]
+en = ["Botswana", "BWA", "Gaborone", "BW"]
+
+[[item]]
+code = "RE"
+name = "留尼汪"
+zh = ["留尼汪", "留尼旺"]
+raw = [
+  # Reunion 是留尼汪；小写的 reunion 是普通单词，只认首字母大写
+  '(?-i:\bR[ée]union\b)',
+]
+cases = ["Reunion", "Réunion"]
+
+[[item]]
+code = "YT"
+name = "马约特"
+zh = ["马约特", "馬約特"]
+en = ["Mayotte", "MYT"]
+
+[[item]]
+code = "SH"
+name = "圣赫勒拿"
+zh = ["圣赫勒拿", "聖赫勒拿", "特里斯坦达库尼亚", "特里斯坦-达库尼亚"]
+en = ["Saint Helena", "St Helena", "St. Helena", "SHN", "Tristan da Cunha"]
+
+[[item]]
+code = "EH"
+name = "西撒哈拉"
+zh = ["西撒哈拉", "西撒拉威", "阿尤恩"]
+en = ["Western Sahara", "Sahrawi", "EH"]
+
+[[item]]
+code = "AC"
+name = "阿森松岛"
+zh = ["阿森松"]
+en = ["Ascension"]

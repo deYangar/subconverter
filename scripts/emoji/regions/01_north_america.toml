@@ -1,0 +1,112 @@
+# 北美与美国属地。属地各有自己的旗帜，所以排在美国前面；
+# 美国又要排在墨西哥、泽西岛前面（「新墨西哥」「新泽西」里带着它们的名字）。
+
+[[item]]
+group = "北美与美国属地"
+code = "PR"
+name = "波多黎各"
+zh = ["波多黎各", "圣胡安"]
+en = ["Puerto Rico", "PRI", "San Juan"]
+
+[[item]]
+code = "GU"
+name = "关岛"
+zh = ["关岛", "關島", "阿加尼亚"]
+en = ["Guam", "GU", "GUM", "Hagåtña", "Agana"]
+
+[[item]]
+code = "MP"
+name = "北马里亚纳群岛"
+zh = ["北马里亚纳", "北馬里安納", "马里亚纳", "馬里安納", "塞班", "天宁", "天寧"]
+en = ["Northern Mariana", "Mariana", "Saipan", "MP", "MNP"]
+
+[[item]]
+code = "VI"
+name = "美属维尔京群岛"
+zh = ["美属维尔京", "美屬維爾京", "美属处女群岛", "美屬處女群島", "圣托马斯"]
+en = ["US Virgin Islands", "U.S. Virgin Islands", "United States Virgin Islands", "Virgin Islands US", "VIR"]
+
+[[item]]
+code = "UM"
+name = "美国本土外小岛屿"
+zh = ["美属外岛", "美国本土外小岛屿", "中途岛", "威克岛", "帕尔米拉"]
+en = ["US Minor Outlying Islands", "Minor Outlying Islands", "Midway Island", "Wake Island"]
+
+[[item]]
+code = "AS"
+name = "美属萨摩亚"
+zh = ["美属萨摩亚", "美屬薩摩亞", "帕果帕果"]
+en = ["American Samoa", "ASM", "Pago Pago"]
+
+[[item]]
+code = "US"
+name = "美国"
+zh = [
+  "美国", "美國", "美东", "美東", "美西", "美南", "美北",
+  "华盛顿", "華盛頓", "华府", "華府", "纽约", "紐約", "纽瓦克", "紐瓦克", "新泽西", "新澤西",
+  "洛杉矶", "洛杉磯", "圣何塞", "聖何塞", "圣荷西", "聖荷西", "硅谷", "矽谷", "旧金山", "舊金山", "三藩",
+  "屋仑", "屋崙", "圣克拉拉", "聖克拉拉", "费利蒙", "弗里蒙特", "阿什本", "费尔法克斯", "特拉华",
+  "西雅图", "西雅圖", "芝加哥", "达拉斯", "達拉斯", "休斯顿", "休斯敦", "休士頓", "凤凰城", "鳳凰城",
+  "波特兰", "波特蘭", "拉斯维加斯", "拉斯維加斯", "圣迭戈", "水牛城", "布法罗", "亞特蘭大", "亚特兰大",
+  "波士顿", "波士頓", "丹佛", "迈阿密", "邁阿密", "费城", "奥兰多", "檀香山", "夏威夷", "阿拉斯加",
+  "俄勒冈", "俄勒岡", "俄亥俄", "俄克拉何马", "俄克拉荷马",
+  "德克萨斯", "德克薩斯", "得克萨斯", "得州", "德州", "加州", "加利福尼亚", "加利福尼亞",
+  "弗吉尼亚", "弗吉尼亞", "维吉尼亚", "維吉尼亞", "佐治亚", "佐治亞", "新墨西哥",
+  "科罗拉多", "科羅拉多", "亚利桑那", "亞利桑那", "佛罗里达", "伊利诺伊", "伊利諾伊",
+  "马里兰", "馬里蘭", "马萨诸塞", "馬薩諸塞", "宾夕法尼亚", "賓夕法尼亞", "内华达", "內華達", "北卡罗来纳",
+]
+en = [
+  "USA", "U.S.", "US", "American", "United States", "LA", "LAX",
+  "New York", "NYC", "JFK", "EWR", "Los Angeles", "San Jose", "SJC", "San Francisco", "Silicon Valley",
+  "Seattle", "Chicago", "ORD", "Dallas", "DFW", "Houston", "IAH", "PHX", "Portland", "Ashburn",
+  "Miami", "MIA", "Atlanta", "ATL", "Boston", "BOS", "Denver", "DEN", "Las Vegas", "Fremont", "Santa Clara",
+  "San Diego", "Washington", "IAD", "Philadelphia", "Hawaii", "Honolulu", "Alaska", "Orlando",
+  "New Jersey", "NJ", "New Mexico", "Texas", "TX", "Oregon", "Ohio", "Virginia", "California",
+  "Delaware", "Maryland", "Massachusetts", "Pennsylvania", "Nevada", "North Carolina", "Illinois",
+  "Arizona", "Colorado", "Oklahoma", "Florida",
+]
+cs = ["Phoenix", "Buffalo"]
+raw = [
+  # 美国是 America，南美洲、拉丁美洲、中美洲不是
+  '(?<!South\s)(?<!Latin\s)(?<!Central\s)\bAmerica\b',
+]
+# raw 片段的验证用例：每个都应命中本条
+cases = ["America", "america", "US America"]
+short = ["美"]
+
+# LA 既是洛杉矶的缩写，也是老挝的地区码：名字里出现老挝的写法时，这个 LA 不判给美国
+[[item.conflict]]
+word = "LA"
+other = "LA"
+
+[[item]]
+code = "CA"
+name = "加拿大"
+zh = [
+  "加拿大", "多伦多", "多倫多", "蒙特利尔", "滿地可", "温哥华", "溫哥華", "枫叶", "楓葉",
+  "渥太华", "渥太華", "魁北克", "卡尔加里", "卡爾加里", "卡加利", "埃德蒙顿", "愛民頓",
+]
+en = [
+  "Canada", "CA", "Canadian", "Toronto", "YYZ", "YTO", "Montreal", "Vancouver", "YVR",
+  "Quebec", "Ottawa", "Calgary", "Edmonton", "Telus", "Rogers",
+]
+# CAN 小写是英文 can，只认大写
+cs = ["CAN"]
+
+[[item]]
+code = "BM"
+name = "百慕大"
+zh = ["百慕大", "百慕達"]
+en = ["Bermuda", "BM", "BMU"]
+
+[[item]]
+code = "GL"
+name = "格陵兰"
+zh = ["格陵兰", "格陵蘭"]
+en = ["Greenland", "GL", "GRL", "Nuuk", "Godthåb"]
+
+[[item]]
+code = "PM"
+name = "圣皮埃尔和密克隆"
+zh = ["圣皮埃尔和密克隆", "聖皮埃爾和密克隆", "圣皮埃尔", "聖皮埃爾"]
+en = ["Saint Pierre and Miquelon", "Saint Pierre", "St Pierre", "SPM"]

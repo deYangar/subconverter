@@ -1,0 +1,296 @@
+# 拉丁美洲与加勒比。美国、加拿大已排在北美洲文件里（「新墨西哥」里带着「墨西哥」）。
+# 法属圭亚那排在圭亚那前面；美属维尔京、波多黎各、关岛、北马里亚纳也已在前面。
+
+[[item]]
+group = "拉丁美洲与加勒比"
+code = "MX"
+name = "墨西哥"
+zh = ["墨西哥", "墨西哥城", "蒂华纳", "蒂華納", "瓜达拉哈拉", "克雷塔罗"]
+en = ["Mexico", "Mexican", "MEX", "Mexico City", "Tijuana", "Guadalajara", "Queretaro", "MX"]
+
+[[item]]
+code = "BR"
+name = "巴西"
+zh = ["巴西", "圣保罗", "聖保羅", "里约热内卢", "里約熱內盧", "里约", "里約", "弗洛里亚诺波利斯", "阿雷格里港"]
+en = [
+  "Brazil", "Brazilian", "BRA", "São Paulo", "Paulo", "Rio de Janeiro", "Rio", "Fortaleza", "Curitiba",
+  "Porto Alegre", "GRU", "BR",
+]
+
+[[item]]
+code = "AR"
+name = "阿根廷"
+zh = ["阿根廷", "布宜诺斯艾利斯", "布宜諾斯艾利斯"]
+en = ["Argentina", "Argentine", "Argentinian", "ARG", "Buenos Aires", "EZE", "AR"]
+
+[[item]]
+code = "CL"
+name = "智利"
+zh = ["智利", "圣地亚哥", "聖地牙哥", "聖地亞哥"]
+en = ["Chile", "Chilean", "CHL", "Santiago", "Valparaiso", "CL"]
+
+[[item]]
+code = "CO"
+name = "哥伦比亚"
+zh = ["哥伦比亚", "哥倫比亞", "波哥大", "麦德林", "麥德林"]
+en = ["Colombia", "Colombian", "COL", "Bogotá", "Medellín", "CO"]
+
+[[item]]
+code = "PE"
+name = "秘鲁"
+zh = ["秘鲁", "祕魯", "利马", "利馬"]
+en = ["Peru", "Peruvian", "PER", "Lima", "PE"]
+
+[[item]]
+code = "VE"
+name = "委内瑞拉"
+zh = ["委内瑞拉", "委內瑞拉", "加拉加斯"]
+en = ["Venezuela", "Venezuelan", "VEN", "Caracas", "VE"]
+
+[[item]]
+code = "EC"
+name = "厄瓜多尔"
+zh = ["厄瓜多尔", "厄瓜多", "基多"]
+en = ["Ecuador", "Ecuadorian", "ECU", "Quito", "EC"]
+
+[[item]]
+code = "BO"
+name = "玻利维亚"
+zh = ["玻利维亚", "玻利維亞", "拉巴斯"]
+en = ["Bolivia", "Bolivian", "BOL", "La Paz", "BO"]
+
+[[item]]
+code = "PY"
+name = "巴拉圭"
+zh = ["巴拉圭", "亚松森", "亞松森"]
+en = ["Paraguay", "Paraguayan", "PRY", "Asunción", "PY"]
+
+[[item]]
+code = "UY"
+name = "乌拉圭"
+zh = ["乌拉圭", "烏拉圭", "蒙得维的亚", "蒙特維多"]
+en = ["Uruguay", "Uruguayan", "URY", "Montevideo", "UY"]
+
+[[item]]
+code = "PA"
+name = "巴拿马"
+zh = ["巴拿马", "巴拿馬"]
+en = ["Panama", "Panamanian", "PTY"]
+# PAN 小写是英文 pan，只认大写
+cs = ["PAN"]
+
+[[item]]
+code = "CR"
+name = "哥斯达黎加"
+zh = ["哥斯达黎加", "哥斯大黎加"]
+en = ["Costa Rica", "CRI", "CR"]
+
+[[item]]
+code = "GT"
+name = "危地马拉"
+zh = ["危地马拉", "瓜地馬拉"]
+en = ["Guatemala", "GTM", "GT"]
+
+[[item]]
+code = "SV"
+name = "萨尔瓦多"
+zh = ["萨尔瓦多", "薩爾瓦多", "圣萨尔瓦多"]
+en = ["El Salvador", "Salvador", "SLV", "San Salvador", "SV"]
+
+[[item]]
+code = "HN"
+name = "洪都拉斯"
+zh = ["洪都拉斯", "宏都拉斯", "特古西加尔巴"]
+en = ["Honduras", "Honduran", "HND", "Tegucigalpa", "HN"]
+
+[[item]]
+code = "NI"
+name = "尼加拉瓜"
+zh = ["尼加拉瓜", "马那瓜", "馬納瓜"]
+en = ["Nicaragua", "Nicaraguan", "NIC", "Managua", "NI"]
+
+[[item]]
+code = "BZ"
+name = "伯利兹"
+zh = ["伯利兹", "貝里斯", "伯利茲", "贝尔莫潘"]
+en = ["Belize", "BLZ", "Belmopan", "BZ"]
+
+[[item]]
+code = "CU"
+name = "古巴"
+zh = ["古巴", "哈瓦那"]
+en = ["Cuba", "Cuban", "CUB", "Havana", "Habana", "CU"]
+
+[[item]]
+code = "DO"
+name = "多米尼加"
+zh = ["多米尼加", "多明尼加", "圣多明各", "聖多明哥"]
+en = ["Dominican Republic", "Dominican", "Santo Domingo", "SDQ"]
+
+[[item]]
+code = "DM"
+name = "多米尼克"
+zh = ["多米尼克", "罗索", "羅索"]
+en = ["Dominica", "DMA", "Roseau"]
+
+[[item]]
+code = "HT"
+name = "海地"
+zh = ["海地", "太子港"]
+en = ["Haiti", "Haitian", "HTI", "Port au Prince", "HT"]
+
+[[item]]
+code = "JM"
+name = "牙买加"
+zh = ["牙买加", "牙買加", "金斯敦", "京斯敦"]
+en = ["Jamaica", "Jamaican", "JAM", "Kingston", "JM"]
+
+[[item]]
+code = "TT"
+name = "特立尼达和多巴哥"
+zh = ["特立尼达", "千里达", "西班牙港"]
+en = ["Trinidad", "Tobago", "TTO", "Port of Spain", "TT"]
+
+[[item]]
+code = "BS"
+name = "巴哈马"
+zh = ["巴哈马", "巴哈馬", "拿骚", "拿騷"]
+en = ["Bahamas", "Bahamian", "BHS", "Nassau"]
+
+[[item]]
+code = "BB"
+name = "巴巴多斯"
+zh = ["巴巴多斯", "巴貝多", "布里奇顿", "橋鎮"]
+en = ["Barbados", "Barbadian", "BRB", "Bridgetown"]
+
+[[item]]
+code = "KY"
+name = "开曼群岛"
+zh = ["开曼", "開曼"]
+en = ["Cayman Islands", "Cayman", "KY"]
+
+[[item]]
+code = "CW"
+name = "库拉索"
+zh = ["库拉索", "庫拉索", "威廉斯塔德"]
+en = ["Curaçao", "CUW", "Willemstad", "CW"]
+
+[[item]]
+code = "GP"
+name = "瓜德罗普"
+zh = ["瓜德罗普", "瓜德羅普"]
+en = ["Guadeloupe", "GLP", "GP"]
+
+[[item]]
+code = "MQ"
+name = "马提尼克"
+zh = ["马提尼克", "馬提尼克"]
+en = ["Martinique", "MTQ", "MQ"]
+
+[[item]]
+code = "GF"
+name = "法属圭亚那"
+zh = ["法属圭亚那", "法屬圭亞那", "卡宴"]
+en = ["French Guiana", "Guyane", "GUF", "Cayenne"]
+
+[[item]]
+code = "SR"
+name = "苏里南"
+zh = ["苏里南", "蘇利南", "苏利南", "帕拉马里博"]
+en = ["Suriname", "Surinamese", "SUR", "Paramaribo", "SR"]
+
+[[item]]
+code = "GY"
+name = "圭亚那"
+zh = ["圭亚那", "圭亞那"]
+en = ["Guyana", "Guyanese", "GY"]
+
+[[item]]
+code = "AW"
+name = "阿鲁巴"
+zh = ["阿鲁巴", "阿魯巴", "奥拉涅斯塔德"]
+en = ["Aruba", "ABW", "Oranjestad", "AW"]
+
+[[item]]
+code = "SX"
+name = "荷属圣马丁"
+zh = ["荷属圣马丁", "荷屬聖馬丁"]
+en = ["Sint Maarten", "SXM", "SX"]
+
+[[item]]
+code = "MF"
+name = "法属圣马丁"
+zh = ["法属圣马丁", "法屬聖馬丁"]
+en = ["Saint Martin", "Collectivity of Saint Martin", "MAF"]
+
+[[item]]
+code = "BL"
+name = "圣巴泰勒米"
+zh = ["圣巴泰勒米", "聖巴泰勒米"]
+en = ["Saint Barthelemy", "St Barts", "BLM"]
+
+[[item]]
+code = "BQ"
+name = "荷属加勒比区"
+zh = ["博奈尔", "博奈爾", "圣尤斯特歇斯", "圣俄斯塔休斯"]
+en = ["Bonaire", "Sint Eustatius", "BES", "BQ"]
+
+[[item]]
+code = "TC"
+name = "特克斯和凯科斯群岛"
+zh = ["特克斯和凯科斯", "特克斯和凱科斯"]
+en = ["Turks and Caicos", "TCA", "TC"]
+
+[[item]]
+code = "VG"
+name = "英属维尔京群岛"
+zh = ["英属维尔京", "英屬維爾京", "英属处女群岛", "英屬處女群島", "托尔托拉"]
+en = ["British Virgin Islands", "VGB", "Tortola"]
+
+[[item]]
+code = "AG"
+name = "安提瓜和巴布达"
+zh = ["安提瓜", "安提瓜和巴布达", "安地卡", "安提瓜和巴布達"]
+en = ["Antigua", "Barbuda", "ATG"]
+
+[[item]]
+code = "KN"
+name = "圣基茨和尼维斯"
+zh = ["圣基茨", "聖基茨", "圣基茨和尼维斯", "聖基茨和尼維斯"]
+en = ["Saint Kitts", "St Kitts", "St. Kitts", "Nevis", "KNA"]
+
+[[item]]
+code = "LC"
+name = "圣卢西亚"
+zh = ["圣卢西亚", "聖露西亚", "聖露西亞", "圣露西亚"]
+en = ["Saint Lucia", "St Lucia", "St. Lucia", "LCA"]
+
+[[item]]
+code = "VC"
+name = "圣文森特和格林纳丁斯"
+zh = ["圣文森特", "聖文森", "圣文森特和格林纳丁斯", "聖文森及格瑞那丁"]
+en = ["Saint Vincent", "St Vincent", "St. Vincent", "Grenadines", "VCT"]
+
+[[item]]
+code = "GD"
+name = "格林纳达"
+zh = ["格林纳达", "格瑞那达", "格林納達"]
+en = ["Grenada", "Grenadian", "GRD"]
+
+[[item]]
+code = "AI"
+name = "安圭拉"
+zh = ["安圭拉", "安奎拉"]
+en = ["Anguilla", "AIA"]
+
+[[item]]
+code = "MS"
+name = "蒙特塞拉特"
+zh = ["蒙特塞拉特", "蒙特色拉特"]
+en = ["Montserrat", "MSR"]
+
+[[item]]
+code = "FK"
+name = "福克兰群岛"
+zh = ["福克兰", "福克蘭", "马尔维纳斯", "馬爾維納斯"]
+en = ["Falkland Islands", "Falklands", "FLK", "FK"]

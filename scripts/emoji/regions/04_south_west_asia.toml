@@ -1,0 +1,220 @@
+# 南亚、中亚、西亚。
+
+[[item]]
+group = "南亚、中亚与西亚"
+code = "BD"
+name = "孟加拉国"
+zh = ["孟加拉", "孟加拉国", "孟加拉國", "达卡", "達卡", "吉大港"]
+en = ["Bangladesh", "BGD", "Dhaka", "Chittagong", "Chattogram", "Bengal", "BD"]
+
+[[item]]
+code = "LK"
+name = "斯里兰卡"
+zh = ["斯里兰卡", "斯里蘭卡", "科伦坡", "可倫坡", "可伦坡", "科倫坡"]
+en = ["Sri Lanka", "LKA", "Ceylon", "Colombo", "LK"]
+
+[[item]]
+code = "NP"
+name = "尼泊尔"
+zh = ["尼泊尔", "尼泊爾", "加德满都", "加德滿都"]
+en = ["Nepal", "NPL", "Kathmandu", "Katmandu", "NP"]
+
+[[item]]
+code = "BT"
+name = "不丹"
+zh = ["不丹", "廷布"]
+en = ["Bhutan", "BTN", "Thimphu"]
+
+[[item]]
+code = "MV"
+name = "马尔代夫"
+zh = ["马尔代夫", "馬爾代夫", "馬爾地夫", "马累", "馬累"]
+en = ["Maldives", "MDV", "Malé"]
+
+[[item]]
+code = "AF"
+name = "阿富汗"
+zh = ["阿富汗", "喀布尔", "喀布爾"]
+en = ["Afghanistan", "AFG", "Kabul", "AF"]
+
+[[item]]
+code = "PK"
+name = "巴基斯坦"
+zh = ["巴基斯坦", "伊斯兰堡", "伊斯蘭堡", "卡拉奇", "拉合尔", "拉合爾"]
+en = ["Pakistan", "PAK", "Islamabad", "Karachi", "Lahore", "PK"]
+
+[[item]]
+code = "IN"
+name = "印度"
+zh = [
+  "孟买", "孟買", "加尔各答", "加爾各答", "新德里", "班加罗尔", "班加羅爾",
+  "金奈", "海得拉巴", "斋浦尔", "齋浦爾", "浦那", "贾坎德", "泰米尔纳德",
+]
+raw = [
+  # 德里是印度；马德里（西班牙）不是
+  '(?<![马馬])德里',
+  # 「印度洋」不是印度
+  '印度(?!洋)',
+]
+cases = ["德里", "新德里", "Delhi", "印度"]
+en = [
+  "India", "IND", "Mumbai", "Bombay", "Chennai", "Madras", "Bangalore", "Bengaluru", "Hyderabad",
+  "Delhi", "Pune", "Kolkata", "Calcutta", "IN",
+]
+
+[[item]]
+code = "KZ"
+name = "哈萨克斯坦"
+zh = [
+  "哈萨克", "哈薩克", "阿拉木图", "阿拉木圖", "阿斯塔纳", "阿斯塔納", "努尔苏丹", "努爾蘇丹", "奇姆肯特",
+]
+en = [
+  "Kazakhstan", "Kazakh", "KAZ", "Almaty", "Alma-Ata", "Astana", "Nur-Sultan", "Nursultan",
+  "Shymkent", "Kazakhtelecom", "KZ",
+]
+
+[[item]]
+code = "UZ"
+name = "乌兹别克斯坦"
+zh = ["乌兹别克", "乌茲別克", "烏茲別克", "塔什干", "撒马尔罕", "撒馬爾罕"]
+en = ["Uzbekistan", "Uzbek", "UZB", "Tashkent", "Toshkent", "Samarkand", "Uztelecom", "UZ"]
+
+[[item]]
+code = "KG"
+name = "吉尔吉斯斯坦"
+zh = ["吉尔吉斯", "吉爾吉斯", "比什凯克", "比什凱克"]
+en = ["Kyrgyzstan", "Kyrgyz", "KGZ", "Bishkek", "Kyrgyztelecom", "KG"]
+
+[[item]]
+code = "TJ"
+name = "塔吉克斯坦"
+zh = ["塔吉克", "杜尚别", "杜尚別"]
+en = ["Tajikistan", "Tajik", "TJK", "Dushanbe", "Tajiktelecom", "TJ"]
+
+[[item]]
+code = "TM"
+name = "土库曼斯坦"
+zh = ["土库曼", "土庫曼", "阿什哈巴德"]
+en = ["Turkmenistan", "Turkmen", "TKM", "Ashgabat", "Asgabat", "TM"]
+
+[[item]]
+code = "GE"
+name = "格鲁吉亚"
+zh = ["格鲁吉亚", "格魯吉亞", "第比利斯", "巴统", "巴統"]
+en = ["Tbilisi", "Batumi", "GE"]
+raw = [
+  # 国家是 Georgia；南乔治亚（South Georgia）另有旗帜
+  '(?<!South\s)\bGeorgia\b',
+]
+cases = ["Georgia", "Tbilisi Georgia"]
+
+[[item]]
+code = "AM"
+name = "亚美尼亚"
+zh = ["亚美尼亚", "亞美尼亞", "埃里温", "埃里溫", "叶里温", "葉里溫"]
+en = ["Armenia", "Yerevan", "Erevan"]
+
+[[item]]
+code = "AZ"
+name = "阿塞拜疆"
+zh = ["阿塞拜疆", "亞塞拜然", "亚塞拜然", "巴库", "巴庫"]
+en = ["Azerbaijan", "Baku", "AZE", "AZ"]
+
+[[item]]
+code = "IR"
+name = "伊朗"
+zh = ["伊朗", "德黑兰", "德黑蘭"]
+en = ["Iran", "IRN", "Tehran", "IR"]
+
+[[item]]
+code = "IQ"
+name = "伊拉克"
+zh = ["伊拉克", "巴格达", "巴格達"]
+en = ["Iraq", "IRQ", "Baghdad", "IQ"]
+
+[[item]]
+code = "SY"
+name = "叙利亚"
+zh = ["叙利亚", "敘利亞", "大马士革", "大馬士革"]
+en = ["Syria", "SYR", "Damascus", "SY"]
+
+[[item]]
+code = "LB"
+name = "黎巴嫩"
+zh = ["黎巴嫩", "贝鲁特", "貝魯特"]
+en = ["Lebanon", "LBN", "Beirut", "LB"]
+
+[[item]]
+code = "IL"
+name = "以色列"
+zh = ["以色列", "特拉维夫", "特拉維夫", "耶路撒冷", "海法"]
+en = ["Israel", "ISR", "Tel Aviv", "Jerusalem", "TLV", "Haifa", "IL"]
+
+[[item]]
+code = "JO"
+name = "约旦"
+zh = ["约旦", "約旦", "安曼"]
+en = ["Jordan", "JOR", "Amman", "JO"]
+
+[[item]]
+code = "SA"
+name = "沙特阿拉伯"
+zh = ["沙特", "沙特阿拉伯", "沙烏地", "利雅得", "利雅德", "吉达", "吉達", "达曼", "達曼"]
+en = ["Saudi", "Saudi Arabia", "Arabia", "SAU", "KSA", "Riyadh", "Jeddah", "Dammam", "SA"]
+
+[[item]]
+code = "AE"
+name = "阿联酋"
+zh = [
+  "阿联酋", "阿聯酋", "阿拉伯联合酋长国", "阿拉伯聯合酋長國", "迪拜", "杜拜",
+  "阿布扎比", "阿布達比", "沙迦",
+]
+en = ["U.A.E", "United Arab Emirates", "Dubai", "Abu Dhabi", "Sharjah", "DXB", "AUH", "Etisalat", "AE"]
+
+[[item]]
+code = "KW"
+name = "科威特"
+zh = ["科威特", "科威特城"]
+en = ["Kuwait", "KWT", "KWI", "KW"]
+
+[[item]]
+code = "BH"
+name = "巴林"
+zh = ["巴林", "麦纳麦", "麥納麥"]
+en = ["Bahrain", "BHR", "Manama", "BH"]
+
+[[item]]
+code = "QA"
+name = "卡塔尔"
+zh = ["卡塔尔", "卡達", "多哈"]
+en = ["Qatar", "QAT", "Doha", "DOH"]
+
+[[item]]
+code = "OM"
+name = "阿曼"
+zh = ["阿曼", "马斯喀特", "馬斯喀特"]
+en = ["Oman", "OMN", "Muscat"]
+
+[[item]]
+code = "YE"
+name = "也门"
+zh = ["也门", "也門", "萨那", "薩那"]
+en = ["Yemen", "YEM", "Sana'a", "YE"]
+
+[[item]]
+code = "PS"
+name = "巴勒斯坦"
+zh = ["巴勒斯坦", "加沙", "拉姆安拉"]
+en = ["Palestine", "Palestinian", "PSE", "Gaza", "Ramallah"]
+
+[[item]]
+code = "TR"
+name = "土耳其"
+zh = ["土耳其", "安卡拉", "伊斯坦布尔", "伊斯坦堡"]
+en = ["Turkey", "Türkiye", "Turkish", "TUR", "Istanbul", "Ankara", "Izmir", "Türk Telekom", "TR"]
+
+[[item]]
+code = "CY"
+name = "塞浦路斯"
+zh = ["塞浦路斯", "尼科西亚", "利马索尔"]
+en = ["Cyprus", "CYP", "Nicosia", "Limassol", "CY"]

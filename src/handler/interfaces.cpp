@@ -354,6 +354,11 @@ std::string subconverter(RESPONSE_CALLBACK_ARGS) {
     tribool argPrependInsert = getUrlArg(argument, "prepend"), argGenClassicalRuleProvider = getUrlArg(argument,
         "classic"), argTLS13 = getUrlArg(
         argument, "tls13");
+    tribool argXUDP = getUrlArg(argument, "xudp");
+    //自定义 UA：拉取订阅源时使用的 User-Agent，兼容 diyua 参数名
+    std::string argCustomUA = getUrlArg(argument, "ua");
+    if (argCustomUA.empty())
+        argCustomUA = getUrlArg(argument, "diyua");
 
     std::string base_content, output_content;
     ProxyGroupConfigs lCustomProxyGroups = global.customProxyGroups;
@@ -434,6 +439,7 @@ std::string subconverter(RESPONSE_CALLBACK_ARGS) {
     /// read preference from argument, assign global var if not in argument
     ext.tfo.define(argTFO).define(global.TFOFlag);
     ext.udp.define(argUDP).define(global.UDPFlag);
+    ext.xudp.define(argXUDP);
     ext.skip_cert_verify.define(argSkipCertVerify).define(global.skipCertVerify);
     ext.tls13.define(argTLS13).define(global.TLS13Flag);
 
@@ -566,6 +572,9 @@ std::string subconverter(RESPONSE_CALLBACK_ARGS) {
     parse_set.time_rules = &time_temp;
     parse_set.sub_info = &subInfo;
     parse_set.authorized = authorized;
+    //自定义 UA：注入请求头供拉取订阅源时使用（target=auto 的 UA 判别在此前已完成，互不影响）
+    if (!argCustomUA.empty())
+        request.headers["User-Agent"] = argCustomUA;
     parse_set.request_header = &request.headers;
     parse_set.js_runtime = ext.js_runtime;
     parse_set.js_context = ext.js_context;

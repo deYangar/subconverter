@@ -4,7 +4,7 @@ ARG THREADS="4"
 
 WORKDIR /
 RUN set -xe && \
-    apk add --no-cache --virtual .build-tools git g++ build-base linux-headers cmake python3 && \
+    apk add --no-cache --virtual .build-tools git g++ build-base linux-headers cmake && \
     apk add --no-cache --virtual .build-deps curl-dev rapidjson-dev pcre2-dev yaml-cpp-dev && \
     git clone --no-checkout https://ghfast.top/https://github.com/ftk/quickjspp.git && \
     cd quickjspp && \
@@ -41,9 +41,9 @@ COPY . /subconverter
 WORKDIR /subconverter
 # [2026-08-23] skip update_rules.py: build container DNS cannot resolve ghfast.top/GitHub.
 # Rulesets now use raw URLs directly (fetched at runtime), pre-fetch is unnecessary.
-RUN python3 -m ensurepip && \
-    python3 -m pip install gitpython && \
-    cmake -DCMAKE_BUILD_TYPE=Release . && \
+# gitpython only served update_rules.py, so it is gone too (alpine 3.22 ships Python 3.12+, whose
+# externally-managed-environment policy rejects "pip install" into the system interpreter anyway).
+RUN cmake -DCMAKE_BUILD_TYPE=Release . && \
     make -j $THREADS
 
 # build final image

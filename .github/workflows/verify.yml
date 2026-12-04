@@ -1,0 +1,47 @@
+name: Verify
+
+# 只在 ci/** 分支的 push 和手动触发时运行，不碰 master 的发布链路（build.yml / docker.yml）
+on:
+  push:
+    branches:
+      - 'ci/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    name: Build and end-to-end verify
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run logic unit tests
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Isrc tests/fetch_ua_test.cpp -o /tmp/fetch_ua_test
+          /tmp/fetch_ua_test
+
+      - name: Build subconverter (same recipe as the NAS image)
+        run: |
+          # Dockerfile.local 走的是 ghfast 镜像；runner 上直连 github.com 即可，临时改写不落仓库
+          sed 's#https://ghfast.top/https://github.com#https://github.com#g' Dockerfile.local > Dockerfile.ci
+          docker build --target builder -t subconverter-ci -f Dockerfile.ci .
+
+      - name: End-to-end (subscription UA vs rule UA)
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/tests/e2e:/e2e:ro" -v "$PWD/out:/out" subconverter-ci \
+            python3 /e2e/run.py --binary /subconverter/subconverter --base /subconverter/base --out /out
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-logs
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 14

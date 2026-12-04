@@ -17,6 +17,7 @@ import http.server
 import json
 import os
 import shutil
+import ssl
 import subprocess
 import sys
 import threading
@@ -111,7 +112,7 @@ def write(path, text):
         fh.write(text)
 
 
-def start_subconverter(args, name, advanced):
+def start_subconverter(args, name, advanced, log_level="debug"):
     """用给定的 [advanced] 配置起一个实例，返回 (进程, 日志路径)。"""
     workdir = os.path.join(args.work, name)
     log_path = os.path.join(args.out, name, "subconverter.log")
@@ -123,7 +124,7 @@ def start_subconverter(args, name, advanced):
     # 模板渲染会去 canonical 路径 templates/，目录不存在会报错
     os.makedirs(os.path.join(workdir, "templates"), exist_ok=True)
     pref_path = os.path.join(workdir, "pref.ini")
-    write(pref_path, "[common]\napi_mode=true\napi_access_token=%s\n\n[advanced]\nlog_level=debug\n%s\n" % (TOKEN, advanced))
+    write(pref_path, "[common]\napi_mode=true\napi_access_token=%s\n\n[advanced]\nlog_level=%s\n%s\n" % (TOKEN, log_level, advanced))
     log = open(log_path, "wb")
     proc = subprocess.Popen([args.binary, "-f", pref_path, "-l", log_path], cwd=workdir,
                             stdout=log, stderr=log)
@@ -258,6 +259,41 @@ def loon_rule_reachable():
         return False
 
 
+def diagnose_loon_fetch():
+    """自检能过、subconverter 却拉不到时，在同一容器里用 curl 做对照实验，定位是哪项请求特征被拦。"""
+    print("---- diagnose: curl variants against the Loon rule site (same container, same network)")
+    variants = [
+        ("curl default (HTTP/2, TLS 1.3)", []),
+        ("curl --http1.1", ["--http1.1"]),
+        ("curl --tls-max 1.2", ["--tls-max", "1.2"]),
+        ("curl --http1.1 --tls-max 1.2", ["--http1.1", "--tls-max", "1.2"]),
+        ("curl default, Surge UA", ["-A", "Surge iOS/3000"]),
+        ("curl default, clash.meta UA", ["-A", "clash.meta/1.19.29"]),
+    ]
+    try:
+        subprocess.run(["apk", "add", "--no-cache", "curl"], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as err:
+        print("  (cannot install curl: %s)" % err)
+        return
+    try:
+        info = subprocess.run(["curl", "--version"], stdout=subprocess.PIPE, timeout=20).stdout.decode("utf-8", "replace")
+        print("  " + info.splitlines()[0])
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    print("  python ssl: %s" % ssl.OPENSSL_VERSION)
+    for title, extra in variants:
+        cmd = ["curl", "-sS", "-o", "/dev/null", "-D", "-", "-w", "RESULT http_code=%{http_code} http_version=%{http_version} ssl_verify=%{ssl_verify_result}\n",
+               "--max-time", "30", "-A", LOON_UA] + extra + [LOON_RULE_URL]
+        try:
+            out = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60).stdout.decode("utf-8", "replace")
+        except (OSError, subprocess.TimeoutExpired) as err:
+            print("  %s -> error %s" % (title, err))
+            continue
+        keep = [line.strip() for line in out.splitlines()
+                if line.startswith("HTTP/") or line.lower().startswith(("server:", "cf-mitigated:", "cf-ray:", "result "))]
+        print("  %s -> %s" % (title, " | ".join(keep)))
+
+
 def run_loon_case(report, title, params, expect_rule_fetched, expect_rule_ua):
     """真实外网规则集用例：远程配置和模板仍来自回显服务器，规则集来自 kelee。"""
     print("== %s" % title)
@@ -273,6 +309,7 @@ def run_loon_case(report, title, params, expect_rule_fetched, expect_rule_ua):
     report.check(title, "subscription source UA", snapshot(SUB_PATHS), [CLIENT_UA])
     report.check(title, "remote config UA", snapshot(["/config-loon"]), [expect_rule_ua])
     report.check(title, "template UA", snapshot(["/tpl"]), [expect_rule_ua])
+    return LOON_RULE_MARK in body
 
 
 def main():
@@ -352,14 +389,18 @@ def main():
 
     # 实例 D：真实外网规则集。默认 UA 被站点 WAF 拦（403），rule_ua 换成 Loon UA 才拉得到
     if loon_rule_reachable():
-        proc, log = start_subconverter(args, "d-loon-rule", "enable_cache=false\nrequest_user_agent=%s\n" % BLOCKED_UA)
+        # verbose 级别下 subconverter 会让 curl 输出完整的响应状态行和响应头，被拦时能直接看到原因
+        proc, log = start_subconverter(args, "d-loon-rule", "enable_cache=false\nrequest_user_agent=%s\n" % BLOCKED_UA,
+                                       log_level="verbose")
         logs.append(log)
         try:
             loon_base = {"target": "clash", "url": SOURCE + "/sub-source", "config": SOURCE + "/config-loon"}
             run_loon_case(report, "D1 default UA is blocked by the rule site -> rule missing, config still fetched with the default UA",
                           dict(loon_base), False, BLOCKED_UA)
-            run_loon_case(report, "D2 rule_ua = Loon UA -> real Loon rule fetched, subscription UA untouched",
-                          dict(loon_base, rule_ua=LOON_UA), True, LOON_UA)
+            fetched = run_loon_case(report, "D2 rule_ua = Loon UA -> real Loon rule fetched, subscription UA untouched",
+                                    dict(loon_base, rule_ua=LOON_UA), True, LOON_UA)
+            if not fetched:
+                diagnose_loon_fetch()
         finally:
             stop(proc)
     else:
@@ -367,13 +408,19 @@ def main():
 
     server.shutdown()
     for log in logs:
-        # D 实例的日志多留一些：能看到外网规则集那次请求是 403 还是 200
-        tail = 30 if "d-loon-rule" in log else 10
         print("---- tail of %s" % log)
         try:
             with open(log, encoding="utf-8", errors="replace") as fh:
                 lines = fh.read().splitlines()
-            for line in lines[-tail:]:
+            if "d-loon-rule" in log:
+                # verbose 级别下 curl 的往来都在日志里，挑出外网规则站那几次请求的请求头和响应头
+                picked = [ln for ln in lines if ("kelee.one" in ln and "> " in ln) or "< HTTP" in ln
+                          or "< cf-" in ln.lower() or "< server:" in ln.lower() or "Failed to fetch ruleset" in ln
+                          or "Fetch failed with code" in ln]
+                lines = picked[-45:]
+            else:
+                lines = lines[-10:]
+            for line in lines:
                 print("  " + line)
         except OSError as err:
             print("  (cannot read: %s)" % err)

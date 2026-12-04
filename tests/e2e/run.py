@@ -8,6 +8,7 @@
 用法：python3 run.py --binary /subconverter/subconverter --base /subconverter/base --out /out
 """
 import argparse
+import base64
 import http.server
 import json
 import os
@@ -32,10 +33,12 @@ GLOBAL_RULE = "GLOBAL-RULE/2.0"
 RULE_PATHS = ["/config", "/tpl", "/imported", "/ruleset", "/ruleset2", "/script"]
 SUB_PATHS = ["/sub-source"]
 
-# 每个来源路径返回的内容
+# 每个来源路径返回的内容。普通订阅内容会先被整体 base64 解码（subparser explodeSub），
+# 所以订阅源给整段 base64，和真实机场一致
+SUB_LINKS = "ss://YWVzLTEyOC1nY206dGVzdA==@198.51.100.1:8888#CI-Node\n"
+
 CONTENT = {
-    # sip002 的 ss 链接，一行一个节点
-    "/sub-source": "ss://YWVzLTEyOC1nY206dGVzdA==@198.51.100.1:8888#CI-Node\n",
+    "/sub-source": base64.urlsafe_b64encode(SUB_LINKS.encode("utf-8")).decode("ascii"),
     "/config": """[custom]
 enable_rule_generator=true
 overwrite_original_rules=true
@@ -102,8 +105,10 @@ def start_subconverter(args, name, advanced):
     # 二进制按相对路径 base/ 找基础文件，工作目录里放一份副本，缓存等运行期产物也落在这里
     if not os.path.isdir(os.path.join(workdir, "base")):
         shutil.copytree(args.base, os.path.join(workdir, "base"))
+    # 模板渲染会去 canonical 路径 templates/，目录不存在会报错
+    os.makedirs(os.path.join(workdir, "templates"), exist_ok=True)
     pref_path = os.path.join(workdir, "pref.ini")
-    write(pref_path, "[common]\napi_mode=true\napi_access_token=%s\n\n[advanced]\n%s\n" % (TOKEN, advanced))
+    write(pref_path, "[common]\napi_mode=true\napi_access_token=%s\n\n[advanced]\nlog_level=debug\n%s\n" % (TOKEN, advanced))
     log = open(log_path, "wb")
     proc = subprocess.Popen([args.binary, "-f", pref_path, "-l", log_path], cwd=workdir,
                             stdout=log, stderr=log)

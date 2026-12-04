@@ -179,7 +179,7 @@ static int curlGet(const FetchArgument &argument, FetchResult &result)
     }
     if(!argument.request_headers || !argument.request_headers->contains("User-Agent"))
         curl_easy_setopt(curl_handle, CURLOPT_USERAGENT, global.requestUserAgent.c_str());
-    writeLog(0, "Fetching '" + new_url + "' with User-Agent '" + effectiveUserAgent(argument.request_headers) + "'.");
+    writeLog(0, "Fetching '" + new_url + "' with User-Agent '" + effectiveUserAgent(argument.request_headers) + "'.", LOG_LEVEL_DEBUG);
     if(global.requestHeaderSubconverter)
     {
         header_list = curl_slist_append(header_list, "SubConverter-Request: 1");

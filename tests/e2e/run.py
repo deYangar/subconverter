@@ -34,9 +34,16 @@ GLOBAL_SUB = "GLOBAL-SUB/1.0"
 GLOBAL_RULE = "GLOBAL-RULE/2.0"
 CLIENT_UA = "ci-client/1.0"  # 请求方客户端（本脚本）自己的 User-Agent
 
-# 规则类来源：远程配置、模板、!!import 目标、被 import 进来的两个规则集、脚本下载
-RULE_PATHS = ["/config", "/tpl", "/imported", "/ruleset", "/ruleset2", "/script"]
+# 规则类来源：远程配置、模板、!!import 目标、被 import 进来的两个规则集
+RULE_PATHS = ["/config", "/tpl", "/imported", "/ruleset", "/ruleset2"]
 SUB_PATHS = ["/sub-source"]
+
+# 真实外网规则：kelee 的 Loon 规则集，站点 WAF 按 UA 白名单放行（真实 Loon / Surge / clash.meta 的 UA 才拿得到，
+# 浏览器、sing-box 等 UA 是 403）。用来验证默认 UA 拉不到时，rule_ua 换成 Loon UA 能拉到
+LOON_RULE_URL = "https://kelee.one/Tool/Loon/Lsr/SpeedtestChina.lsr"
+LOON_UA = "Loon/764 CFNetwork/1410.0.3 Darwin/23.1.0"
+BLOCKED_UA = "sing-box/1.9.0"
+LOON_RULE_MARK = "speedtest1.online.sh.cn"  # 该规则集里的一条域名，进了产物就说明拉取成功
 
 # 普通订阅内容会先被整体 base64 解码（subparser explodeSub），所以订阅源给整段 base64，和真实机场一致
 SUB_LINKS = "ss://YWVzLTEyOC1nY206dGVzdA==@198.51.100.1:8888#CI-Node\n"
@@ -56,6 +63,14 @@ ruleset=!!import:http://127.0.0.1:%d/imported
     "/ruleset": "DOMAIN,rule-a.example,DIRECT\n",
     "/ruleset2": "DOMAIN,rule-b.example,DIRECT\n",
     "/script": "keep\n",
+    # 真实外网规则集那条用例的远程配置：只有模板是本地的，规则集指向 kelee
+    "/config-loon": """[custom]
+enable_rule_generator=true
+overwrite_original_rules=true
+clash_rule_base=http://127.0.0.1:%d/tpl
+custom_proxy_group=CI-Group`select`[]DIRECT
+ruleset=LoonSpeed,%s
+""" % (SOURCE_PORT, LOON_RULE_URL),
 }
 
 records = []  # [(path, user_agent)]
@@ -169,7 +184,13 @@ class Report:
     def __init__(self):
         self.passed = 0
         self.failed = 0
+        self.skipped = 0
         self.details = []
+
+    def skip(self, case, reason):
+        self.skipped += 1
+        self.details.append({"case": case, "skipped": True, "reason": reason})
+        print("  [SKIP] %s: %s" % (case, reason))
 
     def check(self, case, name, actual, expected):
         ok = actual == expected
@@ -211,26 +232,47 @@ def run_case(report, title, params, expect_sub, expect_rule, client_ua=CLIENT_UA
 
 
 def script_filter():
-    """节点筛选脚本：用三种写法各下载一次，哪种写法能发出请求、带的是什么 UA 由回显记录说话。
+    """节点筛选脚本里发起一次下载。
 
-    a: new Request() 对象；b: 普通对象字面量；c: 对象字面量 + 自带 User-Agent
+    只有 new Request() 这种写法能发出请求（第三轮 CI 实测）：普通对象字面量发不出去，
+    想在脚本里自带 User-Agent 的写法也发不出去，属上游既有行为，所以脚本下载恒用规则 UA。
+    subconverter 的 filter_script 约定：返回 true 表示移除该节点。
     """
     return """function filter(node) {
-  try {
-    var a = new Request();
-    a.url = '%(s)s/script-a';
-    a.method = 'GET';
-    fetch(a);
-  } catch (e) {}
-  try {
-    fetch({url: '%(s)s/script-b', method: 'GET'});
-  } catch (e) {}
-  try {
-    fetch({url: '%(s)s/script-c', method: 'GET', headers: {headers: {'User-Agent': 'ScriptOwn/1.0'}}});
-  } catch (e) {}
-  return true;
+  var r = new Request();
+  r.url = '%(s)s/script';
+  r.method = 'GET';
+  var resp = fetch(r);
+  return resp.data.indexOf('keep') === -1;
 }
 """ % {"s": SOURCE}
+
+
+def loon_rule_reachable():
+    """runner 环境自检：用 Loon UA 能直接拿到该规则，才说明这个外部站点在当前环境可用。"""
+    req = urllib.request.Request(LOON_RULE_URL, headers={"User-Agent": LOON_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return resp.status == 200 and LOON_RULE_MARK in resp.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
+
+
+def run_loon_case(report, title, params, expect_rule_fetched, expect_rule_ua):
+    """真实外网规则集用例：远程配置和模板仍来自回显服务器，规则集来自 kelee。"""
+    print("== %s" % title)
+    clear_records()
+    status, body = fetch_sub(params)
+    report.check(title, "/sub HTTP status", status, 200)
+    if status != 200:
+        print(body[:600])
+        return
+    report.check(title, "output contains the node", "CI-Node" in body, True)
+    report.check(title, "output contains the Loon rule fetched from the internet",
+                 LOON_RULE_MARK in body, expect_rule_fetched)
+    report.check(title, "subscription source UA", snapshot(SUB_PATHS), [CLIENT_UA])
+    report.check(title, "remote config UA", snapshot(["/config-loon"]), [expect_rule_ua])
+    report.check(title, "template UA", snapshot(["/tpl"]), [expect_rule_ua])
 
 
 def main():
@@ -265,22 +307,14 @@ def main():
         run_case(report, "A7 rule UA never follows the client UA even with rule_ua absent and a browser-like client",
                  base, "Mozilla/5.0 (X11; Linux x86_64) ci-browser/1.0", GLOBAL_SUB, client_ua="Mozilla/5.0 (X11; Linux x86_64) ci-browser/1.0")
 
-        print("== A8 script fetch -> which spellings work and with which UA")
-        clear_records()
-        status, body = fetch_sub(dict(base, rule_ua="RULE-F/1.0", filter_script=script_filter(), token=TOKEN))
-        if assert_output(report, "A8", status, body):
-            assert_uas(report, "A8", CLIENT_UA, "RULE-F/1.0", RULE_PATHS[:5])
-            seen = snapshot(["/script-a", "/script-b", "/script-c"])
-            print("  script probes seen (path, ua): %s" % [r for r in records if r[0].startswith("/script-")])
-            report.check("A8", "at least one script fetch spelling reached the source", len(seen) > 0, True)
-            for path in ["/script-a", "/script-b"]:
-                got = snapshot([path])
-                # 能发出请求的写法，UA 必须是规则 UA；发不出请求的写法记录为空、不算失败，下一轮固化为唯一写法
-                if got:
-                    report.check("A8", "%s UA" % path, got, ["RULE-F/1.0"] * len(got))
-            own = snapshot(["/script-c"])
-            if own:
-                report.check("A8", "script's own User-Agent wins", own, ["ScriptOwn/1.0"] * len(own))
+        for title, extra, rule_ua in [("A8a script fetch follows rule_ua", {"rule_ua": "RULE-F/1.0"}, "RULE-F/1.0"),
+                                      ("A8b script fetch without rule_ua -> global subscription UA", {}, GLOBAL_SUB)]:
+            print("== %s" % title)
+            clear_records()
+            status, body = fetch_sub(dict(base, filter_script=script_filter(), token=TOKEN, **extra))
+            if assert_output(report, title, status, body):
+                assert_uas(report, title, CLIENT_UA, rule_ua)
+                report.check(title, "/script UA", snapshot(["/script"]), [rule_ua])
     finally:
         stop(proc)
 
@@ -316,20 +350,38 @@ def main():
     finally:
         stop(proc)
 
+    # 实例 D：真实外网规则集。默认 UA 被站点 WAF 拦（403），rule_ua 换成 Loon UA 才拉得到
+    if loon_rule_reachable():
+        proc, log = start_subconverter(args, "d-loon-rule", "enable_cache=false\nrequest_user_agent=%s\n" % BLOCKED_UA)
+        logs.append(log)
+        try:
+            loon_base = {"target": "clash", "url": SOURCE + "/sub-source", "config": SOURCE + "/config-loon"}
+            run_loon_case(report, "D1 default UA is blocked by the rule site -> rule missing, config still fetched with the default UA",
+                          dict(loon_base), False, BLOCKED_UA)
+            run_loon_case(report, "D2 rule_ua = Loon UA -> real Loon rule fetched, subscription UA untouched",
+                          dict(loon_base, rule_ua=LOON_UA), True, LOON_UA)
+        finally:
+            stop(proc)
+    else:
+        report.skip("D", "the Loon rule site is not reachable with the Loon UA from this runner; external site, not under test")
+
     server.shutdown()
     for log in logs:
+        # D 实例的日志多留一些：能看到外网规则集那次请求是 403 还是 200
+        tail = 30 if "d-loon-rule" in log else 10
         print("---- tail of %s" % log)
         try:
             with open(log, encoding="utf-8", errors="replace") as fh:
                 lines = fh.read().splitlines()
-            for line in lines[-10:]:
+            for line in lines[-tail:]:
                 print("  " + line)
         except OSError as err:
             print("  (cannot read: %s)" % err)
 
     with open(os.path.join(args.out, "result.json"), "w", encoding="utf-8") as fh:
-        json.dump({"passed": report.passed, "failed": report.failed, "details": report.details}, fh, ensure_ascii=False, indent=2)
-    print("e2e: %d passed, %d failed" % (report.passed, report.failed))
+        json.dump({"passed": report.passed, "failed": report.failed, "skipped": report.skipped,
+                   "details": report.details}, fh, ensure_ascii=False, indent=2)
+    print("e2e: %d passed, %d failed, %d skipped" % (report.passed, report.failed, report.skipped))
     return 1 if report.failed else 0
 
 

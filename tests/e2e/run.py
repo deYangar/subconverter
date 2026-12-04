@@ -16,6 +16,7 @@ import base64
 import http.server
 import json
 import os
+import re
 import shutil
 import ssl
 import subprocess
@@ -249,67 +250,73 @@ def script_filter():
 """ % {"s": SOURCE}
 
 
-def loon_rule_reachable():
-    """runner 环境自检：用 Loon UA 能直接拿到该规则，才说明这个外部站点在当前环境可用。"""
-    req = urllib.request.Request(LOON_RULE_URL, headers={"User-Agent": LOON_UA})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.status == 200 and LOON_RULE_MARK in resp.read().decode("utf-8", "replace")
-    except (urllib.error.URLError, OSError, ValueError):
-        return False
+RE_KELEE_SENT = re.compile(r"Fetching 'https://kelee\.one[^']*' with User-Agent '([^']*)'")
 
 
-def diagnose_loon_fetch():
-    """自检能过、subconverter 却拉不到时，在同一容器里用 curl 做对照实验，定位是哪项请求特征被拦。"""
-    print("---- diagnose: curl variants against the Loon rule site (same container, same network)")
-    variants = [
-        ("curl default (HTTP/2, TLS 1.3)", []),
-        ("curl --http1.1", ["--http1.1"]),
-        ("curl --tls-max 1.2", ["--tls-max", "1.2"]),
-        ("curl --http1.1 --tls-max 1.2", ["--http1.1", "--tls-max", "1.2"]),
-        ("curl default, Surge UA", ["-A", "Surge iOS/3000"]),
-        ("curl default, clash.meta UA", ["-A", "clash.meta/1.19.29"]),
-    ]
+def curl_loon_probe():
+    """装 curl 命令行（与镜像内 libcurl 同包同版本），用 Loon UA 探测这个站在当前环境对两种 TLS 的反应。
+
+    返回 (默认 TLS 的状态码, 限 TLS 1.2 的状态码)；装不上 curl 返回 None。
+    第五轮 CI 实测：本镜像 curl 8.5.0 + OpenSSL 1.1.1w 的 TLS 1.3 握手被该站 Cloudflare 挑战（403，
+    cf-mitigated: challenge），换成 Surge / clash.meta 的 UA 同样 403；限 TLS 1.2 则 200。拦的是 TLS 指纹，不是 UA。
+    """
     try:
-        subprocess.run(["apk", "add", "--no-cache", "curl"], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, timeout=120)
-    except (OSError, subprocess.TimeoutExpired) as err:
-        print("  (cannot install curl: %s)" % err)
-        return
-    try:
-        info = subprocess.run(["curl", "--version"], stdout=subprocess.PIPE, timeout=20).stdout.decode("utf-8", "replace")
-        print("  " + info.splitlines()[0])
-    except (OSError, subprocess.TimeoutExpired):
-        pass
-    print("  python ssl: %s" % ssl.OPENSSL_VERSION)
-    for title, extra in variants:
-        cmd = ["curl", "-sS", "-o", "/dev/null", "-D", "-", "-w", "RESULT http_code=%{http_code} http_version=%{http_version} ssl_verify=%{ssl_verify_result}\n",
-               "--max-time", "30", "-A", LOON_UA] + extra + [LOON_RULE_URL]
+        subprocess.run(["apk", "add", "--no-cache", "curl"], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+                       timeout=120, check=True)
+    except (OSError, subprocess.TimeoutExpired, subprocess.CalledProcessError) as err:
+        print("  (cannot install curl for the probe: %s)" % err)
+        return None
+    codes = []
+    for extra in ([], ["--tls-max", "1.2"]):
+        cmd = ["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "30", "-A", LOON_UA] + extra + [LOON_RULE_URL]
         try:
-            out = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60).stdout.decode("utf-8", "replace")
-        except (OSError, subprocess.TimeoutExpired) as err:
-            print("  %s -> error %s" % (title, err))
-            continue
-        keep = [line.strip() for line in out.splitlines()
-                if line.startswith("HTTP/") or line.lower().startswith(("server:", "cf-mitigated:", "cf-ray:", "result "))]
-        print("  %s -> %s" % (title, " | ".join(keep)))
+            out = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=60).stdout
+            codes.append(out.decode("ascii", "replace").strip())
+        except (OSError, subprocess.TimeoutExpired):
+            codes.append("000")
+    return tuple(codes)
 
 
-def run_loon_case(report, title, params, expect_rule_fetched, expect_rule_ua):
-    """真实外网规则集用例：远程配置和模板仍来自回显服务器，规则集来自 kelee。"""
+def kelee_requests_in_log(log_path, offset):
+    """从日志的指定字节偏移之后，取出对 kelee 的请求实际带出的 UA 列表，以及是否收到 Cloudflare 挑战。"""
+    try:
+        with open(log_path, "rb") as fh:
+            fh.seek(offset)
+            segment = fh.read().decode("utf-8", "replace")
+    except OSError:
+        return [], False
+    sent = RE_KELEE_SENT.findall(segment)
+    return sent, "cf-mitigated: challenge" in segment.lower()
+
+
+def run_loon_case(report, title, params, log_path, expect_rule_ua, expect_fetched):
+    """真实外网规则集用例：远程配置和模板仍来自回显服务器，规则集来自 kelee。
+
+    UA 送达是硬断言。expect_fetched 为 True 时规则必须进产物；为 None 表示当前环境对本镜像的 TLS 指纹发起挑战，
+    拉不到只如实记为 SKIP，其它原因拉不到仍算失败。
+    """
     print("== %s" % title)
     clear_records()
+    offset = os.path.getsize(log_path)
     status, body = fetch_sub(params)
     report.check(title, "/sub HTTP status", status, 200)
     if status != 200:
         print(body[:600])
-        return
+        return False
     report.check(title, "output contains the node", "CI-Node" in body, True)
-    report.check(title, "output contains the Loon rule fetched from the internet",
-                 LOON_RULE_MARK in body, expect_rule_fetched)
     report.check(title, "subscription source UA", snapshot(SUB_PATHS), [CLIENT_UA])
     report.check(title, "remote config UA", snapshot(["/config-loon"]), [expect_rule_ua])
     report.check(title, "template UA", snapshot(["/tpl"]), [expect_rule_ua])
-    return LOON_RULE_MARK in body
+    sent, challenged = kelee_requests_in_log(log_path, offset)
+    report.check(title, "requests to the rule site carried the expected UA (%d attempt(s), got %s)" % (len(sent), sent),
+                 bool(sent) and set(sent) == {expect_rule_ua}, True)
+    fetched = LOON_RULE_MARK in body
+    if expect_fetched is None and not fetched and challenged:
+        report.skip(title + " / rule fetched",
+                    "the rule site answered a Cloudflare challenge to this image's TLS 1.3 handshake; the UA was delivered correctly")
+    else:
+        report.check(title, "output contains the Loon rule fetched from the internet", fetched, bool(expect_fetched))
+    return fetched
 
 
 def main():
@@ -387,24 +394,35 @@ def main():
     finally:
         stop(proc)
 
-    # 实例 D：真实外网规则集。默认 UA 被站点 WAF 拦（403），rule_ua 换成 Loon UA 才拉得到
-    if loon_rule_reachable():
+    # 实例 D：真实外网规则集。站点有两层拦截：UA 白名单，以及针对本镜像 TLS 1.3 握手指纹的 Cloudflare 挑战。
+    # 先探测当前环境属于哪种，再决定 D2 对「规则是否拉到」的要求；UA 是否送达始终是硬断言。
+    print("== D0 probe the Loon rule site from this runner (curl from the same image)")
+    probe = curl_loon_probe()
+    default_code, tls12_code = probe if probe else ("000", "000")
+    print("  Loon UA, default TLS -> HTTP %s; Loon UA, TLS 1.2 -> HTTP %s" % (default_code, tls12_code))
+    if probe is None:
+        report.skip("D", "curl is not available for the environment probe")
+    elif default_code == "200":
+        d2_expect = True
+    elif tls12_code == "200":
+        d2_expect = None
+        print("  this environment challenges the image's TLS 1.3 handshake; the Loon rule cannot be fetched here whatever the UA")
+    else:
+        d2_expect = None
+        report.skip("D", "the Loon rule site does not answer the Loon UA from this runner under any TLS version; external site, not under test")
+    if probe is not None and (default_code == "200" or tls12_code == "200"):
         # verbose 级别下 subconverter 会让 curl 输出完整的响应状态行和响应头，被拦时能直接看到原因
         proc, log = start_subconverter(args, "d-loon-rule", "enable_cache=false\nrequest_user_agent=%s\n" % BLOCKED_UA,
                                        log_level="verbose")
         logs.append(log)
         try:
             loon_base = {"target": "clash", "url": SOURCE + "/sub-source", "config": SOURCE + "/config-loon"}
-            run_loon_case(report, "D1 default UA is blocked by the rule site -> rule missing, config still fetched with the default UA",
-                          dict(loon_base), False, BLOCKED_UA)
-            fetched = run_loon_case(report, "D2 rule_ua = Loon UA -> real Loon rule fetched, subscription UA untouched",
-                                    dict(loon_base, rule_ua=LOON_UA), True, LOON_UA)
-            if not fetched:
-                diagnose_loon_fetch()
+            run_loon_case(report, "D1 default UA is not on the site's UA whitelist -> rule missing, rule request carries the default UA",
+                          dict(loon_base), log, BLOCKED_UA, False)
+            run_loon_case(report, "D2 rule_ua = Loon UA -> rule request carries the Loon UA, subscription UA untouched",
+                          dict(loon_base, rule_ua=LOON_UA), log, LOON_UA, d2_expect)
         finally:
             stop(proc)
-    else:
-        report.skip("D", "the Loon rule site is not reachable with the Loon UA from this runner; external site, not under test")
 
     server.shutdown()
     for log in logs:

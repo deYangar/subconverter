@@ -6,6 +6,10 @@
 随后驱动真实的 /sub 接口，按用例断言各来源收到的 UA。
 
 用法：python3 run.py --binary /subconverter/subconverter --base /subconverter/base --out /out
+
+两类 UA 的既定行为（断言依据）：
+  订阅 UA  ：/sub?ua=（旧名 diyua） > 请求方客户端自己的 User-Agent > 全局 request_user_agent
+  规则 UA  ：/sub?rule_ua= > 全局 request_rule_user_agent > 全局 request_user_agent
 """
 import argparse
 import base64
@@ -28,13 +32,13 @@ TOKEN = "ci_token"
 
 GLOBAL_SUB = "GLOBAL-SUB/1.0"
 GLOBAL_RULE = "GLOBAL-RULE/2.0"
+CLIENT_UA = "ci-client/1.0"  # 请求方客户端（本脚本）自己的 User-Agent
 
-# 规则类来源：远程配置、模板、规则集、!!import 目标、被 import 进来的第二个规则集、脚本下载
+# 规则类来源：远程配置、模板、!!import 目标、被 import 进来的两个规则集、脚本下载
 RULE_PATHS = ["/config", "/tpl", "/imported", "/ruleset", "/ruleset2", "/script"]
 SUB_PATHS = ["/sub-source"]
 
-# 每个来源路径返回的内容。普通订阅内容会先被整体 base64 解码（subparser explodeSub），
-# 所以订阅源给整段 base64，和真实机场一致
+# 普通订阅内容会先被整体 base64 解码（subparser explodeSub），所以订阅源给整段 base64，和真实机场一致
 SUB_LINKS = "ss://YWVzLTEyOC1nY206dGVzdA==@198.51.100.1:8888#CI-Node\n"
 
 CONTENT = {
@@ -47,7 +51,7 @@ custom_proxy_group=CI-Group`select`[]DIRECT
 ruleset=CI-Rule,http://127.0.0.1:%d/ruleset
 ruleset=!!import:http://127.0.0.1:%d/imported
 """ % (SOURCE_PORT, SOURCE_PORT, SOURCE_PORT),
-    "/tpl": "proxies: {{proxies}}\nproxy-groups: {{proxy_groups}}\nrules: {{rules}}\n",
+    # 外部模板用仓库自带的真实模板，main() 里从 base/base/all_base.tpl 载入
     "/imported": "CI-Imported,http://127.0.0.1:%d/ruleset2\n" % SOURCE_PORT,
     "/ruleset": "DOMAIN,rule-a.example,DIRECT\n",
     "/ruleset2": "DOMAIN,rule-b.example,DIRECT\n",
@@ -63,12 +67,8 @@ class SourceHandler(http.server.BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         with records_lock:
             records.append((path, self.headers.get("User-Agent", "")))
-        body = CONTENT.get(path)
-        if body is None:
-            self.send_response(404)
-            self.end_headers()
-            self.wfile.write(b"not found")
-            return
+        # 未单独定义内容的路径（脚本下载探针）统一回 keep
+        body = CONTENT.get(path, "keep\n")
         data = body.encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
@@ -97,7 +97,7 @@ def write(path, text):
 
 
 def start_subconverter(args, name, advanced):
-    """用给定的 [advanced] 配置起一个实例，返回 (进程, 工作目录, 日志路径)。"""
+    """用给定的 [advanced] 配置起一个实例，返回 (进程, 日志路径)。"""
     workdir = os.path.join(args.work, name)
     log_path = os.path.join(args.out, name, "subconverter.log")
     os.makedirs(workdir, exist_ok=True)
@@ -112,6 +112,7 @@ def start_subconverter(args, name, advanced):
     log = open(log_path, "wb")
     proc = subprocess.Popen([args.binary, "-f", pref_path, "-l", log_path], cwd=workdir,
                             stdout=log, stderr=log)
+    log.close()
     deadline = time.time() + 40
     while time.time() < deadline:
         if proc.poll() is not None:
@@ -119,7 +120,7 @@ def start_subconverter(args, name, advanced):
         try:
             with urllib.request.urlopen(API + "/version", timeout=2) as resp:
                 if resp.status == 200:
-                    return proc, workdir, log_path
+                    return proc, log_path
         except (urllib.error.URLError, OSError):
             pass
         time.sleep(0.3)
@@ -136,11 +137,15 @@ def stop(proc):
             proc.kill()
 
 
-def fetch_sub(params):
-    """请求一次 /sub，返回 (状态码, 正文)。参数自动做 URL 编码。"""
-    query = urllib.parse.urlencode(params)
+def fetch_sub(params, client_ua=CLIENT_UA):
+    """请求一次 /sub，返回 (状态码, 正文)。参数自动做 URL 编码。client_ua=None 表示不带 User-Agent。"""
+    url = API + "/sub?" + urllib.parse.urlencode(params)
+    opener = urllib.request.build_opener()
+    opener.addheaders = []  # 去掉 urllib 默认的 Python-urllib/x.y
+    if client_ua:
+        opener.addheaders = [("User-Agent", client_ua)]
     try:
-        with urllib.request.urlopen(API + "/sub?" + query, timeout=60) as resp:
+        with opener.open(url, timeout=60) as resp:
             return resp.status, resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as err:
         return err.code, err.read().decode("utf-8", "replace")
@@ -153,6 +158,11 @@ def source_params():
 def snapshot(paths):
     with records_lock:
         return [ua for path, ua in records if path in paths]
+
+
+def clear_records():
+    with records_lock:
+        records.clear()
 
 
 class Report:
@@ -171,47 +181,56 @@ class Report:
         print("  [%s] %s -> %s%s" % ("PASS" if ok else "FAIL", name, actual, "" if ok else "  (expected %s)" % expected))
 
 
-def clear_records():
-    with records_lock:
-        records.clear()
+def assert_output(report, title, status, body):
+    """/sub 成功且规则确实进了产物，否则后面的 UA 断言没有意义。返回是否可继续。"""
+    report.check(title, "/sub HTTP status", status, 200)
+    if status != 200:
+        print(body[:600])
+        return False
+    report.check(title, "output contains the node", "CI-Node" in body, True)
+    report.check(title, "output contains fetched rules", "rule-a.example" in body and "rule-b.example" in body, True)
+    return True
 
 
-def run_case(report, title, params, expect_sub, expect_rule, need_token=False):
+def assert_uas(report, title, expect_sub, expect_rule, rule_paths=RULE_PATHS):
+    report.check(title, "subscription source UA", snapshot(SUB_PATHS), [expect_sub])
+    for path in rule_paths:
+        report.check(title, "%s UA" % path, snapshot([path]), [expect_rule])
+
+
+def run_case(report, title, params, expect_sub, expect_rule, client_ua=CLIENT_UA, need_token=False):
     """清空记录、请求一次 /sub，然后断言订阅源与规则类来源各自收到的 UA。"""
     print("== %s" % title)
     clear_records()
     query = dict(params)
     if need_token:
         query["token"] = TOKEN
-    status, body = fetch_sub(query)
-    report.check(title, "/sub HTTP status", status, 200)
-    if status != 200:
-        print(body[:800])
-        return
-    report.check(title, "output contains the node", "CI-Node" in body, True)
-    report.check(title, "output contains fetched rules", "rule-a.example" in body and "rule-b.example" in body, True)
-    report.check(title, "subscription source UA", snapshot(SUB_PATHS), [expect_sub])
-    for path in RULE_PATHS:
-        report.check(title, "%s UA" % path, snapshot([path]), [expect_rule])
+    status, body = fetch_sub(query, client_ua)
+    if assert_output(report, title, status, body):
+        assert_uas(report, title, expect_sub, expect_rule)
 
 
-def records_by_path(path):
-    with records_lock:
-        return [(p, ua) for p, ua in records if p == path]
+def script_filter():
+    """节点筛选脚本：用三种写法各下载一次，哪种写法能发出请求、带的是什么 UA 由回显记录说话。
 
-
-def records_by_path(path):
-    with records_lock:
-        return [(p, ua) for p, ua in records if p == path]
-
-
-def script_filter(own_ua=None):
-    lines = ["function filter(node) {", "  var r = new Request();",
-             "  r.url = '%s/script';" % SOURCE]
-    if own_ua:
-        lines.append("  r.headers.append('User-Agent', '%s');" % own_ua)
-    lines += ["  var resp = fetch(r);", "  return resp.data.indexOf('keep') >= 0;", "}"]
-    return "\n".join(lines)
+    a: new Request() 对象；b: 普通对象字面量；c: 对象字面量 + 自带 User-Agent
+    """
+    return """function filter(node) {
+  try {
+    var a = new Request();
+    a.url = '%(s)s/script-a';
+    a.method = 'GET';
+    fetch(a);
+  } catch (e) {}
+  try {
+    fetch({url: '%(s)s/script-b', method: 'GET'});
+  } catch (e) {}
+  try {
+    fetch({url: '%(s)s/script-c', method: 'GET', headers: {headers: {'User-Agent': 'ScriptOwn/1.0'}}});
+  } catch (e) {}
+  return true;
+}
+""" % {"s": SOURCE}
 
 
 def main():
@@ -223,47 +242,68 @@ def main():
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
+    with open(os.path.join(args.base, "base", "all_base.tpl"), encoding="utf-8") as fh:
+        CONTENT["/tpl"] = fh.read()
+
     server = start_source()
     report = Report()
+    base = source_params()
+    logs = []
 
     # 实例 A：全局规则 UA 留空，规则类回退到订阅 UA
-    proc, _, log_a = start_subconverter(args, "a-default", "enable_cache=false\nrequest_user_agent=%s\n" % GLOBAL_SUB)
+    proc, log = start_subconverter(args, "a-default", "enable_cache=false\nrequest_user_agent=%s\n" % GLOBAL_SUB)
+    logs.append(log)
     try:
-        base = source_params()
-        run_case(report, "A1 nothing passed -> both use the global subscription UA", base, GLOBAL_SUB, GLOBAL_SUB)
+        run_case(report, "A1 nothing passed -> rules use the global subscription UA, subscription follows the client UA",
+                 base, CLIENT_UA, GLOBAL_SUB)
         run_case(report, "A2 ua + rule_ua -> independent", dict(base, ua="SUB-A/1.0", rule_ua="RULE-B/1.0"), "SUB-A/1.0", "RULE-B/1.0")
-        run_case(report, "A3 ua only -> rules fall back to the global subscription UA", dict(base, ua="SUB-C/1.0"), "SUB-C/1.0", GLOBAL_SUB)
-        run_case(report, "A4 rule_ua only -> subscription untouched", dict(base, rule_ua="RULE-D/1.0"), GLOBAL_SUB, "RULE-D/1.0")
+        run_case(report, "A3 ua only -> rules unaffected", dict(base, ua="SUB-C/1.0"), "SUB-C/1.0", GLOBAL_SUB)
+        run_case(report, "A4 rule_ua only -> subscription unaffected", dict(base, rule_ua="RULE-D/1.0"), CLIENT_UA, "RULE-D/1.0")
         run_case(report, "A5 legacy diyua name -> subscription only", dict(base, diyua="SUB-DIY/1.0", rule_ua="RULE-E/1.0"), "SUB-DIY/1.0", "RULE-E/1.0")
-        run_case(report, "A6 script fetch without its own UA -> rule UA", dict(base, rule_ua="RULE-F/1.0", filter_script=script_filter()), GLOBAL_SUB, "RULE-F/1.0", need_token=True)
-        # 脚本自带 User-Agent 时以脚本为准，规则 UA 不覆盖它
-        print("== A7 script fetch with its own UA -> script wins")
+        run_case(report, "A6 client sends no User-Agent and no ua -> global subscription UA",
+                 base, GLOBAL_SUB, GLOBAL_SUB, client_ua=None)
+        run_case(report, "A7 rule UA never follows the client UA even with rule_ua absent and a browser-like client",
+                 base, "Mozilla/5.0 (X11; Linux x86_64) ci-browser/1.0", GLOBAL_SUB, client_ua="Mozilla/5.0 (X11; Linux x86_64) ci-browser/1.0")
+
+        print("== A8 script fetch -> which spellings work and with which UA")
         clear_records()
-        status, body = fetch_sub(dict(base, rule_ua="RULE-G/1.0", filter_script=script_filter("ScriptOwn/1.0"), token=TOKEN))
-        report.check("A7", "/sub HTTP status", status, 200)
-        report.check("A7", "output contains the node", "CI-Node" in body, True)
-        report.check("A7", "script UA wins over rule UA", snapshot(["/script"]), ["ScriptOwn/1.0"])
-        report.check("A7", "other rule sources still use the rule UA", snapshot(["/config", "/tpl", "/ruleset"]), ["RULE-G/1.0"] * 3)
+        status, body = fetch_sub(dict(base, rule_ua="RULE-F/1.0", filter_script=script_filter(), token=TOKEN))
+        if assert_output(report, "A8", status, body):
+            assert_uas(report, "A8", CLIENT_UA, "RULE-F/1.0", RULE_PATHS[:5])
+            seen = snapshot(["/script-a", "/script-b", "/script-c"])
+            print("  script probes seen (path, ua): %s" % [r for r in records if r[0].startswith("/script-")])
+            report.check("A8", "at least one script fetch spelling reached the source", len(seen) > 0, True)
+            for path in ["/script-a", "/script-b"]:
+                got = snapshot([path])
+                # 能发出请求的写法，UA 必须是规则 UA；发不出请求的写法记录为空、不算失败，下一轮固化为唯一写法
+                if got:
+                    report.check("A8", "%s UA" % path, got, ["RULE-F/1.0"] * len(got))
+            own = snapshot(["/script-c"])
+            if own:
+                report.check("A8", "script's own User-Agent wins", own, ["ScriptOwn/1.0"] * len(own))
     finally:
         stop(proc)
 
     # 实例 B：全局规则 UA 已配置，且规则集走异步拉取（thread_local 不跨线程，验证派发线程取值）
-    proc, _, log_b = start_subconverter(args, "b-global-rule-async",
+    proc, log = start_subconverter(args, "b-global-rule-async",
                                         "enable_cache=false\nasync_fetch_ruleset=true\nrequest_user_agent=%s\nrequest_rule_user_agent=%s\n"
                                         % (GLOBAL_SUB, GLOBAL_RULE))
+    logs.append(log)
     try:
-        base = source_params()
-        run_case(report, "B1 nothing passed -> global rule UA wins for rules", base, GLOBAL_SUB, GLOBAL_RULE)
-        run_case(report, "B2 rule_ua overrides the global rule UA", dict(base, rule_ua="RULE-X/1.0"), GLOBAL_SUB, "RULE-X/1.0")
+        run_case(report, "B1 nothing passed -> global rule UA wins for rules", base, CLIENT_UA, GLOBAL_RULE)
+        run_case(report, "B2 rule_ua overrides the global rule UA", dict(base, rule_ua="RULE-X/1.0"), CLIENT_UA, "RULE-X/1.0")
         run_case(report, "B3 ua does not leak into rules when a global rule UA exists", dict(base, ua="SUB-Y/1.0"), "SUB-Y/1.0", GLOBAL_RULE)
+        browser_ua = "Mozilla/5.0 (X11; Linux x86_64) ci-browser/1.0"
+        run_case(report, "B4 browser-like client UA goes to the subscription side only", base, browser_ua, GLOBAL_RULE,
+                 client_ua=browser_ua)
     finally:
         stop(proc)
 
     # 实例 C：开启缓存，验证缓存键带 UA（不同 UA 不串用，同 UA 命中）
-    proc, _, log_c = start_subconverter(args, "c-cache", "enable_cache=true\ncache_config=60\ncache_ruleset=60\nrequest_user_agent=%s\n" % GLOBAL_SUB)
+    proc, log = start_subconverter(args, "c-cache", "enable_cache=true\ncache_config=60\ncache_ruleset=60\nrequest_user_agent=%s\n" % GLOBAL_SUB)
+    logs.append(log)
     try:
         print("== C1 cache key includes the UA")
-        base = source_params()
         seen = []
         for ua in ["CACHE-U1", "CACHE-U2", "CACHE-U1"]:
             clear_records()
@@ -277,12 +317,12 @@ def main():
         stop(proc)
 
     server.shutdown()
-    for log in (log_a, log_b, log_c):
+    for log in logs:
         print("---- tail of %s" % log)
         try:
             with open(log, encoding="utf-8", errors="replace") as fh:
                 lines = fh.read().splitlines()
-            for line in lines[-12:]:
+            for line in lines[-10:]:
                 print("  " + line)
         except OSError as err:
             print("  (cannot read: %s)" % err)

@@ -6,7 +6,7 @@ WORKDIR /
 RUN set -xe && \
     apk add --no-cache --virtual .build-tools git g++ build-base linux-headers cmake && \
     apk add --no-cache --virtual .build-deps curl-dev rapidjson-dev pcre2-dev yaml-cpp-dev && \
-    git clone --no-checkout https://ghfast.top/https://github.com/ftk/quickjspp.git && \
+    git clone --no-checkout https://github.com/ftk/quickjspp.git && \
     cd quickjspp && \
     git fetch origin 0c00c48895919fc02da3f191a2da06addeb07f09 && \
     git checkout 0c00c48895919fc02da3f191a2da06addeb07f09 && \
@@ -19,7 +19,7 @@ RUN set -xe && \
     install -m644 quickjs/quickjs.h quickjs/quickjs-libc.h /usr/include/quickjs/ && \
     install -m644 quickjspp.hpp /usr/include && \
     cd .. && \
-    git clone https://ghfast.top/https://github.com/PerMalmberg/libcron --depth=1 && \
+    git clone https://github.com/PerMalmberg/libcron --depth=1 && \
     cd libcron && \
     git submodule update --init && \
     cmake -DCMAKE_BUILD_TYPE=Release . && \
@@ -30,7 +30,7 @@ RUN set -xe && \
     install -d /usr/include/date/ && \
     install -m644 libcron/externals/date/include/date/* /usr/include/date/ && \
     cd .. && \
-    git clone https://ghfast.top/https://github.com/ToruNiina/toml11 --branch="v4.3.0" --depth=1 && \
+    git clone https://github.com/ToruNiina/toml11 --branch="v4.3.0" --depth=1 && \
     cd toml11 && \
     cmake -DCMAKE_CXX_STANDARD=11 . && \
     make install -j $THREADS && \
@@ -39,7 +39,9 @@ RUN set -xe && \
 # Copy local source instead of cloning from GitHub
 COPY . /subconverter
 WORKDIR /subconverter
-# [2026-08-23] skip update_rules.py: build container DNS cannot resolve ghfast.top/GitHub.
+# Dependencies clone straight from github.com: the ghfast.top mirror prefix used here went dead
+# (TLS handshake failure, 2026-12-04) and CI was already rewriting it away before every build.
+# [2026-08-23] skip update_rules.py: the build container could not resolve GitHub back then.
 # Rulesets now use raw URLs directly (fetched at runtime), pre-fetch is unnecessary.
 # gitpython only served update_rules.py, so it is gone too (alpine 3.22 ships Python 3.12+, whose
 # externally-managed-environment policy rejects "pip install" into the system interpreter anyway).

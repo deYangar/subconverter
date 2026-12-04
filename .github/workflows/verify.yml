@@ -27,9 +27,7 @@ jobs:
 
       - name: Build subconverter (same recipe as the NAS image)
         run: |
-          # Dockerfile.local 走的是 ghfast 镜像；runner 上直连 github.com 即可，临时改写不落仓库
-          sed 's#https://ghfast.top/https://github.com#https://github.com#g' Dockerfile.local > Dockerfile.ci
-          docker build --target builder -t subconverter-ci -f Dockerfile.ci .
+          docker build --target builder -t subconverter-ci -f Dockerfile.local .
 
       # 测试驱动是 Python，而构建镜像本身不含 Python（生产镜像不需要），只在测试容器里临时装
       - name: End-to-end (subscription UA vs rule UA)

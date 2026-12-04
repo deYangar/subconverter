@@ -179,6 +179,7 @@ static int curlGet(const FetchArgument &argument, FetchResult &result)
     }
     if(!argument.request_headers || !argument.request_headers->contains("User-Agent"))
         curl_easy_setopt(curl_handle, CURLOPT_USERAGENT, global.requestUserAgent.c_str());
+    writeLog(0, "Fetching '" + new_url + "' with User-Agent '" + effectiveUserAgent(argument.request_headers) + "'.");
     if(global.requestHeaderSubconverter)
     {
         header_list = curl_slist_append(header_list, "SubConverter-Request: 1");
@@ -301,6 +302,21 @@ std::string buildSocks5ProxyString(const std::string &addr, int port, const std:
     return proxystr;
 }
 
+std::string effectiveRuleUA()
+{
+    return resolveRuleUA(thread_rule_ua, global.requestRuleUserAgent, global.requestUserAgent);
+}
+
+string_icase_map ruleFetchHeaders()
+{
+    return {{"User-Agent", effectiveRuleUA()}};
+}
+
+std::string effectiveUserAgent(const string_icase_map *request_headers)
+{
+    return resolveUserAgent(request_headers, global.requestUserAgent);
+}
+
 std::string webGet(const std::string &url, const std::string &proxy, unsigned int cache_ttl, std::string *response_headers, string_icase_map *request_headers)
 {
     int return_code = 0;
@@ -334,7 +350,8 @@ std::string webGet(const std::string &url, const std::string &proxy, unsigned in
     if(cache_ttl > 0)
     {
         md("cache");
-        const std::string url_md5 = getMD5(url);
+        //缓存键带上实际发出的 UA：同一地址对不同 UA 可能返回不同内容，不能串用
+        const std::string url_md5 = getMD5(cacheKeySeed(url, request_headers, global.requestUserAgent));
         const std::string path = "cache/" + url_md5, path_header = path + "_header";
         struct stat result {};
         if(stat(path.data(), &result) == 0) // cache exist

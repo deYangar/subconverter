@@ -38,11 +38,12 @@ int importItems(string_array &target, bool scope_limit)
         writeLog(0, "Trying to import items from " + path);
 
         std::string proxy = parseProxy(global.proxyConfig);
+        auto rule_headers = ruleFetchHeaders();
 
         if(fileExist(path))
             content = fileGet(path, scope_limit);
         else if(isLink(path))
-            content = webGet(path, proxy, global.cacheConfig);
+            content = webGet(path, proxy, global.cacheConfig, nullptr, &rule_headers);
         else
             writeLog(0, "File not found or not a valid URL: " + path, LOG_LEVEL_ERROR);
         if(content.empty())
@@ -90,11 +91,12 @@ void importItems(std::vector<toml::value> &root, const std::string &import_key, 
         else
         {
             const std::string &path = toml::get<std::string>(table.at("import"));
+            auto rule_headers = ruleFetchHeaders();
             writeLog(0, "Trying to import items from " + path);
             if(fileExist(path))
                 content = fileGet(path, scope_limit);
             else if(isLink(path))
-                content = webGet(path, proxy, global.cacheConfig);
+                content = webGet(path, proxy, global.cacheConfig, nullptr, &rule_headers);
             else
                 writeLog(0, "File not found or not a valid URL: " + path, LOG_LEVEL_ERROR);
             if(!content.empty())
@@ -563,6 +565,7 @@ void readYAMLConf(YAML::Node &node)
         node["advanced"]["async_fetch_ruleset"] >> global.asyncFetchRuleset;
         node["advanced"]["skip_failed_links"] >> global.skipFailedLinks;
         node["advanced"]["request_user_agent"] >> global.requestUserAgent;
+        node["advanced"]["request_rule_user_agent"] >> global.requestRuleUserAgent;
         node["advanced"]["request_header_subconverter"] >> global.requestHeaderSubconverter;
     }
     writeLog(0, "Load preference settings in YAML format completed.", LOG_LEVEL_INFO);
@@ -744,6 +747,7 @@ void readTOMLConf(toml::value &root)
                   "async_fetch_ruleset", global.asyncFetchRuleset,
                   "skip_failed_links", global.skipFailedLinks,
                   "request_user_agent", global.requestUserAgent,
+                  "request_rule_user_agent", global.requestRuleUserAgent,
                   "request_header_subconverter", global.requestHeaderSubconverter
     );
 
@@ -1076,6 +1080,7 @@ void readConf()
     ini.get_bool_if_exist("async_fetch_ruleset", global.asyncFetchRuleset);
     ini.get_bool_if_exist("skip_failed_links", global.skipFailedLinks);
     ini.get_if_exist("request_user_agent", global.requestUserAgent);
+    ini.get_if_exist("request_rule_user_agent", global.requestRuleUserAgent);
     ini.get_bool_if_exist("request_header_subconverter", global.requestHeaderSubconverter);
 
     writeLog(0, "Load preference settings in INI format completed.", LOG_LEVEL_INFO);

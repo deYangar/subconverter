@@ -4,6 +4,7 @@
 #include <string>
 #include <map>
 
+#include "fetch_ua.h"
 #include "utils/map_extra.h"
 #include "utils/string.h"
 
@@ -34,6 +35,13 @@ struct FetchResult
     std::string *response_headers = nullptr;
     std::string *cookies = nullptr;
 };
+
+//规则类外呼（远程配置/规则集/模板/脚本下载）的请求作用域 UA：请求作用域 > 全局 request_rule_user_agent > 全局 request_user_agent
+std::string effectiveRuleUA();
+//规则类外呼用的请求头，含当前生效的规则 UA
+string_icase_map ruleFetchHeaders();
+//实际会发出的 User-Agent：请求头自带则用请求头，否则用全局订阅 UA
+std::string effectiveUserAgent(const string_icase_map *request_headers);
 
 int webGet(const FetchArgument& argument, FetchResult &result);
 std::string webGet(const std::string &url, const std::string &proxy = "", unsigned int cache_ttl = 0, std::string *response_headers = nullptr, string_icase_map *request_headers = nullptr);

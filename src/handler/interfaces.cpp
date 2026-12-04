@@ -359,6 +359,8 @@ std::string subconverter(RESPONSE_CALLBACK_ARGS) {
     std::string argCustomUA = getUrlArg(argument, "ua");
     if (argCustomUA.empty())
         argCustomUA = getUrlArg(argument, "diyua");
+    //规则 UA：本次请求内拉取规则/远程配置/模板/脚本时使用，与订阅 UA 相互独立；未传则走全局配置
+    RuleUAScope rule_ua_scope(getUrlArg(argument, "rule_ua"));
 
     std::string base_content, output_content;
     ProxyGroupConfigs lCustomProxyGroups = global.customProxyGroups;
@@ -1104,6 +1106,7 @@ std::string surgeConfToClash(RESPONSE_CALLBACK_ARGS) {
     }
 
     eraseElements(dummy_str_array);
+    auto rule_headers = ruleFetchHeaders();
     ini.get_all("Rule", "{NONAME}", dummy_str_array);
     YAML::Node rule;
     string_array strArray;
@@ -1115,7 +1118,7 @@ std::string surgeConfToClash(RESPONSE_CALLBACK_ARGS) {
             strArray = split(x, ",");
             if (strArray.size() != 3)
                 continue;
-            content = webGet(strArray[1], proxy, global.cacheRuleset);
+            content = webGet(strArray[1], proxy, global.cacheRuleset, nullptr, &rule_headers);
             if (content.empty())
                 continue;
 
@@ -1357,7 +1360,7 @@ int simpleGenerator() {
         } else {
             if (ini.get_bool("direct")) {
                 std::string url = ini.get("url");
-                content = fetchFile(url, proxy, global.cacheSubscription);
+                content = fetchFile(url, proxy, global.cacheSubscription, true, false);
                 if (content.empty()) {
                     //std::cerr<<"Artifact '"<<x<<"' generate ERROR! Please check your link.\n\n";
                     writeLog(0, "Artifact '" + x + "' generate ERROR! Please check your link.\n", LOG_LEVEL_ERROR);

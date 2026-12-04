@@ -73,7 +73,8 @@ std::string template_webGet(inja::Arguments &args)
 {
     std::string data = args.at(0)->get<std::string>(), proxy = parseProxy(global.proxyConfig);
     writeLog(0, "Template called fetch with url '" + data + "'.", LOG_LEVEL_INFO);
-    return webGet(data, proxy, global.cacheConfig);
+    auto rule_headers = ruleFetchHeaders();
+    return webGet(data, proxy, global.cacheConfig, nullptr, &rule_headers);
 }
 #endif // NO_WEBGET
 

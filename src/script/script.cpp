@@ -120,7 +120,7 @@ static duk_ret_t fetch(duk_context *ctx)
     switch(hash_(method))
     {
     case "POST"_hash:
-        webPost(filepath, postdata, proxy, string_array{}, &content);
+        webPost(filepath, postdata, proxy, ruleFetchHeaders(), &content);
         break;
     default:
         content = fetchFile(filepath, proxy, gCacheConfig);

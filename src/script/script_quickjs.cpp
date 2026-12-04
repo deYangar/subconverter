@@ -366,7 +366,11 @@ static qjs_fetch_Response qjs_fetch(qjs_fetch_Request request)
     }
 
     std::string response_headers;
-    FetchArgument argument {method, request.url, request.proxy, &request.postdata, &request.headers.headers, &request.cookies, 0};
+    //脚本自带 User-Agent 时以其为准，否则补当前规则 UA
+    string_icase_map fetch_headers = request.headers.headers;
+    if(!fetch_headers.contains("User-Agent"))
+        fetch_headers["User-Agent"] = effectiveRuleUA();
+    FetchArgument argument {method, request.url, request.proxy, &request.postdata, &fetch_headers, &request.cookies, 0};
     FetchResult result {&response.status_code, &response.content, &response_headers, &response.cookies};
 
     webGet(argument, result);

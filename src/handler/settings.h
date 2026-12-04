@@ -34,6 +34,7 @@ struct Settings
     long maxAllowedDownloadSize = 1048576L;
     string_map aliases;
     std::string requestUserAgent = "clash.meta/1.19.29";
+    std::string requestRuleUserAgent; //规则类外呼 UA，留空沿用 requestUserAgent
     bool requestHeaderSubconverter = false;
 
     //global variables for template

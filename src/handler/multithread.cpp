@@ -90,7 +90,7 @@ static std::string normalizeGithubLink(const std::string &path)
     return "https://raw.githubusercontent.com/" + rest.substr(0, pos2) + "/" + rest.substr(pos3 + 1);
 }
 
-std::shared_future<std::string> fetchFileAsync(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local, bool async)
+std::shared_future<std::string> fetchFileAsync(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local, bool async, bool rule_fetch)
 {
     std::shared_future<std::string> retVal;
     /*if(vfs::vfs_exist(path))
@@ -100,7 +100,11 @@ std::shared_future<std::string> fetchFileAsync(const std::string &path, const st
     else if(isLink(path))
     {
         std::string link = normalizeGithubLink(path);
-        retVal = std::async(std::launch::async, [link, proxy, cache_ttl](){return webGet(link, proxy, cache_ttl);});
+        //规则 UA 取自请求作用域（thread_local），须在派发线程上取值再带进异步线程
+        auto rule_headers = rule_fetch ? ruleFetchHeaders() : string_icase_map();
+        retVal = std::async(std::launch::async, [link, proxy, cache_ttl, rule_fetch, rule_headers]() mutable {
+            return rule_fetch ? webGet(link, proxy, cache_ttl, nullptr, &rule_headers) : webGet(link, proxy, cache_ttl);
+        });
     }
     else
         return std::async(std::launch::async, [](){return std::string();});
@@ -109,7 +113,7 @@ std::shared_future<std::string> fetchFileAsync(const std::string &path, const st
     return retVal;
 }
 
-std::string fetchFile(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local)
+std::string fetchFile(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local, bool rule_fetch)
 {
-    return fetchFileAsync(path, proxy, cache_ttl, find_local, false).get();
+    return fetchFileAsync(path, proxy, cache_ttl, find_local, false, rule_fetch).get();
 }

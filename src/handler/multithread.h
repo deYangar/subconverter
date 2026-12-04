@@ -22,7 +22,8 @@ void safe_set_emojis(RegexMatchConfigs data);
 void safe_set_renames(RegexMatchConfigs data);
 void safe_set_streams(RegexMatchConfigs data);
 void safe_set_times(RegexMatchConfigs data);
-std::shared_future<std::string> fetchFileAsync(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local = true, bool async = false);
-std::string fetchFile(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local = true);
+//rule_fetch：这次取的是否算规则类外呼（默认是）；订阅直出等订阅类取用要显式传 false，才会用订阅 UA
+std::shared_future<std::string> fetchFileAsync(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local = true, bool async = false, bool rule_fetch = true);
+std::string fetchFile(const std::string &path, const std::string &proxy, int cache_ttl, bool find_local = true, bool rule_fetch = true);
 
 #endif // MULTITHREAD_H_INCLUDED
